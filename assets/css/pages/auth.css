@@ -1,0 +1,28 @@
+/* UniChat · auth module styles (login, register, verify…) · Owner: Dev 1 */
+.auth { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--color-surface); }
+.auth__brand { display: flex; flex-direction: column; gap: var(--space-6); padding: 64px; background: var(--color-official); color: #fff; }
+.auth__brand .brand { color: #fff; padding: 0; }
+.auth__brand .brand__text strong { font-size: var(--fs-3xl); }
+.auth__headline { margin-top: auto; font-size: 42px; line-height: 1.18; font-weight: 700; max-width: 14em; }
+.auth__lead { font-size: var(--fs-lg); line-height: 1.6; color: #B8C3E6; max-width: 34em; }
+.auth__features { display: grid; gap: var(--space-4); margin-top: var(--space-2); }
+.auth__feature { display: flex; align-items: center; gap: 14px; }
+.auth__feature-icon { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(255, 255, 255, .12); font-size: 22px; }
+.auth__feature strong { display: block; font-weight: 600; }
+.auth__feature span { font-size: var(--fs-base); color: #B8C3E6; }
+.auth__legal { margin-top: var(--space-6); font-size: var(--fs-sm); color: #8190BE; }
+.auth__panel { display: flex; align-items: center; justify-content: center; padding: var(--space-8) var(--space-4); }
+.auth__form { width: 100%; max-width: 420px; display: grid; gap: var(--space-4); }
+.auth__form h1 { font-size: var(--fs-4xl); font-weight: 700; }
+.auth__row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.auth__alt { text-align: center; color: var(--color-text-2); }
+.auth__alt a { font-weight: 600; }
+.auth__mobile-brand { display: none; }
+.demo-accounts { border: 1px dashed var(--color-border-strong); border-radius: var(--radius-sm); padding: var(--space-3); font-size: var(--fs-base); }
+.demo-accounts summary { cursor: pointer; font-weight: 600; color: var(--color-text-2); }
+.demo-accounts__list { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+@media (max-width: 1023px) {
+  .auth { grid-template-columns: minmax(0, 1fr); }
+  .auth__brand { display: none; }
+  .auth__mobile-brand { display: flex; justify-content: center; margin-bottom: var(--space-2); }
+}

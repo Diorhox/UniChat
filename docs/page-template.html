@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SCREEN NAME · UniChat</title>                                            <!-- 1) change -->
+  <meta name="color-scheme" content="light dark">
+  <!-- Applies the saved theme before first paint (the ONLY inline script allowed in a page). -->
+  <script>(function(){try{var m=JSON.parse(localStorage.getItem('uc:theme'))||'light';if(m==='system')m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=m}catch(e){}})();</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/shell.css">
+  <link rel="stylesheet" href="../../assets/css/pages/MODULE.css">                  <!-- 2) your module's CSS file -->
+</head>
+<!-- data-nav: home|announcements|chat|academics|campus|notifications|more|admin
+     data-roles: remove the attribute to allow every logged-in role
+     data-shell: app (default) | none (public page) | auto -->
+<body data-page="screen-name" data-nav="chat" data-roles="student,professor,staff,council,admin">
+
+  <main id="page-content" class="page__content">
+    <div class="page-header">
+      <div>
+        <h1 data-i18n="MODULE.screen.title"></h1>
+        <p class="page-header__sub" data-i18n="MODULE.screen.subtitle"></p>
+      </div>
+      <div class="page-header__actions"><!-- primary actions --></div>
+    </div>
+
+    <div id="screen-root"><!-- your screen: build static HTML here, dynamic parts from the page script --></div>
+  </main>
+
+  <!-- 3) one tag: translations, seed data and the page script (see docs/architecture.md) -->
+  <script src="../../assets/js/core/loader.js"
+          data-lang-files="MODULE"
+          data-data="ENTITY1,ENTITY2"
+          data-page="MODULE/screen-name"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Component gallery · UniChat</title>
+  <meta name="color-scheme" content="light dark">
+  <script>(function(){try{var m=JSON.parse(localStorage.getItem("uc:theme"))||"light";if(m==="system")m=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=m}catch(e){}})();</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/shell.css">
+</head>
+<body data-page="components" data-nav="" data-shell="app">
+  <main id="page-content" class="page__content">
+    <div class="page-header">
+      <div><h1>Component gallery</h1><p class="page-header__sub">Every shared component with its HTML / JS. Developer reference, not a product screen (English only).</p></div>
+    </div>
+
+    <section class="stack" id="gallery">
+      <div class="card stack-sm"><h2 class="card__title">Buttons</h2>
+        <div class="flex gap-2 wrap items-center" id="g-buttons"></div></div>
+
+      <div class="card stack-sm"><h2 class="card__title">Chips, role chips and lane badges</h2>
+        <div class="flex gap-2 wrap items-center" id="g-chips"></div></div>
+
+      <div class="card stack-sm"><h2 class="card__title">Avatars</h2>
+        <div class="flex gap-3 wrap items-center" id="g-avatars"></div></div>
+
+      <div class="grid grid--2">
+        <div class="card card--official stack-sm"><div class="flex items-center gap-2" id="g-official"></div><h3>Official card</h3><p class="text-2">Gold border, navy badge: verified publishers only. <code>.card.card--official</code></p></div>
+        <div class="card stack-sm"><div class="flex items-center gap-2" id="g-community"></div><h3>Community card</h3><p class="text-2">Plain border, teal tag. <code>.card</code></p></div>
+      </div>
+
+      <div class="card stack"><h2 class="card__title">Form controls</h2>
+        <div class="form-row">
+          <div class="field"><label class="field__label" for="g-in">Label</label><input class="input" id="g-in" placeholder="Placeholder"><span class="field__hint">Helper text</span></div>
+          <div class="field has-error"><label class="field__label" for="g-in2">With error</label><input class="input" id="g-in2" value="wrong value"><span class="field__error">This field is required.</span></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label class="field__label" for="g-sel">Select</label><select class="select" id="g-sel"><option>Computer and Software Engineering</option><option>Electronics</option></select></div>
+          <div class="field"><label class="field__label" for="g-ta">Textarea</label><textarea class="textarea" id="g-ta" placeholder="Write something…"></textarea></div>
+        </div>
+        <div class="flex gap-6 wrap items-center">
+          <label class="check"><input type="checkbox" checked> Checkbox</label>
+          <label class="check"><span class="toggle"><input type="checkbox" checked><span class="toggle__track"></span></span> Toggle on</label>
+          <label class="check"><span class="toggle"><input type="checkbox"><span class="toggle__track"></span></span> Toggle off</label>
+        </div>
+        <div id="g-seg"></div>
+        <div id="g-tabs"></div>
+      </div>
+
+      <div class="card stack-sm"><h2 class="card__title">Callouts and progress</h2><div id="g-callouts" class="stack-sm"></div></div>
+
+      <div class="card stack-sm"><h2 class="card__title">Loading / empty / error states <span class="text-sm text-muted">(UC.ui.state)</span></h2>
+        <div class="flex gap-2 wrap" id="g-state-buttons"></div>
+        <div id="g-state-box" class="card card--flat" style="min-height:160px"></div></div>
+
+      <div class="card stack-sm"><h2 class="card__title">Toast, modal and confirm</h2>
+        <div class="flex gap-2 wrap" id="g-overlays"></div></div>
+
+      <div class="card stack-sm"><h2 class="card__title">Icons <span class="text-sm text-muted">(UC.icon('name'))</span></h2>
+        <div class="grid grid--4" id="g-icons"></div></div>
+    </section>
+  </main>
+  <script src="../../assets/js/core/loader.js" data-page="system/components"></script>
+</body>
+</html>

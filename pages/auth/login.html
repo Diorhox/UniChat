@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login · UniChat</title>
+  <meta name="color-scheme" content="light dark">
+  <!-- Applies the saved theme before first paint (the ONLY inline script allowed in a page). -->
+  <script>(function(){try{var m=JSON.parse(localStorage.getItem('uc:theme'))||'light';if(m==='system')m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=m}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/shell.css">
+  <link rel="stylesheet" href="../../assets/css/pages/auth.css">
+</head>
+<body data-page="login" data-shell="none" data-redirect-auth>
+  <main id="page-content" class="auth">
+
+    <section class="auth__brand">
+      <a class="brand" href="login.html"><span class="brand__mark">U</span><span class="brand__text"><strong>UniChat</strong><small data-i18n="shell.university"></small></span></a>
+      <h2 class="auth__headline" data-i18n="auth.brand.headline"></h2>
+      <p class="auth__lead" data-i18n="auth.brand.lead"></p>
+      <div class="auth__features">
+        <div class="auth__feature"><span class="auth__feature-icon" data-icon="megaphone"></span><div><strong data-i18n="auth.brand.f1.t"></strong><span data-i18n="auth.brand.f1.s"></span></div></div>
+        <div class="auth__feature"><span class="auth__feature-icon" data-icon="chat"></span><div><strong data-i18n="auth.brand.f2.t"></strong><span data-i18n="auth.brand.f2.s"></span></div></div>
+        <div class="auth__feature"><span class="auth__feature-icon" data-icon="book"></span><div><strong data-i18n="auth.brand.f3.t"></strong><span data-i18n="auth.brand.f3.s"></span></div></div>
+      </div>
+      <p class="auth__legal" data-i18n="auth.brand.legal"></p>
+    </section>
+
+    <section class="auth__panel">
+      <form class="auth__form" id="login-form" novalidate>
+        <div class="auth__mobile-brand"><span class="brand"><span class="brand__mark">U</span><span class="brand__text"><strong>UniChat</strong></span></span></div>
+        <div>
+          <h1 data-i18n="auth.login.title"></h1>
+          <p class="text-2" style="margin-top:6px" data-i18n="auth.login.subtitle"></p>
+        </div>
+
+        <div class="callout callout--danger" id="login-alert" role="alert" hidden><span data-icon="alert"></span><span id="login-alert-text"></span></div>
+
+        <div class="field" id="field-email">
+          <label class="field__label" for="email" data-i18n="auth.login.email"></label>
+          <span class="input-wrap input-wrap--icon">
+            <span data-icon="mail"></span>
+            <input class="input" id="email" name="email" type="email" autocomplete="username" data-i18n-placeholder="auth.login.emailPh" required>
+          </span>
+          <span class="field__error" role="alert"></span>
+        </div>
+
+        <div class="field" id="field-password">
+          <label class="field__label" for="password" data-i18n="auth.login.password"></label>
+          <span class="input-wrap input-wrap--icon input-wrap--action">
+            <span data-icon="lock"></span>
+            <input class="input" id="password" name="password" type="password" autocomplete="current-password" required>
+            <button class="icon-btn input-wrap__action" type="button" id="toggle-password" data-i18n-aria-label="auth.login.show"><span data-icon="eye"></span></button>
+          </span>
+          <span class="field__error" role="alert"></span>
+        </div>
+
+        <div class="auth__row">
+          <label class="check"><input type="checkbox" id="remember" checked> <span data-i18n="auth.login.remember"></span></label>
+          <a href="forgot-password.html" data-i18n="auth.login.forgot"></a>
+        </div>
+
+        <button class="btn btn--primary btn--lg btn--block" type="submit" id="login-submit"><span data-i18n="auth.login.submit"></span></button>
+        <div class="divider divider--label"><span data-i18n="auth.login.or"></span></div>
+        <button class="btn btn--secondary btn--lg btn--block" type="button" id="sso-btn"><span data-icon="cap"></span><span data-i18n="auth.login.sso"></span></button>
+        <p class="auth__alt"><span data-i18n="auth.login.noAccount"></span> <a href="register.html" data-i18n="auth.login.create"></a></p>
+
+        <details class="demo-accounts" id="demo-accounts">
+          <summary data-i18n="auth.login.demo"></summary>
+          <div class="demo-accounts__list" id="demo-list"></div>
+        </details>
+      </form>
+    </section>
+
+  </main>
+
+  <script src="../../assets/js/core/loader.js" data-lang-files="auth" data-page="auth/login"></script>
+</body>
+</html>
