@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create a study group · UniChat</title>
+  <meta name="color-scheme" content="light dark">
+  <script>(function(){try{var m=JSON.parse(localStorage.getItem('uc:theme'))||'light';if(m==='system')m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=m}catch(e){}})();</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/shell.css">
+  <link rel="stylesheet" href="../../assets/css/pages/chat.css">
+</head>
+<!-- URL: ?step=1|2|3&course=<code>. The draft is kept in UC.store until the group is created. -->
+<body data-page="create-group" data-nav="chat" data-roles="student" data-shell="app">
+  <main id="page-content" class="page__content">
+    <header class="page-header chat-wizard__header"><h1 data-i18n="chat.create.title"></h1></header>
+    <div id="group-wizard"></div>
+  </main>
+
+  <script src="../../assets/js/core/loader.js"
+          data-lang-files="chat"
+          data-data="chat-dates,notifications,chat-profiles,course-spaces,groups,join-requests,conversations,chat-states,messages,channel-posts"
+          data-page="chat/core,chat/components/message,chat/components/dialogs,chat/components/group-form,chat/create-group"></script>
+</body>
+</html>

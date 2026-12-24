@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Message states · UniChat</title>
+  <meta name="color-scheme" content="light dark">
+  <script>(function(){try{var m=JSON.parse(localStorage.getItem('uc:theme'))||'light';if(m==='system')m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=m}catch(e){}})();</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/shell.css">
+  <link rel="stylesheet" href="../../assets/css/pages/chat.css">
+</head>
+<!-- Internal reference board: every transient state of the chat components, drawn by the real components. Works without logging in. -->
+<body data-page="message-states" data-nav="chat" data-shell="none">
+  <main id="page-content" class="page__content page__content--full">
+    <h1 class="sr-only">Message states and overlays</h1>
+    <div class="chat-board">
+      <div class="chat-board__col">
+      <section class="chat-board__block"><h2 class="chat-board__title">Context menu</h2><div id="state-menu"></div></section>
+      <section class="chat-board__block"><h2 class="chat-board__title">Reaction picker</h2><div id="state-reactions"></div></section>
+      <section class="chat-board__block"><h2 class="chat-board__title">Confirm delete</h2><div id="state-delete"></div></section>
+      </div>
+      <div class="chat-board__col">
+      <section class="chat-board__block"><h2 class="chat-board__title">Reply composer</h2><div class="card" id="state-reply"></div></section>
+      <section class="chat-board__block"><h2 class="chat-board__title">Edit mode</h2><div class="card" id="state-edit"></div></section>
+      <section class="card chat-board__block chat-board__block--send"><h2 class="chat-board__title">Send states</h2><div id="state-send"></div></section>
+      </div>
+      <div class="chat-board__col">
+      <section class="card chat-board__block chat-board__block--empty"><h2 class="chat-board__title">Empty state</h2><div id="state-empty"></div></section>
+      <section class="card chat-board__block chat-board__block--loading"><h2 class="chat-board__title">Loading skeleton</h2><div id="state-loading"></div></section>
+      <section class="card chat-board__block chat-board__block--tray"><h2 class="chat-board__title">Attachment tray</h2><div id="state-tray"></div></section>
+      </div>
+    </div>
+  </main>
+
+  <script src="../../assets/js/core/loader.js"
+          data-lang-files="chat"
+          data-data="chat-dates,notifications,chat-profiles,course-spaces,groups,join-requests,conversations,chat-states,messages,channel-posts"
+          data-page="chat/core,chat/components/message,chat/components/dialogs,chat/message-states"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Message requests · UniChat</title>
+  <meta name="color-scheme" content="light dark">
+  <script>(function(){try{var m=JSON.parse(localStorage.getItem('uc:theme'))||'light';if(m==='system')m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=m}catch(e){}})();</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/shell.css">
+  <link rel="stylesheet" href="../../assets/css/pages/chat.css">
+</head>
+<!-- URL: ?c=<conversation> -->
+<body data-page="message-requests" data-nav="chat" data-roles="student,professor" data-shell="app">
+  <main id="page-content" class="page__content page__content--flush">
+    <div class="chat chat--two" id="chat">
+      <section class="chat-list" aria-labelledby="requests-title">
+        <div class="chat-list__head chat-list__head--start"><h1 class="chat-list__title" id="requests-title" data-i18n="chat.requests.title"></h1><span id="request-count"></span></div>
+        <p class="chat-list__hint" data-i18n="chat.requests.hint"></p>
+        <div class="chat-list__rows" id="chat-rows"></div>
+        <label class="chat-panel__row chat-auto" id="request-auto" hidden><span data-icon="clock"></span><span class="grow"><span data-i18n="chat.requests.auto"></span><small data-i18n="chat.requests.autoHint"></small></span><span class="toggle"><input type="checkbox" role="switch"><span class="toggle__track"></span></span></label>
+        <a class="btn btn--secondary btn--block" id="requests-back" href="chat-hub.html"><span data-icon="back"></span><span data-i18n="chat.back"></span></a>
+      </section>
+      <section class="chat-thread" data-i18n-aria-label="chat.thread.label">
+        <header class="chat-head" id="chat-head" hidden></header>
+        <div class="chat-messages" id="chat-messages" tabindex="0" role="region" data-i18n-aria-label="chat.thread.messages"></div>
+        <footer class="chat-actions" id="request-foot" hidden>
+          <p class="chat-actions__text" data-i18n="chat.requests.rule"></p>
+          <button type="button" class="btn btn--outline-danger" data-action="block"><span data-icon="flag"></span><span data-i18n="chat.block.action"></span></button>
+          <button type="button" class="btn btn--secondary" data-action="delete"><span data-icon="trash"></span><span data-i18n="common.delete"></span></button>
+          <button type="button" class="btn btn--primary" data-action="accept"><span data-icon="check"></span><span data-i18n="chat.requests.accept"></span></button>
+        </footer>
+      </section>
+    </div>
+  </main>
+
+  <script src="../../assets/js/core/loader.js"
+          data-lang-files="chat"
+          data-data="chat-dates,notifications,chat-profiles,course-spaces,groups,join-requests,conversations,chat-states,messages,channel-posts"
+          data-page="chat/core,chat/components/message,chat/components/dialogs,chat/message-requests"></script>
+</body>
+</html>
