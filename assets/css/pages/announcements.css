@@ -1,2 +1,8 @@
-/* UniChat · page styles for module "announcements". Only this module's developer edits this file.
-   Use BEM class names prefixed with the module (e.g. .announcements-card__title) and CSS variables from tokens.css. */
+.ann__title { font-size: var(--fs-2xl); margin-bottom: var(--space-4); }
+.ann, .ann__list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+.ann__tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); }
+.ann__tools .select { width: auto; }
+.ann-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-4); width: 100%; text-align: left; cursor: pointer; }
+.ann-row strong { flex-basis: 100%; }
+.ann-row--unread { background: var(--color-surface-2); }
+.ann-row--pinned { border-left: 4px solid var(--color-official-accent); }

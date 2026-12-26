@@ -1,7 +1,16 @@
-/* UniChat · sq translations for module "announcements". Owner: see docs/CONTRIBUTING.md.
-   Keys follow  module.screen.element  (e.g. announcements.title). Nested objects are flattened by UC.i18n.add(). */
 UC.i18n.add('sq', {
-  announcements: {
-    // title: '...'
+  "announcements": {
+    "center": {
+      "title": "Njoftime",
+      "all": "Të gjitha",
+      "unread": "Të palexuara",
+      "needs": "Kërkojnë konfirmim",
+      "saved": "Të ruajtura",
+      "categories": "Krejt kategoritë",
+      "readAll": "Shëno të gjitha si të lexuara",
+      "pinned": "Të fiksuara",
+      "empty": "S’ka asgjë për të shfaqur.",
+      "ack": "Konfirmo"
+    }
   }
 });

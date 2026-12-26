@@ -25,7 +25,7 @@ UC.seed.add('announcements', [
     ],
     "urgent": false,
     "createdAt": "2026-12-25T09:12:00.000Z",
-    "pinned": false,
+    "pinned": true,
     "requireAck": true,
     "status": "published"
   },

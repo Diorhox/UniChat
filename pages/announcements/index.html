@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Announcements center · UniChat</title>
+  <title>Announcements · UniChat</title>
   <meta name="color-scheme" content="light dark">
   <script>(function(){try{var m=JSON.parse(localStorage.getItem('uc:theme'))||'light';if(m==='system')m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=m}catch(e){}})();</script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
@@ -11,10 +11,20 @@
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/components.css">
   <link rel="stylesheet" href="../../assets/css/shell.css">
+  <link rel="stylesheet" href="../../assets/css/pages/announcements.css">
 </head>
-<body data-page="Announcements center" data-nav="announcements" data-shell="app">
-  <!-- PLACEHOLDER. Replace this <main> with the real screen (keep id="page-content"). -->
-  <main id="page-content" class="page__content" data-stub data-stub-title="Announcements center" data-stub-owner="Dev 3" data-stub-figma="Announcements center"></main>
-  <script src="../../assets/js/core/loader.js"></script>
+<body data-page="Announcements" data-nav="announcements" data-shell="app">
+  <main id="page-content" class="page__content">
+    <h1 class="ann__title" data-i18n="announcements.center.title">Announcements</h1>
+    <div class="ann">
+      <div id="ann-tabs"></div>
+      <div class="ann__tools">
+        <select id="ann-category" class="select" aria-label="Category"></select>
+        <button type="button" class="btn btn--ghost btn--sm" data-action="read-all" data-i18n="announcements.center.readAll"></button>
+      </div>
+      <div id="ann-list" class="ann__list"></div>
+    </div>
+  </main>
+  <script src="../../assets/js/core/loader.js" data-lang-files="announcements,feed" data-data="announcements" data-page="announcements/index"></script>
 </body>
 </html>
