@@ -41,6 +41,22 @@ UC.i18n.add('sq', {
       "university": "Krejt universiteti",
       "faculty": "Fakulteti im",
       "year": "Viti im"
+    },
+    "detail": {
+      "back": "Kthehu te feed-i",
+      "comments": "Komente",
+      "write": "Shkruaj një koment",
+      "send": "Komento",
+      "reply": "Përgjigju",
+      "replying": "Po i përgjigjesh",
+      "upvote": "Voto",
+      "delete": "Fshij",
+      "remove": "Largo si moderator",
+      "confirm": "Ta fshij këtë?",
+      "top": "Më të votuarat",
+      "newest": "Më të rejat",
+      "verified": "Përgjigje e verifikuar",
+      "missing": "Postimi s’u gjet"
     }
   }
 });

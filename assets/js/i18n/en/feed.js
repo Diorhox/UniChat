@@ -41,6 +41,22 @@ UC.i18n.add('en', {
       "university": "Whole university",
       "faculty": "My faculty",
       "year": "My year"
+    },
+    "detail": {
+      "back": "Back to feed",
+      "comments": "Comments",
+      "write": "Write a comment",
+      "send": "Comment",
+      "reply": "Reply",
+      "replying": "Replying to",
+      "upvote": "Upvote",
+      "delete": "Delete",
+      "remove": "Remove as moderator",
+      "confirm": "Delete this?",
+      "top": "Top",
+      "newest": "Newest",
+      "verified": "Verified answer",
+      "missing": "Post not found"
     }
   }
 });

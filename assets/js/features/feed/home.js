@@ -27,6 +27,7 @@
         '<div class="feed-card__who"><strong>' + esc(author.name) + '</strong><div class="text-2">' +
         esc(date(p.createdAt)) + ' · ' + esc(t('feed.visibility.' + p.visibility)) + '</div></div>' + UC.ui.communityBadge() + '</header>' +
         '<p class="feed-card__body">' + esc(p.body) + '</p><footer class="feed-card__foot">' +
+        '<a href="post.html?id=' + encodeURIComponent(p.id) + '">' + esc(t('feed.detail.comments')) + ' (' + (p.comments || []).length + ')</a>' +
         UC.ui.button(t('feed.post.like') + ' (' + p.likes.length + ')', { variant: liked ? 'tonal' : 'ghost', size: 'sm', attrs: { 'data-action': 'like', 'aria-pressed': String(liked) } }) +
         UC.ui.button(t(mark ? 'feed.home.saved' : 'feed.home.save'), { variant: 'ghost', size: 'sm', attrs: { 'data-action': 'save-post', 'aria-pressed': String(mark) } }) +
         '</footer></article>';
