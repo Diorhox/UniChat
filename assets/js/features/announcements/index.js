@@ -5,6 +5,7 @@
     var user = UC.auth.current(), rows = [], tab = 'all';
     var category = UC.util.qs.get('category') || '';
 
+    $('#ann-new').prop('hidden', ['staff', 'professor', 'council'].indexOf(user.role) < 0);
     function mine(key) { return UC.store.get(key, {})[user.id] || []; }
     function add(key, ids) {
       UC.store.update(key, function (o) { o[user.id] = (o[user.id] || []).concat(ids); return o; }, {});

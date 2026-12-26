@@ -19,6 +19,23 @@ UC.i18n.add('sq', {
       "audience": "Audienca",
       "related": "Të ngjashme",
       "missing": "Njoftimi s’u gjet"
+    },
+    "compose": {
+      "heading": "Njoftim i ri",
+      "title": "Titulli",
+      "category": "Kategoria",
+      "audience": "Audienca",
+      "body": "Mesazhi",
+      "pin": "Fikso lart",
+      "urgent": "Shëno si urgjent",
+      "ack": "Kërko konfirmim",
+      "publish": "Publiko tash",
+      "submit": "Dërgo për aprovim",
+      "required": "Plotëso titullin dhe mesazhin.",
+      "published": "U publikua",
+      "sent": "U dërgua për aprovim",
+      "denied": "Veç stafi, profesorët dhe këshilli mund të shkruajnë njoftime.",
+      "year": "Viti"
     }
   }
 });

@@ -19,6 +19,23 @@ UC.i18n.add('en', {
       "audience": "Audience",
       "related": "Related",
       "missing": "Announcement not found"
+    },
+    "compose": {
+      "heading": "New announcement",
+      "title": "Title",
+      "category": "Category",
+      "audience": "Audience",
+      "body": "Message",
+      "pin": "Pin to top",
+      "urgent": "Mark as urgent",
+      "ack": "Require acknowledgement",
+      "publish": "Publish now",
+      "submit": "Submit for approval",
+      "required": "Fill in the title and the message.",
+      "published": "Published",
+      "sent": "Sent for approval",
+      "denied": "Only staff, professors and the council can write announcements.",
+      "year": "Year"
     }
   }
 });
