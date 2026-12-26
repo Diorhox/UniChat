@@ -22,6 +22,16 @@ UC.i18n.add('sq', {
       "activity": "Aktiviteti i fundit",
       "none": "Ende s’ka aktivitet.",
       "denied": "Veç stafi dhe adminët mund ta hapin këtë faqe."
+    },
+    "reports": {
+      "title": "Raportimet",
+      "open": "Të hapura",
+      "resolved": "Të zgjidhura",
+      "dismissed": "Të hedhura poshtë",
+      "dismiss": "Hidhe poshtë",
+      "remove": "Largo përmbajtjen",
+      "confirm": "Ta largoj këtë postim?",
+      "empty": "S’ka raportime këtu."
     }
   }
 });

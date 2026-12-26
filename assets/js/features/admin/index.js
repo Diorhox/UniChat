@@ -25,7 +25,7 @@
             return '<li>' + esc(who.name + ' · ' + a.title + ' · ' + t('admin.approvals.' + (a.status === 'changes_requested' ? 'changes' : a.status))) + '</li>';
           }).join('');
         UC.ui.render('#dash', '<div class="dash-stats">' + stat('users', res[0].length) + stat('posts', res[1].length) +
-          stat('reports', open.length) + stat('approvals', pending.length, 'approvals.html') + '</div>' +
+          stat('reports', open.length, 'reports.html') + stat('approvals', pending.length, 'approvals.html') + '</div>' +
           '<section class="card ann-detail"><h2>' + k('activity') + '</h2>' + (activity ? '<ul>' + activity + '</ul>' : '<p class="text-2">' + k('none') + '</p>') + '</section>');
       }).catch(function () { UC.ui.state('#dash', 'error'); });
     }

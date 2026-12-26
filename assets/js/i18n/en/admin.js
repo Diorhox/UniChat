@@ -22,6 +22,16 @@ UC.i18n.add('en', {
       "activity": "Recent activity",
       "none": "No activity yet.",
       "denied": "Only staff and admins can open this page."
+    },
+    "reports": {
+      "title": "Reports",
+      "open": "Open",
+      "resolved": "Resolved",
+      "dismissed": "Dismissed",
+      "dismiss": "Dismiss",
+      "remove": "Remove content",
+      "confirm": "Remove this post?",
+      "empty": "No reports here."
     }
   }
 });
