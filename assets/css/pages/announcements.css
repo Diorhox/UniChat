@@ -6,3 +6,6 @@
 .ann-row strong { flex-basis: 100%; }
 .ann-row--unread { background: var(--color-surface-2); }
 .ann-row--pinned { border-left: 4px solid var(--color-official-accent); }
+.ann-detail { display: grid; gap: var(--space-3); padding: var(--space-5); border: 1px solid var(--color-official-accent); }
+.ann-detail__body { white-space: pre-wrap; overflow-wrap: anywhere; }
+.ann-detail__ack { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }

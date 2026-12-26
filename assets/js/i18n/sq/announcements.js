@@ -11,6 +11,14 @@ UC.i18n.add('sq', {
       "pinned": "Të fiksuara",
       "empty": "S’ka asgjë për të shfaqur.",
       "ack": "Konfirmo"
+    },
+    "detail": {
+      "back": "Të gjitha njoftimet",
+      "confirm": "E kam lexuar dhe e kam kuptuar këtë njoftim",
+      "ackedOn": "Konfirmuar më",
+      "audience": "Audienca",
+      "related": "Të ngjashme",
+      "missing": "Njoftimi s’u gjet"
     }
   }
 });

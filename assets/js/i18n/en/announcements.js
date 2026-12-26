@@ -11,6 +11,14 @@ UC.i18n.add('en', {
       "pinned": "Pinned",
       "empty": "Nothing to show.",
       "ack": "Acknowledge"
+    },
+    "detail": {
+      "back": "All announcements",
+      "confirm": "I have read and understood this announcement",
+      "ackedOn": "Acknowledged on",
+      "audience": "Audience",
+      "related": "Related",
+      "missing": "Announcement not found"
     }
   }
 });

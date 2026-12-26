@@ -34,15 +34,6 @@
           '<strong>' + esc(a.title) + '</strong></button>';
       }).join(''));
     }
-    function open(id) {
-      var a = rows.filter(function (r) { return r.id === id; })[0];
-      var actions = [{ label: t('common.close') }];
-      if (needs(a)) {
-        actions.push({ label: t('announcements.center.ack'), variant: 'primary', onClick: function () { add('feed:ack', a.id); draw(); } });
-      }
-      UC.ui.modal.open({ title: a.title, html: '<p>' + esc(a.body) + '</p>', actions: actions });
-      add('feed:read', a.id); draw();
-    }
     function load() {
       UC.ui.state('#ann-list', 'loading');
       UC.api.collection('announcements').list().then(function (res) {
@@ -59,7 +50,7 @@
       .on('click', '[data-seg]', function () { tab = $(this).data('seg'); draw(); })
       .on('change', '#ann-category', function () { category = this.value; UC.util.qs.set({ category: category }); draw(); })
       .on('click', '[data-action="read-all"]', function () { add('feed:read', rows.map(function (a) { return a.id; })); draw(); })
-      .on('click', '.ann-row', function () { open($(this).data('id')); });
+      .on('click', '.ann-row', function () { window.location.href = 'detail.html?id=' + encodeURIComponent($(this).data('id')); });
     load();
   });
 })(jQuery, window.UC);
