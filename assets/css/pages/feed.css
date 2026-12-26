@@ -23,3 +23,5 @@
 .feed-comment--verified { background: var(--color-success-soft); }
 .saved-row { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); }
 .saved-row > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.poll-option { display: grid; gap: var(--space-1); }
+.poll-option progress { width: 100%; }

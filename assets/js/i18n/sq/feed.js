@@ -75,6 +75,19 @@ UC.i18n.add('sq', {
       "latest": "Më të rejat",
       "official": "Veç zyrtare",
       "empty": "Ende s’ka postime për këtë temë."
+    },
+    "polls": {
+      "title": "Sondazhet",
+      "active": "Aktive",
+      "closed": "Të mbyllura",
+      "votes": "vota",
+      "create": "Krijo sondazh",
+      "question": "Pyetja",
+      "options": "Opsionet, një për rresht",
+      "closes": "Data e mbylljes",
+      "publish": "Publiko sondazhin",
+      "invalid": "Shkruaj pyetjen, 2 deri 6 opsione dhe një datë në të ardhmen.",
+      "empty": "S’ka sondazhe këtu."
     }
   }
 });

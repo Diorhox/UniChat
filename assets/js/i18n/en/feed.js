@@ -75,6 +75,19 @@ UC.i18n.add('en', {
       "latest": "Latest",
       "official": "Official only",
       "empty": "No posts on this topic yet."
+    },
+    "polls": {
+      "title": "Polls and surveys",
+      "active": "Active",
+      "closed": "Closed",
+      "votes": "votes",
+      "create": "Create a poll",
+      "question": "Question",
+      "options": "Options, one per line",
+      "closes": "Closing date",
+      "publish": "Publish poll",
+      "invalid": "Write a question, 2 to 6 options and a future date.",
+      "empty": "No polls here."
     }
   }
 });
