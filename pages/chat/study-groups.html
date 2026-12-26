@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study groups · UniChat</title>
+  <meta name="color-scheme" content="light dark">
+  <script>(function(){try{var m=JSON.parse(localStorage.getItem('uc:theme'))||'light';if(m==='system')m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=m}catch(e){}})();</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/shell.css">
+  <link rel="stylesheet" href="../../assets/css/pages/chat.css">
+</head>
+<!-- URL: ?tab=discover|mine|requests&q=&course=&faculty=&year=&open=1&group=<id> -->
+<body data-page="study-groups" data-nav="chat" data-roles="student" data-shell="app">
+  <main id="page-content" class="page__content">
+    <header class="page-header">
+      <div>
+        <h1 data-i18n="chat.groups.title"></h1>
+        <p class="page-header__sub" data-i18n="chat.groups.sub"></p>
+      </div>
+      <a class="btn btn--primary" href="create-group.html"><span data-icon="plus"></span><span data-i18n="chat.groups.create"></span></a>
+    </header>
+    <div class="chat-toolbar">
+      <span class="input-wrap input-wrap--icon chat-toolbar__search" id="group-search-wrap"><span data-icon="search"></span><input class="input" id="group-search" type="search" autocomplete="off" data-i18n-placeholder="chat.groups.search" data-i18n-aria-label="chat.groups.search"></span>
+      <div class="chat-toolbar__filters" id="group-filters" role="group" data-i18n-aria-label="chat.hub.filters"></div>
+      <div class="chat-toolbar__tabs" id="group-tabs"></div>
+    </div>
+    <div id="groups"></div>
+  </main>
+
+  <script src="../../assets/js/core/loader.js"
+          data-lang-files="chat"
+          data-data="chat-dates,notifications,chat-profiles,course-spaces,groups,join-requests,conversations,chat-states,messages,channel-posts"
+          data-page="chat/core,chat/components/message,chat/components/dialogs,chat/components/group-card,chat/study-groups"></script>
+</body>
+</html>

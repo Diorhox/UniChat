@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chat hub · UniChat</title>
+  <title>Chat · UniChat</title>
   <meta name="color-scheme" content="light dark">
   <script>(function(){try{var m=JSON.parse(localStorage.getItem('uc:theme'))||'light';if(m==='system')m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=m}catch(e){}})();</script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
@@ -11,10 +11,46 @@
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/components.css">
   <link rel="stylesheet" href="../../assets/css/shell.css">
+  <link rel="stylesheet" href="../../assets/css/pages/chat.css">
 </head>
-<body data-page="Chat hub" data-nav="chat" data-shell="app">
-  <!-- PLACEHOLDER. Replace this <main> with the real screen (keep id="page-content"). -->
-  <main id="page-content" class="page__content" data-stub data-stub-title="Chat hub" data-stub-owner="Dev 2" data-stub-figma="Chat hub · direct message"></main>
-  <script src="../../assets/js/core/loader.js"></script>
+<!-- One page for every conversation: direct, group, professor, polls (?panel=polls) and search (?q=).
+     URL: ?c=<conversation>&msg=<message>&q=<search>&type=<result type>&f=<list filter>&panel=info|members|files|links|polls&to=<user>&new=1 -->
+<body data-page="chat-hub" data-nav="chat" data-shell="app">
+  <main id="page-content" class="page__content page__content--flush">
+    <div class="chat" id="chat">
+
+      <section class="chat-list" aria-labelledby="chat-title">
+        <div class="chat-list__head" id="chat-list-head">
+          <h1 class="chat-list__title" id="chat-title" data-i18n="chat.hub.title"></h1>
+          <button type="button" class="btn btn--tonal chat-list__new" data-action="new-chat" aria-keyshortcuts="Control+N Alt+N"><span data-icon="plus"></span><span data-i18n="chat.hub.new"></span></button>
+        </div>
+        <div class="input-wrap input-wrap--icon input-wrap--action chat-list__search">
+          <span data-icon="search"></span>
+          <input class="input" id="chat-search" type="text" role="combobox" aria-expanded="false" aria-controls="chat-rows" aria-autocomplete="list" autocomplete="off" spellcheck="false" data-i18n-placeholder="chat.hub.search" data-i18n-aria-label="chat.hub.search">
+          <button type="button" class="icon-btn input-wrap__action" data-action="clear-search" data-i18n-aria-label="chat.search.clear" hidden><span data-icon="x"></span></button>
+        </div>
+        <div class="chat-filters" id="chat-filters" role="group" data-i18n-aria-label="chat.hub.filters"></div>
+        <div class="chat-list__rows" id="chat-rows"></div>
+        <nav class="chat-list__foot" id="chat-shortcuts" data-i18n-aria-label="chat.hub.shortcuts"></nav>
+      </section>
+
+      <section class="chat-thread" id="chat-thread" data-i18n-aria-label="chat.thread.label">
+        <header class="chat-head" id="chat-head"></header>
+        <div id="chat-bars"></div>
+        <div class="chat-messages" id="chat-messages" tabindex="0" role="region" data-i18n-aria-label="chat.thread.messages"></div>
+        <button type="button" class="chat-jump" id="chat-jump" data-action="to-bottom" data-i18n-aria-label="chat.thread.latest" hidden><span data-icon="chevd"></span></button>
+        <footer id="chat-footer"><div id="chat-composer"></div><div id="chat-closed" hidden></div></footer>
+      </section>
+
+      <div class="chat-panel-backdrop" data-action="close-panel"></div>
+      <aside class="chat-panel" id="chat-panel" data-i18n-aria-label="chat.panel.label"></aside>
+      <div class="sr-only" id="chat-live" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <script src="../../assets/js/core/loader.js"
+          data-lang-files="chat"
+          data-data="chat-dates,notifications,chat-profiles,course-spaces,groups,join-requests,conversations,chat-states,messages,channel-posts"
+          data-page="chat/core,chat/components/message,chat/components/composer,chat/components/dialogs,chat/chat-hub"></script>
 </body>
 </html>
