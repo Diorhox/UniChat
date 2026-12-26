@@ -18,6 +18,7 @@
     <h1 class="feed__title" data-i18n="feed.home.title">Home</h1>
     <div class="feed">
       <section class="feed__main">
+        <button type="button" class="btn btn--secondary feed__compose" data-action="compose" data-i18n="feed.post.prompt" hidden></button>
         <div id="feed-lanes"></div>
         <button type="button" class="btn btn--secondary btn--sm" data-action="sort"></button>
         <div id="feed-urgent" aria-live="polite"></div>
@@ -29,6 +30,6 @@
       </aside>
     </div>
   </main>
-  <script src="../../assets/js/core/loader.js" data-lang-files="feed" data-data="announcements" data-page="feed/home"></script>
+  <script src="../../assets/js/core/loader.js" data-lang-files="feed" data-data="announcements,posts" data-page="feed/home"></script>
 </body>
 </html>

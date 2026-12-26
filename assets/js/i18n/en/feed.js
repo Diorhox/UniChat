@@ -26,6 +26,21 @@ UC.i18n.add('en', {
       "course": "Course",
       "urgent": "Urgent",
       "general": "General"
+    },
+    "post": {
+      "prompt": "Share something with your campus…",
+      "create": "Create post",
+      "visibleTo": "Visible to",
+      "text": "Your post",
+      "publish": "Post",
+      "published": "Post published",
+      "required": "Write something first.",
+      "like": "Like"
+    },
+    "visibility": {
+      "university": "Whole university",
+      "faculty": "My faculty",
+      "year": "My year"
     }
   }
 });

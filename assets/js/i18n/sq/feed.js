@@ -26,6 +26,21 @@ UC.i18n.add('sq', {
       "course": "Lëndë",
       "urgent": "Urgjente",
       "general": "Të përgjithshme"
+    },
+    "post": {
+      "prompt": "Ndaj diçka me kampusin…",
+      "create": "Krijo postim",
+      "visibleTo": "E dukshme për",
+      "text": "Postimi yt",
+      "publish": "Posto",
+      "published": "Postimi u publikua",
+      "required": "Shkruaj diçka së pari.",
+      "like": "Pëlqe"
+    },
+    "visibility": {
+      "university": "Krejt universiteti",
+      "faculty": "Fakulteti im",
+      "year": "Viti im"
     }
   }
 });

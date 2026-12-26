@@ -14,3 +14,7 @@
   .feed { grid-template-columns: minmax(0, 1fr) 280px; }
   .feed__rail { display: block; }
 }
+.feed__compose { justify-content: flex-start; }
+.feed-card--community { border-color: var(--color-border); }
+.feed-card__body { white-space: pre-wrap; overflow-wrap: anywhere; }
+.feed__main > .feed__compose { justify-self: stretch; }

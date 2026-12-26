@@ -2,7 +2,7 @@
   'use strict';
   UC.ready(function () {
     var esc = UC.util.esc, t = function (k) { return UC.i18n.t(k); };
-    var user = UC.auth.current(), rows = [], users = {};
+    var user = UC.auth.current(), rows = [], posts = [], users = {};
     var LANES = ['official', 'community', 'my-courses'];
     var lane = UC.util.qs.get('lane');
     var oldest = UC.util.qs.get('sort') === 'oldest';
@@ -16,6 +16,44 @@
     }
     function date(iso) {
       return new Date(iso).toLocaleDateString(document.documentElement.lang, { day: 'numeric', month: 'short' });
+    }
+
+    function postCard(p) {
+      var author = users[p.authorId] || { name: '?', role: 'student' };
+      var liked = p.likes.indexOf(user.id) > -1;
+      var mark = UC.bookmarks.has({ type: 'post', id: p.id });
+      return '<article class="card feed-card feed-card--community" data-id="' + esc(p.id) + '">' +
+        '<header class="feed-card__head">' + UC.ui.avatar(author) +
+        '<div class="feed-card__who"><strong>' + esc(author.name) + '</strong><div class="text-2">' +
+        esc(date(p.createdAt)) + ' · ' + esc(t('feed.visibility.' + p.visibility)) + '</div></div>' + UC.ui.communityBadge() + '</header>' +
+        '<p class="feed-card__body">' + esc(p.body) + '</p><footer class="feed-card__foot">' +
+        UC.ui.button(t('feed.post.like') + ' (' + p.likes.length + ')', { variant: liked ? 'tonal' : 'ghost', size: 'sm', attrs: { 'data-action': 'like', 'aria-pressed': String(liked) } }) +
+        UC.ui.button(t(mark ? 'feed.home.saved' : 'feed.home.save'), { variant: 'ghost', size: 'sm', attrs: { 'data-action': 'save-post', 'aria-pressed': String(mark) } }) +
+        '</footer></article>';
+    }
+
+    function compose() {
+      var options = ['university', 'faculty', 'year'].filter(function (v) { return v !== 'year' || user.year; })
+        .map(function (v) { return '<option value="' + v + '"' + (v === 'faculty' ? ' selected' : '') + '>' + esc(t('feed.visibility.' + v)) + '</option>'; }).join('');
+      var m = UC.ui.modal.open({
+        title: t('feed.post.create'),
+        html: '<div class="field"><label for="post-vis">' + esc(t('feed.post.visibleTo')) + '</label><select id="post-vis" class="select">' + options + '</select></div>' +
+          '<div class="field"><label for="post-body">' + esc(t('feed.post.text')) + '</label><textarea id="post-body" class="textarea" rows="5" maxlength="1000" autofocus></textarea>' +
+          '<span class="field__error" aria-live="polite"></span><small class="text-2" id="post-count">0 / 1000</small></div>',
+        actions: [
+          { label: t('common.cancel') },
+          { label: t('feed.post.publish'), variant: 'primary', onClick: function () {
+            var $body = $('#post-body'), body = $body.val().trim();
+            if (!body) { UC.ui.fieldError($body.closest('.field'), t('feed.post.required')); return false; }
+            UC.api.collection('posts').create({ authorId: user.id, body: body, visibility: $('#post-vis').val(), likes: [], createdAt: UC.util.isoNow() })
+              .then(function () {
+                lane = 'community'; UC.util.qs.set({ lane: lane }); load();
+                UC.ui.toast(t('feed.post.published'), { type: 'success' });
+              }).catch(function () { UC.ui.toast(t('state.error.title'), { type: 'error' }); });
+          } }
+        ]
+      });
+      $(m.el).on('input', '#post-body', function () { $('#post-count').text(this.value.length + ' / 1000'); });
     }
 
     function card(a) {
@@ -49,11 +87,10 @@
       UC.ui.render('#feed-lanes', UC.ui.segmented(LANES.map(function (k) { return { key: k, label: t('feed.lane.' + k) }; }), lane));
       $('[data-action="sort"]').text(t(oldest ? 'feed.home.oldest' : 'feed.home.latest'));
       urgent();
-      // Community posts arrive with the "Create post" screen.
-      var list = lane === 'community' ? [] : rows.filter(function (r) { return lane === 'official' || r.category === 'course'; });
+      var list = lane === 'community' ? posts : rows.filter(function (r) { return lane === 'official' || r.category === 'course'; });
       if (oldest) { list = list.slice().reverse(); }
       if (!list.length) { return UC.ui.state('#feed-list', 'empty', { title: t('feed.home.empty') }); }
-      UC.ui.render('#feed-list', list.map(card).join(''));
+      UC.ui.render('#feed-list', list.map(lane === 'community' ? postCard : card).join(''));
     }
 
     function trending() {
@@ -67,15 +104,27 @@
       UC.ui.state('#feed-list', 'loading');
       Promise.all([
         UC.api.collection('announcements').list({ sort: '-createdAt' }),
-        UC.api.collection('users').list()
+        UC.api.collection('users').list(),
+        UC.api.collection('posts').list({ sort: '-createdAt' })
       ]).then(function (res) {
         rows = res[0].filter(function (r) { return r.status === 'published'; });
         res[1].forEach(function (u) { users[u.id] = u; });
+        posts = res[2];
         draw(); trending();
       }).catch(function () { UC.ui.state('#feed-list', 'error'); });
     }
 
+    $('[data-action="compose"]').prop('hidden', ['student', 'professor'].indexOf(user.role) < 0);
+
     $('#page-content')
+      .on('click', '[data-action="compose"]', compose)
+      .on('click', '[data-action="save-post"]', function () { UC.bookmarks.toggle({ type: 'post', id: $(this).closest('[data-id]').data('id') }); draw(); })
+      .on('click', '[data-action="like"]', function () {
+        var id = $(this).closest('[data-id]').data('id');
+        var p = posts.filter(function (x) { return x.id === id; })[0];
+        var likes = p.likes.indexOf(user.id) > -1 ? p.likes.filter(function (u) { return u !== user.id; }) : p.likes.concat(user.id);
+        UC.api.collection('posts').update(id, { likes: likes }).then(function () { p.likes = likes; draw(); });
+      })
       .on('click', '[data-seg]', function () { lane = $(this).data('seg'); UC.util.qs.set({ lane: lane }); draw(); })
       .on('click', '[data-action="sort"]', function () { oldest = !oldest; UC.util.qs.set({ sort: oldest ? 'oldest' : 'latest' }); draw(); })
       .on('click', '[data-action="retry"]', load)
