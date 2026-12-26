@@ -1,7 +1,31 @@
-/* UniChat · en translations for module "feed". Owner: see docs/CONTRIBUTING.md.
-   Keys follow  module.screen.element  (e.g. feed.title). Nested objects are flattened by UC.i18n.add(). */
 UC.i18n.add('en', {
-  feed: {
-    // title: '...'
+  "feed": {
+    "home": {
+      "title": "Home",
+      "trending": "Trending",
+      "latest": "Latest first",
+      "oldest": "Oldest first",
+      "save": "Save",
+      "saved": "Saved",
+      "ack": "Acknowledge",
+      "acked": "Acknowledged",
+      "urgent": "Urgent",
+      "read": "Read",
+      "empty": "Nothing here yet"
+    },
+    "lane": {
+      "official": "Official",
+      "community": "Community",
+      "my-courses": "My courses"
+    },
+    "category": {
+      "exams": "Exams",
+      "enrollment": "Enrollment",
+      "scholarships": "Scholarships",
+      "events": "Events",
+      "course": "Course",
+      "urgent": "Urgent",
+      "general": "General"
+    }
   }
 });

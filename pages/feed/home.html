@@ -11,10 +11,24 @@
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/components.css">
   <link rel="stylesheet" href="../../assets/css/shell.css">
+  <link rel="stylesheet" href="../../assets/css/pages/feed.css">
 </head>
 <body data-page="Home feed" data-nav="home" data-shell="app">
-  <!-- PLACEHOLDER. Replace this <main> with the real screen (keep id="page-content"). -->
-  <main id="page-content" class="page__content" data-stub data-stub-title="Home feed" data-stub-owner="Dev 3" data-stub-figma="Home feed · Official lane"></main>
-  <script src="../../assets/js/core/loader.js"></script>
+  <main id="page-content" class="page__content">
+    <h1 class="feed__title" data-i18n="feed.home.title">Home</h1>
+    <div class="feed">
+      <section class="feed__main">
+        <div id="feed-lanes"></div>
+        <button type="button" class="btn btn--secondary btn--sm" data-action="sort"></button>
+        <div id="feed-urgent" aria-live="polite"></div>
+        <div id="feed-list" class="feed__list"></div>
+      </section>
+      <aside class="feed__rail card">
+        <h2 data-i18n="feed.home.trending">Trending</h2>
+        <div id="feed-trending"></div>
+      </aside>
+    </div>
+  </main>
+  <script src="../../assets/js/core/loader.js" data-lang-files="feed" data-data="announcements" data-page="feed/home"></script>
 </body>
 </html>
