@@ -12,6 +12,16 @@ UC.i18n.add('sq', {
       "required": "Shkruaj së pari një koment.",
       "empty": "S’ka asgjë këtu.",
       "denied": "Veç stafi dhe adminët mund t’i shqyrtojnë njoftimet."
+    },
+    "dashboard": {
+      "title": "Paneli i adminit",
+      "users": "Përdoruesit",
+      "posts": "Postime në komunitet",
+      "reports": "Raportime të hapura",
+      "approvals": "Njoftime për aprovim",
+      "activity": "Aktiviteti i fundit",
+      "none": "Ende s’ka aktivitet.",
+      "denied": "Veç stafi dhe adminët mund ta hapin këtë faqe."
     }
   }
 });

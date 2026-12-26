@@ -1,2 +1,3 @@
-/* UniChat · page styles for module "admin". Only this module's developer edits this file.
-   Use BEM class names prefixed with the module (e.g. .admin-card__title) and CSS variables from tokens.css. */
+.dash-stats { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.dash-stat { display: grid; gap: var(--space-1); padding: var(--space-4); }
+.dash-stat strong { font-size: var(--fs-2xl); }

@@ -12,6 +12,16 @@ UC.i18n.add('en', {
       "required": "Write a comment first.",
       "empty": "Nothing here.",
       "denied": "Only staff and admins can review announcements."
+    },
+    "dashboard": {
+      "title": "Admin dashboard",
+      "users": "Users",
+      "posts": "Community posts",
+      "reports": "Open reports",
+      "approvals": "Announcements to approve",
+      "activity": "Recent activity",
+      "none": "No activity yet.",
+      "denied": "Only staff and admins can open this page."
     }
   }
 });
