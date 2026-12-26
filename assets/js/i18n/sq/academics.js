@@ -2,6 +2,6 @@
    Keys follow  module.screen.element  (e.g. academics.title). Nested objects are flattened by UC.i18n.add(). */
 UC.i18n.add('sq', {
   academics: {
-    // title: '...'
+    today: { title: 'Dita ime',subtitle:'Orët dhe afatet e tua' }
   }
 });
