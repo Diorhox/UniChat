@@ -65,7 +65,16 @@ UC.i18n.add('en', {
       "announcement": "Announcements",
       "post": "Posts",
       "remove": "Remove",
-      "empty": "Nothing saved yet. Save an announcement to find it here."
+      "empty": "Nothing saved yet. Save an announcement to find it here.",
+      "search": "Search saved…"
+    },
+    "topic": {
+      "follow": "Follow",
+      "following": "Following",
+      "top": "Top",
+      "latest": "Latest",
+      "official": "Official only",
+      "empty": "No posts on this topic yet."
     }
   }
 });

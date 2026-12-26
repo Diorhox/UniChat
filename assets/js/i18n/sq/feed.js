@@ -65,7 +65,16 @@ UC.i18n.add('sq', {
       "announcement": "Njoftime",
       "post": "Postime",
       "remove": "Largo",
-      "empty": "Ende s’ke ruajtur asgjë. Ruaj një njoftim që ta gjesh këtu."
+      "empty": "Ende s’ke ruajtur asgjë. Ruaj një njoftim që ta gjesh këtu.",
+      "search": "Kërko te të ruajturat…"
+    },
+    "topic": {
+      "follow": "Ndiq",
+      "following": "Po e ndjek",
+      "top": "Kryesoret",
+      "latest": "Më të rejat",
+      "official": "Veç zyrtare",
+      "empty": "Ende s’ka postime për këtë temë."
     }
   }
 });

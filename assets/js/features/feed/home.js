@@ -26,7 +26,9 @@
         '<header class="feed-card__head">' + UC.ui.avatar(author) +
         '<div class="feed-card__who"><strong>' + esc(author.name) + '</strong><div class="text-2">' +
         esc(date(p.createdAt)) + ' · ' + esc(t('feed.visibility.' + p.visibility)) + '</div></div>' + UC.ui.communityBadge() + '</header>' +
-        '<p class="feed-card__body">' + esc(p.body) + '</p><footer class="feed-card__foot">' +
+        '<p class="feed-card__body">' + esc(p.body).replace(/(^|\s)#([a-z0-9_-]+)/gi, function (m, gap, tag) {
+          return gap + '<a href="topic.html?tag=' + tag.toLowerCase() + '">#' + tag + '</a>';
+        }) + '</p><footer class="feed-card__foot">' +
         '<a href="post.html?id=' + encodeURIComponent(p.id) + '">' + esc(t('feed.detail.comments')) + ' (' + (p.comments || []).length + ')</a>' +
         UC.ui.button(t('feed.post.like') + ' (' + p.likes.length + ')', { variant: liked ? 'tonal' : 'ghost', size: 'sm', attrs: { 'data-action': 'like', 'aria-pressed': String(liked) } }) +
         UC.ui.button(t(mark ? 'feed.home.saved' : 'feed.home.save'), { variant: 'ghost', size: 'sm', attrs: { 'data-action': 'save-post', 'aria-pressed': String(mark) } }) +
@@ -98,7 +100,7 @@
       var count = {};
       rows.forEach(function (r) { count[r.category] = (count[r.category] || 0) + 1; });
       var top = Object.keys(count).sort(function (a, b) { return count[b] - count[a]; }).slice(0, 6);
-      UC.ui.render('#feed-trending', top.map(function (c) { return UC.ui.chip('#' + t('feed.category.' + c)); }).join(' '));
+      UC.ui.render('#feed-trending', top.map(function (c) { return '<a href="topic.html?tag=' + encodeURIComponent(c) + '">' + UC.ui.chip('#' + t('feed.category.' + c)) + '</a>'; }).join(' '));
     }
 
     function load() {

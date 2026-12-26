@@ -4,6 +4,7 @@
     var esc = UC.util.esc, t = function (k) { return UC.i18n.t(k); };
     var items = [], tab = 'all', query = '';
 
+    $('#saved-search').attr('placeholder', t('feed.saved.search'));
     function saved() { return items.filter(function (i) { return UC.bookmarks.has({ type: i.type, id: i.id }); }); }
     function draw() {
       var all = saved();
