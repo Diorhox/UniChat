@@ -88,6 +88,20 @@ UC.i18n.add('sq', {
       "publish": "Publiko sondazhin",
       "invalid": "Shkruaj pyetjen, 2 deri 6 opsione dhe një datë në të ardhmen.",
       "empty": "S’ka sondazhe këtu."
+    },
+    "ask": {
+      "title": "Pyet kampusin",
+      "button": "Bëj një pyetje",
+      "search": "Kërko pyetje…",
+      "newest": "Më të rejat",
+      "unanswered": "Pa përgjigje",
+      "verified": "Me përgjigje të verifikuar",
+      "mine": "Pyetjet e mia",
+      "answers": "përgjigje",
+      "question": "Pyetja jote",
+      "publish": "Publiko pyetjen",
+      "required": "Shkruaj së pari pyetjen.",
+      "empty": "S’ka pyetje këtu."
     }
   }
 });

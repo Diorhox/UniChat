@@ -88,6 +88,20 @@ UC.i18n.add('en', {
       "publish": "Publish poll",
       "invalid": "Write a question, 2 to 6 options and a future date.",
       "empty": "No polls here."
+    },
+    "ask": {
+      "title": "Ask the campus",
+      "button": "Ask a question",
+      "search": "Search questions…",
+      "newest": "Newest",
+      "unanswered": "Unanswered",
+      "verified": "Verified answers",
+      "mine": "My questions",
+      "answers": "answers",
+      "question": "Your question",
+      "publish": "Publish question",
+      "required": "Write your question first.",
+      "empty": "No questions here."
     }
   }
 });
