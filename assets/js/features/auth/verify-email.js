@@ -55,7 +55,8 @@
         return UC.auth.login(pending.email, pending.password);
       }).then(function (user) {
         UC.store.remove('pendingUser');
-        location.href = UC.url(UC.auth.homeFor(user.role)); // TODO: onboarding / role verification once built
+        // TODO: send other roles to role verification once built
+        location.href = UC.url(pending.requestedRole === 'student' ? 'pages/auth/onboarding.html' : UC.auth.homeFor(user.role));
       }).catch(function () { UC.ui.setLoading($btn, false); UC.ui.toast(t('state.error.text'), { type: 'error' }); });
     });
   });

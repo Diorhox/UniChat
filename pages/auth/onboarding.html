@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Onboarding · UniChat</title>
+  <meta name="color-scheme" content="light dark">
+  <!-- Applies the saved theme before first paint (the ONLY inline script allowed in a page). -->
+  <script>(function(){try{var m=JSON.parse(localStorage.getItem('uc:theme'))||'light';if(m==='system')m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=m}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/shell.css">
+  <link rel="stylesheet" href="../../assets/css/pages/auth.css">
+</head>
+<body data-page="onboarding" data-shell="none">
+  <main id="page-content" class="auth-card-page">
+    <div class="auth-card onb" hidden>
+      <div class="onb__top"><strong id="onb-count"></strong><span class="onb__dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <h1 id="onb-title"></h1>
+      <p class="text-2" id="onb-sub"></p>
+      <section class="auth-card__stack" data-panel="1" hidden><div class="field"><label class="field__label" for="faculty" data-i18n="auth.onb.faculty"></label><select class="select" id="faculty"></select></div><div class="field"><label class="field__label" for="program" data-i18n="auth.onb.program"></label><select class="select" id="program"></select></div><div class="field"><label class="field__label" for="level" data-i18n="auth.onb.level"></label><select class="select" id="level"></select></div></section>
+      <section class="auth-card__stack" data-panel="2" hidden>
+        <span class="input-wrap input-wrap--icon"><span data-icon="search"></span><input class="input" id="search" type="search" data-i18n-placeholder="auth.onb.search" data-i18n-aria-label="auth.onb.search"></span>
+        <div class="onb__courses" id="courses"></div>
+      </section>
+      <section class="auth-card__stack" data-panel="3" hidden>
+        <h2 class="onb__h" data-i18n="auth.onb.interests"></h2><div class="onb__chips" id="interests"></div>
+        <h2 class="onb__h" data-i18n="auth.onb.notifications"></h2><div class="auth-card__stack" id="notify"></div>
+      </section>
+      <div class="onb__actions"><button class="btn btn--secondary btn--lg" type="button" id="back" data-i18n="auth.onb.back"></button><button class="btn btn--primary btn--lg" type="button" id="next"></button></div>
+      <a class="onb__skip" id="skip" data-i18n="auth.onb.skip"></a>
+    </div>
+  </main>
+  <script src="../../assets/js/core/loader.js" data-lang-files="auth" data-data="chat-dates,chat-profiles,course-spaces" data-page="auth/onboarding"></script>
+</body>
+</html>

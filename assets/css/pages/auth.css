@@ -66,3 +66,22 @@
   .auth-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .role-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+/* onboarding wizard */
+.onb { display: flex; flex-direction: column; gap: var(--space-4); min-height: 640px; }
+.onb[hidden], .onb [hidden] { display: none; }
+.onb__top { display: flex; align-items: center; justify-content: space-between; color: var(--color-primary); }
+.onb__dots { display: flex; gap: 6px; }
+.onb__dots i { width: 8px; height: 6px; border-radius: 3px; background: var(--color-border-strong); }
+.onb__dots i.is-on { width: 26px; background: var(--color-primary); }
+.onb__courses { display: grid; gap: var(--space-2); }
+.onb__course { padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); color: var(--color-text); }
+.onb__course:has(input:checked) { border-color: var(--color-primary); background: var(--color-primary-soft); }
+.onb__code { margin-left: auto; }
+.onb__h { font-size: var(--fs-md); }
+.onb__chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.onb__chip { border: 0; cursor: pointer; }
+.onb__chip[aria-pressed="true"] { background: var(--color-primary-soft); color: var(--color-primary); }
+.onb__actions { display: flex; gap: var(--space-2); margin-top: auto; }
+.onb__actions #next { flex: 1; }
+.onb__skip { text-align: center; }
