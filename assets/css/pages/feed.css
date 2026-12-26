@@ -21,3 +21,5 @@
 .feed-comment { background: var(--color-surface-2); border-radius: var(--radius-md); padding: var(--space-3); }
 .feed-comment--reply { margin-left: var(--space-8); }
 .feed-comment--verified { background: var(--color-success-soft); }
+.saved-row { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); }
+.saved-row > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }

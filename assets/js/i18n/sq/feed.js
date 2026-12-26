@@ -57,6 +57,15 @@ UC.i18n.add('sq', {
       "newest": "Më të rejat",
       "verified": "Përgjigje e verifikuar",
       "missing": "Postimi s’u gjet"
+    },
+    "saved": {
+      "title": "Të ruajtura",
+      "intro": "Krejt çka ke ruajtur, në një vend.",
+      "all": "Të gjitha",
+      "announcement": "Njoftime",
+      "post": "Postime",
+      "remove": "Largo",
+      "empty": "Ende s’ke ruajtur asgjë. Ruaj një njoftim që ta gjesh këtu."
     }
   }
 });

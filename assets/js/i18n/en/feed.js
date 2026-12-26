@@ -57,6 +57,15 @@ UC.i18n.add('en', {
       "newest": "Newest",
       "verified": "Verified answer",
       "missing": "Post not found"
+    },
+    "saved": {
+      "title": "Saved",
+      "intro": "Everything you bookmarked in one place.",
+      "all": "All",
+      "announcement": "Announcements",
+      "post": "Posts",
+      "remove": "Remove",
+      "empty": "Nothing saved yet. Save an announcement to find it here."
     }
   }
 });
