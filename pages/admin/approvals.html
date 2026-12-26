@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Announcement approvals · UniChat</title>
+  <title>Approvals · UniChat</title>
   <meta name="color-scheme" content="light dark">
   <script>(function(){try{var m=JSON.parse(localStorage.getItem('uc:theme'))||'light';if(m==='system')m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=m}catch(e){}})();</script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
@@ -11,10 +11,16 @@
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/components.css">
   <link rel="stylesheet" href="../../assets/css/shell.css">
+  <link rel="stylesheet" href="../../assets/css/pages/announcements.css">
 </head>
-<body data-page="Announcement approvals" data-nav="admin" data-shell="app" data-roles="staff,admin">
-  <!-- PLACEHOLDER. Replace this <main> with the real screen (keep id="page-content"). -->
-  <main id="page-content" class="page__content" data-stub data-stub-title="Announcement approvals" data-stub-owner="Dev 3" data-stub-figma="Announcement approvals (staff)"></main>
-  <script src="../../assets/js/core/loader.js"></script>
+<body data-page="Approvals" data-nav="admin" data-shell="app">
+  <main id="page-content" class="page__content">
+    <h1 class="ann__title" data-i18n="admin.approvals.title">Announcement approvals</h1>
+    <div class="ann">
+      <div id="ap-tabs"></div>
+      <div id="ap-list" class="ann__list"></div>
+    </div>
+  </main>
+  <script src="../../assets/js/core/loader.js" data-lang-files="admin,feed" data-data="announcements" data-page="admin/approvals"></script>
 </body>
 </html>

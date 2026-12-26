@@ -1,7 +1,17 @@
-/* UniChat · sq translations for module "admin". Owner: see docs/CONTRIBUTING.md.
-   Keys follow  module.screen.element  (e.g. admin.title). Nested objects are flattened by UC.i18n.add(). */
 UC.i18n.add('sq', {
-  admin: {
-    // title: '...'
+  "admin": {
+    "approvals": {
+      "title": "Aprovimi i njoftimeve",
+      "pending": "Në pritje",
+      "published": "Të aprovuara",
+      "rejected": "Të refuzuara",
+      "approve": "Aprovo dhe publiko",
+      "reject": "Refuzo",
+      "changes": "Kërko ndryshime",
+      "comment": "Koment për autorin",
+      "required": "Shkruaj së pari një koment.",
+      "empty": "S’ka asgjë këtu.",
+      "denied": "Veç stafi dhe adminët mund t’i shqyrtojnë njoftimet."
+    }
   }
 });
