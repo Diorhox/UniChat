@@ -1,0 +1,52 @@
+(function ($, UC) {
+  'use strict';
+  UC.ready(function () {
+    var $root = $('#screen-root');
+    var esc = UC.util.esc;
+    var t = UC.i18n.t;
+    var userKey = UC.auth.current().id;
+    var tasksKey = 'academics:tasks:' + userKey;
+    var doneKey = 'academics:done:' + userKey;
+
+    UC.ui.state($root, 'loading');
+    UC.api.collection('assignments').list().then(function (assignments) {
+      function draw() {
+        var done = UC.store.get(doneKey, []);
+        var all = assignments.concat(UC.store.get(tasksKey, []));
+        all.sort(function (a, b) { return a.dueAt.localeCompare(b.dueAt); });
+
+        var list = all.map(function (a) {
+          var checked = done.indexOf(a.id) > -1;
+          return '<label class="card academics-task"><input type="checkbox" data-id="' + esc(a.id) + '"' + (checked ? ' checked' : '') + '>' +
+            '<span' + (checked ? ' class="academics-done"' : '') + '>' + esc(a.title) + '</span>' +
+            '<small>' + esc((a.courseId || '') + ' ' + a.dueAt.replace('T', ' ')) + '</small></label>';
+        }).join('') || '<p>' + esc(t('academics.assignments.empty')) + '</p>';
+
+        UC.ui.render($root,
+          '<form id="task-form" class="academics-form">' +
+          '<input class="input" name="title" required aria-label="' + esc(t('academics.assignments.task')) + '" placeholder="' + esc(t('academics.assignments.task')) + '">' +
+          '<input class="input" name="dueAt" type="datetime-local" required aria-label="' + esc(t('academics.assignments.due')) + '">' +
+          '<button type="submit" class="btn btn--secondary">' + esc(t('academics.assignments.add')) + '</button></form>' + list);
+      }
+
+      $('#page-content').on('change', '[type="checkbox"]', function () {
+        var id = $(this).attr('data-id');
+        var checked = this.checked;
+        UC.store.update(doneKey, function (ids) {
+          return checked ? ids.concat(id) : ids.filter(function (x) { return x !== id; });
+        }, []);
+        draw();
+      });
+
+      $('#page-content').on('submit', '#task-form', function (e) {
+        e.preventDefault();
+        var task = { id: 'task_' + Date.now(), title: this.elements.title.value.trim(), dueAt: this.elements.dueAt.value };
+        if (!task.title) { return; }
+        UC.store.update(tasksKey, function (list) { return list.concat(task); }, []);
+        draw();
+      });
+
+      draw();
+    }).catch(function () { UC.ui.state($root, 'error'); });
+  });
+})(jQuery, window.UC);
