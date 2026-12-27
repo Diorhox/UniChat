@@ -184,12 +184,23 @@
   /* ---------- boot ---------- */
   $(function () {
     UC.theme.apply(); UC.i18n.init();
+    // pages without the app shell (welcome, login, sign-up) still need a language switch
+    function pageLangSwitch() {
+      var $slot = $('[data-lang-slot]');
+      var $box = $('<div class="langswitch langswitch--page' + ($slot.length ? '' : ' langswitch--corner') + '" role="group" data-i18n-aria-label="shell.language">' +
+        '<button type="button" data-lang="sq">SQ</button><button type="button" data-lang="en">EN</button></div>');
+      function mark() { $box.find('button').each(function () { $(this).attr('aria-pressed', this.getAttribute('data-lang') === UC.i18n.lang); }); }
+      $box.on('click', 'button', function () { UC.i18n.setLang(this.getAttribute('data-lang')); });
+      $(document).on('uc:lang', function () { UC.ui.clearFieldErrors(document.body); mark(); });
+      mark();
+      if ($slot.length) { $slot.append($box); } else { $('body').append($box); }
+    }
     var d = document.body.dataset, mode = d.shell || 'app', user = UC.auth.current();
     $('body').append('<div id="toast-root" class="toast-root" aria-live="polite"></div>');
 
     if (mode === 'none' || (mode === 'auto' && !user)) {
       if (d.redirectAuth !== undefined && user) { location.replace(UC.url(UC.auth.homeFor(user.role))); return; }
-      stubs(); UC.i18n.apply(document); UC.icon.apply(document); UC.bootDone(); return;
+      stubs(); pageLangSwitch(); UC.i18n.apply(document); UC.icon.apply(document); UC.bootDone(); return;
     }
     user = guard(mode);
     if (!user) { return; }

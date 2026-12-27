@@ -55,6 +55,7 @@
         .catch(function () { UC.ui.setLoading($btn, false); UC.ui.toast(t('state.error.text'), { type: 'error' }); });
     }
 
+    $(document).on('uc:lang', function () { location.reload(); }); // choices are saved, so nothing is lost
     $('.onb').prop('hidden', false);
     $('[data-panel="' + step + '"]').prop('hidden', false);
     $('#onb-count').text(t('auth.onb.step', { n: step }));

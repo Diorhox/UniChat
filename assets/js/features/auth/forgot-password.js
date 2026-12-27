@@ -16,6 +16,7 @@
       $('.strength').attr('data-score', score);
       $('#strength-text').text((v ? t('auth.reset.level' + score) + '. ' : '') + t('auth.reset.rules'));
     });
+    $(document).on('uc:lang', function () { $('#new-password, #reset-form #password').first().trigger('input'); });
     $('#page-content').on('submit', 'form', function (e) {
       e.preventDefault();
       var $form = $(this), $btn = $form.find('[type="submit"]'), $email = $form.find('#email'), $pw = $form.find('#password');

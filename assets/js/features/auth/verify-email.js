@@ -25,7 +25,9 @@
       for (var i = 0; i < digits.length && from + i < 6; i++) { $boxes.eq(from + i).val(digits[i]); }
       $boxes.eq(Math.min(from + digits.length, 5)).trigger('focus');
     }
-    $('#verify-to').text(t('auth.verify.to', { email: pending.email }));
+    function sentTo() { $('#verify-to').text(t('auth.verify.to', { email: pending.email })); }
+    sentTo();
+    $(document).on('uc:lang', function () { sentTo(); tick(); error(''); });
     tick(); setInterval(tick, 1000);
     $boxes.on('input', function () {
       var d = this.value.replace(/\D/g, ''); this.value = ''; error('');

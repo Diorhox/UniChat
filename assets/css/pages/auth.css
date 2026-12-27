@@ -108,3 +108,10 @@
 @media (min-width: 1024px) { .vr { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
 
 #f-program[hidden], #f-year[hidden] { display: none; }
+
+/* phones: let the form shrink with the screen (long demo and link rows were widening it) */
+.auth__form { grid-template-columns: minmax(0, 1fr); min-width: 0; }
+/* room for the language switch above centred cards */
+.auth-card-page { padding-top: 56px; }
+/* long Albanian labels wrap instead of spilling out */
+.auth__form .btn--block { height: auto; min-height: 44px; white-space: normal; padding-block: var(--space-2); }

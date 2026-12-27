@@ -6,7 +6,8 @@
     var doc = DOCS[UC.util.qs.get('doc')] ? UC.util.qs.get('doc') : 'guidelines', observer;
     function draw() {
       var keys = DOCS[doc];
-      $('#toc').html(Object.keys(DOCS).map(function (d) { return '<a href="?doc=' + d + '"' + (d === doc ? ' aria-current="page"' : '') + '><strong>' + esc(t('help.' + d)) + '</strong></a>'; }).join('') +
+      var back = UC.auth.current() ? '' : '<a href="../auth/login.html" id="doc-back">← ' + esc(t('help.back')) + '</a>';
+      $('#toc').html(back + Object.keys(DOCS).map(function (d) { return '<a href="?doc=' + d + '"' + (d === doc ? ' aria-current="page"' : '') + '><strong>' + esc(t('help.' + d)) + '</strong></a>'; }).join('') +
         '<small class="text-2">' + esc(t('help.toc')) + '</small>' + keys.map(function (k, i) { return '<a href="#' + k + '">' + (i + 1) + '. ' + esc(t('help.' + k + 't')) + '</a>'; }).join(''));
       $('#doc').html('<h1>' + esc(t('help.' + doc)) + '</h1><div class="doc-meta"><span class="chip">' + esc(t('help.updated')) + '</span><span class="chip">' + esc(t('help.version')) + '</span></div>' +
         keys.map(function (k, i) { return '<section id="' + k + '"><h2>' + (i + 1) + '. ' + esc(t('help.' + k + 't')) + '</h2><p class="text-2">' + esc(t('help.' + k)) + '</p></section>'; }).join('') +
@@ -24,6 +25,8 @@
       if (u) { UC.store.set('guidelines:' + u.id, '1.2'); }
       UC.ui.toast(t('help.noted'), { type: 'success' });
     });
+    // guests have no menu: go back where they came from (welcome, login or sign-up)
+    $('#toc').on('click', '#doc-back', function (e) { if (document.referrer && history.length > 1) { e.preventDefault(); history.back(); } });
     $(document).on('uc:lang', draw);
     draw();
   });

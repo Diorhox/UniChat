@@ -106,3 +106,8 @@
 .dev-panel label { display: grid; gap: 4px; color: var(--color-text-2); }
 .dev-panel .check { color: var(--color-text); }
 @media (max-width: 767px) { .dev-panel { bottom: calc(var(--bottomnav-h) + 60px); } }
+
+/* language switch on pages without the app shell: stays visible on phones */
+.langswitch.langswitch--page { display: inline-flex; }
+.langswitch--corner { position: absolute; top: 12px; right: 16px; z-index: 5; }
+@media print { .langswitch--page { display: none; } }
