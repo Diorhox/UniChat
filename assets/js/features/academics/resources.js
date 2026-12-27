@@ -7,11 +7,13 @@
     var t = UC.i18n.t;
     var key = 'academics:uploads:' + UC.auth.current().id;
     var seed = [];
+    var onlySaved = UC.util.qs.get('saved', '') === '1';
 
     function draw() {
       var q = String($('#resource-search').val() || '').toLowerCase();
       var list = UC.store.get(key, []).concat(seed).filter(function (r) {
-        return (r.title + ' ' + r.courseId).toLowerCase().indexOf(q) > -1;
+        return (r.title + ' ' + r.courseId).toLowerCase().indexOf(q) > -1 &&
+          (!onlySaved || UC.bookmarks.has({ type: 'resource', id: r.id }));
       });
       if ($('#resource-sort').val() === 'title') {
         list.sort(function (a, b) { return a.title.localeCompare(b.title); });
@@ -20,8 +22,15 @@
         var type = r.file.split('.').pop().toUpperCase();
         return '<article class="card"><div class="academics-person"><span class="academics-file academics-file--' + esc(type.toLowerCase()) + '" aria-hidden="true">' + esc(type) + '</span>' +
           '<div><h2>' + esc(r.title) + '</h2><small>' + esc(r.file) + '</small></div></div>' +
-          '<p><span class="academics-badge">' + esc(r.courseId) + '</span></p></article>';
+          '<p class="academics-course__top"><span class="academics-badge">' + esc(r.courseId) + '</span>' +
+          bookmarkButton(r) + '</p></article>';
       }).join('') || '<p>' + esc(t('academics.resources.empty')) + '</p>');
+    }
+
+    function bookmarkButton(r) {
+      var on = UC.bookmarks.has({ type: 'resource', id: r.id });
+      return '<button type="button" class="btn ' + (on ? 'btn--tonal' : 'btn--secondary') + '" data-bookmark="' + esc(r.id) + '" aria-pressed="' + on + '">' +
+        esc(t(on ? 'academics.resources.saved' : 'academics.resources.save')) + '</button>';
     }
 
     function label(name) { return esc(t('academics.resources.' + name)); }
@@ -39,7 +48,8 @@
         '<button type="submit" class="btn btn--secondary">' + label('upload') + '</button></form>' +
         '<p class="academics-form"><input type="search" class="input" id="resource-search" aria-label="' + label('search') + '" placeholder="' + label('search') + '" value="' + esc(UC.util.qs.get('q', '')) + '">' +
         '<select class="input" id="resource-sort" aria-label="' + label('sort') + '"><option value="new">' + label('newest') + '</option>' +
-        '<option value="title"' + (UC.util.qs.get('sort', '') === 'title' ? ' selected' : '') + '>' + label('az') + '</option></select></p>' +
+        '<option value="title"' + (UC.util.qs.get('sort', '') === 'title' ? ' selected' : '') + '>' + label('az') + '</option></select>' +
+        '<button type="button" class="btn btn--secondary" data-view="saved" aria-pressed="' + onlySaved + '">' + label('onlySaved') + '</button></p>' +
         '<div id="resource-list" class="academics-grid"></div>');
       draw();
     }, function () { UC.ui.state($root, 'error'); });
@@ -51,6 +61,18 @@
 
     $root.on('change', '#resource-sort', function () {
       UC.util.qs.set({ sort: this.value });
+      draw();
+    });
+
+    $root.on('click', '[data-bookmark]', function () {
+      UC.bookmarks.toggle({ type: 'resource', id: $(this).attr('data-bookmark') });
+      draw();
+    });
+
+    $root.on('click', '[data-view="saved"]', function () {
+      onlySaved = !onlySaved;
+      $(this).attr('aria-pressed', onlySaved);
+      UC.util.qs.set({ saved: onlySaved ? '1' : '' });
       draw();
     });
 
