@@ -48,12 +48,22 @@
             '<small class="academics-due academics-due--' + urgency(a.dueAt) + '">' + esc(a.dueAt.replace('T', ' ')) + '</small>' + remove + '</div>';
         }).join('') || '<p>' + esc(t('academics.assignments.empty')) + '</p>';
 
+        // share of finished assignments for each followed course
+        var progress = follow.map(function (courseId) {
+          var items = followed.filter(function (a) { return a.courseId === courseId; });
+          if (!items.length) { return ''; }
+          var finished = items.filter(function (a) { return done.indexOf(a.id) > -1; }).length;
+          var percent = Math.round(finished / items.length * 100);
+          return '<p><label>' + esc(courseId + ' · ' + percent + '%') + '<progress max="100" value="' + percent + '"></progress></label></p>';
+        }).join('');
+
         UC.ui.render($root,
           '<form id="task-form" class="academics-form">' +
           '<input class="input" name="title" required aria-label="' + esc(t('academics.assignments.task')) + '" placeholder="' + esc(t('academics.assignments.task')) + '">' +
           '<input class="input" name="dueAt" type="datetime-local" required aria-label="' + esc(t('academics.assignments.due')) + '">' +
           '<button type="submit" class="btn btn--secondary">' + esc(t('academics.assignments.add')) + '</button></form>' +
-          '<div class="academics-form">' + tabs + '</div>' + list);
+          '<div class="academics-form">' + tabs + '</div>' + list +
+          (progress ? '<div class="card academics-progress"><h2>' + esc(t('academics.assignments.progress')) + '</h2>' + progress + '</div>' : ''));
       }
 
       $('#page-content').on('change', '[type="checkbox"]', function () {
