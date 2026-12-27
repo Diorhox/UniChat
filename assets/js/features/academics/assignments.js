@@ -24,10 +24,13 @@
 
         var list = all.map(function (a) {
           var checked = done.indexOf(a.id) > -1;
-          return '<label class="card academics-task"><input type="checkbox" data-id="' + esc(a.id) + '"' + (checked ? ' checked' : '') + '>' +
-            '<span' + (checked ? ' class="academics-done"' : '') + '>' + esc(a.title) + '</span>' +
+          // only the student's own tasks can be deleted, not course assignments
+          var remove = a.id.indexOf('task_') === 0 ? '<button type="button" class="btn btn--secondary" data-action="remove" data-id="' + esc(a.id) + '" aria-label="' +
+            esc(t('academics.assignments.remove') + ': ' + a.title) + '">✕</button>' : '';
+          return '<div class="card academics-task"><label><input type="checkbox" data-id="' + esc(a.id) + '"' + (checked ? ' checked' : '') + '> ' +
+            '<span' + (checked ? ' class="academics-done"' : '') + '>' + esc(a.title) + '</span></label>' +
             (a.courseId ? '<small>' + esc(a.courseId) + '</small>' : '') +
-            '<small class="academics-due academics-due--' + urgency(a.dueAt) + '">' + esc(a.dueAt.replace('T', ' ')) + '</small></label>';
+            '<small class="academics-due academics-due--' + urgency(a.dueAt) + '">' + esc(a.dueAt.replace('T', ' ')) + '</small>' + remove + '</div>';
         }).join('') || '<p>' + esc(t('academics.assignments.empty')) + '</p>';
 
         UC.ui.render($root,
@@ -43,6 +46,12 @@
         UC.store.update(doneKey, function (ids) {
           return checked ? ids.concat(id) : ids.filter(function (x) { return x !== id; });
         }, []);
+        draw();
+      });
+
+      $('#page-content').on('click', '[data-action="remove"]', function () {
+        var id = $(this).attr('data-id');
+        UC.store.update(tasksKey, function (list) { return list.filter(function (x) { return x.id !== id; }); }, []);
         draw();
       });
 
