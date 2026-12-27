@@ -1,12 +1,19 @@
 (function ($, UC) {
   'use strict';
   UC.ready(function () {
+    $(document).on('uc:lang', function () { window.location.reload(); });
     var $root = $('#screen-root');
     var day = new Date().toLocaleDateString('en-US', { weekday: 'long' });
     var esc = UC.util.esc;
 
     var pages = { courses: 'courses', 'my-courses': 'mine', timetable: 'timetable', calendar: 'calendar', 'academic-calendar': 'terms',
       assignments: 'assignments', planner: 'planner', gpa: 'gpa', professors: 'people', resources: 'resources', forms: 'forms', feedback: 'feedback' };
+
+    // these pages have data-roles="student", so other roles must not see the links
+    UC.auth.define('academicsStudentTools', ['student']);
+    if (!UC.auth.can('academicsStudentTools')) {
+      ['assignments', 'planner', 'gpa', 'feedback'].forEach(function (file) { delete pages[file]; });
+    }
 
     $root.before('<nav class="academics-form" aria-label="Academics">' + Object.keys(pages).map(function (file) {
       return '<a class="btn btn--secondary" href="' + file + '.html">' + esc(UC.i18n.t('academics.' + pages[file] + '.title')) + '</a>';
