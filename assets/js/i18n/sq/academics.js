@@ -10,7 +10,9 @@ UC.i18n.add('sq', {
     gpa: { title: 'Kalkulatori i mesatares', subtitle: 'Ruhet vetëm në këtë shfletues', average: 'Mesatarja e ponderuar',
       course: 'Lënda', grade: 'Nota', add: 'Shto lëndë', remove: 'Fshi lëndën' },
     assignments: { title: 'Detyrat', subtitle: 'Përcjelli afatet', task: 'Detyrë e re', due: 'Afati', add: 'Shto detyrë', empty: 'S’ke detyra' },
-    mine: { title: 'Lëndët e mia', subtitle: 'Lëndët që po i ndjek këtë semestër', empty: 'Ende s’po ndjek asnjë lëndë', browse: 'Shfleto katalogun' },
-        planner: { title: 'Planifikuesi i mësimit', subtitle: 'Qëndro i fokusuar', focus: 'Fokus', short: 'Pushim i shkurtër', long: 'Pushim i gjatë', start: 'Fillo', pause: 'Ndalo', reset: 'Rifillo', done: 'Pomodoro sot', finished: 'Sesioni përfundoi' },
+    planner: { title: 'Planifikuesi i mësimit', subtitle: 'Qëndro i fokusuar', focus: 'Fokus', short: 'Pushim i shkurtër', long: 'Pushim i gjatë',
+      start: 'Fillo', pause: 'Ndalo', reset: 'Rifillo', done: 'Pomodoro sot', finished: 'Sesioni përfundoi' },
+    calendar: { title: 'Kalendari i provimeve', subtitle: 'Provimet dhe afatet', previous: 'Muaji i kaluar', next: 'Muaji tjetër' },
+    mine: { title: 'Lëndët e mia', subtitle: 'Lëndët që po i ndjek këtë semestër', empty: 'Ende s’po ndjek asnjë lëndë', browse: 'Shfleto katalogun' }
   }
 });
