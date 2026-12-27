@@ -1,7 +1,7 @@
 (function ($, UC) {
   'use strict';
   UC.ready(function () {
-        $(document).on('uc:lang', function () { window.location.reload(); });
+    $(document).on('uc:lang', function () { window.location.reload(); });
     var $root = $('#screen-root');
     var esc = UC.util.esc;
     var t = UC.i18n.t;
@@ -10,7 +10,12 @@
     UC.ui.state($root, 'loading');
     UC.api.collection('courses').list().then(function (courses) {
       var follow = UC.store.get(key, []);
-      var mine = courses.filter(function (c) { return follow.indexOf(c.id) > -1; });
+      // professors see the courses they teach, everyone else the ones they follow
+      var me = UC.auth.current().id;
+      UC.auth.define('academicsTeaching', ['professor']);
+      var mine = courses.filter(function (c) {
+        return UC.auth.can('academicsTeaching') ? c.professorId === me : follow.indexOf(c.id) > -1;
+      });
       var link = '<p><a class="btn btn--secondary" href="courses.html">' + esc(t('academics.mine.browse')) + '</a></p>';
 
       if (!mine.length) {
