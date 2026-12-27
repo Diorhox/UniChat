@@ -37,3 +37,10 @@
 .academics-done {
   text-decoration: line-through;
 }
+.academics-timer {
+  text-align: center;
+}
+.academics-clock {
+  font-size: 48px;
+  font-weight: 700;
+}
