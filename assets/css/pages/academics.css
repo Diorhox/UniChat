@@ -17,3 +17,12 @@
 @media (min-width: 1024px) {
   .academics-week { grid-template-columns: repeat(5, 1fr); }
 }
+.academics-gpa {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px 72px auto;
+  gap: 8px;
+  margin-top: var(--space-4);
+}
+.academics-gpa .input {
+  min-width: 0;
+}
