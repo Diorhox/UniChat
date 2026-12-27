@@ -3,15 +3,42 @@
   UC.ready(function () {
     var $root = $('#screen-root');
     var esc = UC.util.esc;
+    var t = UC.i18n.t;
+    var all = [];
+    var key = 'academics:follow:' + UC.auth.current().id;
+
+    function draw() {
+      var q = UC.util.qs.get('q', '').toLowerCase();
+      var follow = UC.store.get(key, []);
+      var list = all.filter(function (c) { return (c.code + ' ' + c.name).toLowerCase().indexOf(q) > -1; });
+
+      $('#course-list').html(list.map(function (c) {
+        var on = follow.indexOf(c.id) > -1;
+        return '<div class="card"><p>' + esc(c.code) + '</p><h2>' + esc(c.name) + '</h2><p>' + esc(c.ects + ' ECTS') + '</p>' +
+          '<button type="button" class="btn ' + (on ? 'btn--tonal' : 'btn--secondary') + '" data-action="follow" data-id="' + esc(c.id) + '" aria-pressed="' + on + '">' +
+          esc(t(on ? 'academics.courses.following' : 'academics.courses.follow')) + '</button></div>';
+      }).join('') || '<p>' + esc(t('academics.courses.empty')) + '</p>');
+    }
 
     UC.ui.state($root, 'loading');
     UC.api.collection('courses').list().then(function (courses) {
-      if (!courses.length) {
-        return UC.ui.state($root, 'empty', { title: UC.i18n.t('academics.courses.empty') });
-      }
-      UC.ui.render($root, courses.map(function (c) {
-        return '<div class="card"><p>' + esc(c.code) + '</p><h2>' + esc(c.name) + '</h2><p>' + esc(c.ects + ' ECTS') + '</p></div>';
-      }).join(''));
+      all = courses;
+      UC.ui.render($root, '<input type="search" class="input" id="course-search" aria-label="' + esc(t('academics.courses.search')) + '" placeholder="' + esc(t('academics.courses.search')) + '" value="' + esc(UC.util.qs.get('q', '')) + '"><div id="course-list"></div>');
+      draw();
     }).catch(function () { UC.ui.state($root, 'error'); });
+
+    $('#page-content').on('input', '#course-search', function () {
+      UC.util.qs.set({ q: this.value });
+      draw();
+    });
+
+    $('#page-content').on('click', '[data-action="follow"]', function () {
+      var id = $(this).attr('data-id');
+      UC.store.update(key, function (ids) {
+        return ids.indexOf(id) > -1 ? ids.filter(function (x) { return x !== id; }) : ids.concat(id);
+      }, []);
+      draw();
+      $('[data-action="follow"][data-id="' + id + '"]').trigger('focus');
+    });
   });
 })(jQuery, window.UC);
