@@ -14,7 +14,11 @@
     function changed() { dirty = true; draw(); }
     $('#first').val(user.first || parts[0]); $('#last').val(user.last || parts.slice(1).join(' '));
     $('#bio').val(user.bio || ''); $('#link').val(user.link || ''); $('#faculty').val(user.faculty || '');
-    $('#year').html((user.role === 'student' ? ['1', '2', '3', 'master', 'phd'] : ['']).map(function (y) { return '<option value="' + y + '">' + esc(Number(y) ? t('profile.p.yearN', { n: y }) : y || '—') + '</option>'; }).join('')).val(String(user.year || ''));
+    function years(value) {
+      $('#year').html((user.role === 'student' ? ['1', '2', '3', 'master', 'phd'] : ['']).map(function (y) { return '<option value="' + y + '">' + esc(Number(y) ? t('profile.p.yearN', { n: y }) : y || '—') + '</option>'; }).join('')).val(value);
+    }
+    years(String(user.year || ''));
+    $(document).on('uc:lang', function () { years($('#year').val()); draw(); });
     draw();
     $('#edit').on('input change', '#first, #last, #bio, #link, #year', changed);
     $('#tags').on('click', '[data-n]', function () { tags.splice($(this).data('n'), 1); changed(); });

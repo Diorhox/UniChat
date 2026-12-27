@@ -4,7 +4,7 @@
   var TYPES = ['official', 'course', 'dm', 'group', 'deadline', 'event', 'market'], CHANNELS = ['inApp', 'mail', 'push'];
   function s(k) { return esc(t('settings.' + k)); }
   UC.ready(function () {
-    var user = UC.auth.current(), users = UC.api.collection('users'), blocked = [];
+    var user = UC.auth.current(), users = UC.api.collection('users'), blocked = [], loaded = false;
     var tab = TABS.indexOf(UC.util.qs.get('tab')) > -1 ? UC.util.qs.get('tab') : 'account';
     var privacy = $.extend({ whoCanMessage: 'everyone', profileVisibility: 'university', allowGroupInvites: true, readReceipts: true, onlineStatus: false, appearInSearch: true, showCourses: true }, user.privacy);
     var prefs = $.extend(true, { matrix: {}, quiet: { on: true, from: '22:00', to: '07:00' } }, user.notificationPrefs);
@@ -62,7 +62,7 @@
           var c = r[1].filter(function (v) { return v.id === x.scope; })[0] || {}, other = (c.memberIds || []).filter(function (m) { return m !== user.id; })[0];
           return { id: x.id, user: r[2].filter(function (u) { return u.id === other; })[0] || { name: '?' } };
         });
-        draw();
+        loaded = true; draw();
       }).catch(function () { UC.ui.state('#st-body', 'error'); });
     }
 
@@ -108,7 +108,14 @@
         .then(function () { UC.store.remove('session'); location.href = UC.url('pages/auth/login.html'); })
         .catch(function () { $('#del-go').prop('disabled', false); fail(); });
     });
-    $(document).on('uc:lang uc:theme', function () { if (tab === 'appearance') { draw(); } });
+    // every tab is drawn from translations, so redraw on a language change and keep what was typed
+    $(document).on('uc:lang', function () {
+      if (!loaded) { return; }
+      var typed = $('#pw input').map(function () { return this.value; }).get();
+      draw();
+      $('#pw input').each(function (i) { this.value = typed[i] || ''; });
+    });
+    $(document).on('uc:theme', function () { if (loaded && tab === 'appearance') { draw(); } });
     load();
   });
 })(jQuery, window.UC);
