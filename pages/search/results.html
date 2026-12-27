@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search results · UniChat</title>
+  <meta name="color-scheme" content="light dark">
+  <script>(function(){try{var m=JSON.parse(localStorage.getItem('uc:theme'))||'light';if(m==='system')m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=m}catch(e){}})();</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/shell.css">
+  <link rel="stylesheet" href="../../assets/css/pages/search.css">
+</head>
+<body data-page="search/results,search/palette" data-nav="campus" data-shell="app">
+  <main id="page-content" class="page__content search-results">
+    <header class="search-results__header">
+      <p class="search-results__eyebrow" data-i18n="search.results.eyebrow">SEARCH YOUR CAMPUS</p>
+      <h1 data-i18n="search.results.title">Search results</h1>
+      <p class="search-results__summary" id="search-summary" aria-live="polite"></p>
+    </header>
+    <form class="search-results__filters card" id="search-filter-form">
+      <label class="search-results__query-wrap">
+        <span class="sr-only" data-i18n="search.results.queryLabel">Search terms</span>
+        <span class="search-results__query-icon" data-icon="search" aria-hidden="true"></span>
+        <input id="search-query" class="input" type="search" name="q" autocomplete="off" data-i18n-placeholder="search.results.queryPlaceholder" placeholder="Courses, people, groups and more">
+      </label>
+      <label><span data-i18n="search.results.typeLabel">Type</span><select class="select" id="search-type" name="type"></select></label>
+      <label><span data-i18n="search.results.facultyLabel">Faculty</span><select class="select" id="search-faculty" name="faculty"></select></label>
+      <label><span data-i18n="search.results.dateLabel">After date</span><input class="input" id="search-date" type="date" name="date"></label>
+      <button class="btn btn--primary" type="submit" data-i18n="search.results.apply">Apply filters</button>
+    </form>
+    <section class="search-results__body" aria-live="polite" aria-busy="true">
+      <div class="search-results__meta">
+        <h2 id="search-result-count"></h2>
+        <button type="button" class="btn btn--ghost" data-action="clear-search-filters" data-i18n="search.results.clear">Clear filters</button>
+      </div>
+      <div id="search-result-list"></div>
+      <nav id="search-pagination" class="search-results__pagination" data-i18n-aria-label="search.results.paginationLabel" aria-label="Search result pages"></nav>
+    </section>
+  </main>
+  <script src="../../assets/js/core/loader.js"
+    data-lang-files="search,notifications,campus-events,campus-clubs,campus-community,campus-marketplace,campus-lost-found,campus-opportunities,campus-map"
+    data-data="chat-dates,groups,notifications,events,clubs,listings,opportunities,proposals,lost-found,places,courses,posts,announcements,resources"
+    data-page="search/results,search/palette"></script>
+</body>
+</html>

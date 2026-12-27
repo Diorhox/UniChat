@@ -7,10 +7,21 @@
   var UC = w.UC;
   function me() { var u = UC.auth.current(); return u && u.id; }
   function all() { return UC.api._all('notifications'); }
+  function allowed(n, recipient) {
+    var prefs = UC.store.get('notificationPrefs', {}) || {};
+    var userPrefs = prefs[recipient] || {};
+    var hour = new Date().getHours();
+    if (!n.urgent && userPrefs.quietHours && (hour >= 22 || hour < 8)) { return false; }
+    if (n.preferenceGroup && userPrefs[n.preferenceGroup] === false) { return false; }
+    return true;
+  }
   UC.notify = {
     add: function (n) {
+      n = n || {};
+      var recipient = n.userId || me();
+      if (recipient && !allowed(n, recipient)) { return null; }
       var rows = all();
-      var row = $.extend({ id: UC.util.uid('n'), userId: me(), type: 'system', read: false, createdAt: UC.util.isoNow() }, n);
+      var row = $.extend({ id: UC.util.uid('n'), userId: recipient, type: 'system', read: false, createdAt: UC.util.isoNow() }, n);
       rows.unshift(row); UC.api._set('notifications', rows); $(document).trigger('uc:notify'); return row;
     },
     list: function () { var id = me(); return all().filter(function (n) { return n.userId === id; }); },

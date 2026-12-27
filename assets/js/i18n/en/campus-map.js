@@ -1,0 +1,3 @@
+UC.i18n.add('en', { campusMap: {
+  title: 'Campus map & services', subtitle: 'Find useful places around FIEK, all in one view.', search: 'Search campus places', categoriesLabel: 'Map categories', illustration: 'FIEK campus map', staticNote: 'Illustrated campus guide · not to scale', nearby: 'Nearby services', open: 'Open', closed: 'Closed', openNow: 'Open now', closedNow: 'Closed now', hours: 'Today · {open}–{close}', bus: 'Bus in about {n} min', menu: 'Today’s cafeteria menu', openPlace: 'Show {name}', category: { all: 'All places', food: 'Food', study: 'Study', services: 'Services', labs: 'Labs', transport: 'Transport' }
+} });

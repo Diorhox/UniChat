@@ -1,0 +1,3 @@
+UC.i18n.add('sq', { campusOpportunities: {
+  title: 'Mundësi', subtitle: 'Praktika, bursa dhe përvoja për hapin tënd të ardhshëm.', saved: 'Mundësitë e ruajtura', search: 'Kërko mundësi', categoriesLabel: 'Kategoritë e mundësive', paid: 'Me pagesë', remote: 'Në distancë', official: 'Zyrtare', year: 'Viti', any: 'Çdo vit', allYears: 'Të gjitha vitet', yearOne: '1+', yearTwo: '2+', yearThree: '3+', yearLabel: 'Viti: {year}', deadline: 'Apliko deri më {date}', closed: 'Afati ka kaluar · {date}', details: 'Detajet', apply: 'Apliko', category: { all: 'Të gjitha', Internships: 'Praktika', Jobs: 'Punë', Scholarships: 'Bursa', Exchange: 'Shkëmbim', Competitions: 'Gara' }
+} });

@@ -110,6 +110,7 @@
 .campus-council-poll > span:last-child { display: grid; }
 .campus-council-poll strong { font-size: var(--fs-md); }
 .campus-council-poll small { color: var(--color-text-2); font-size: var(--fs-sm); }
+.campus-council-modal__anonymous { margin-top: var(--space-3); }
 
 @media (max-width: 1023px) {
   .campus-council__body { grid-template-columns: minmax(0, 1fr); }

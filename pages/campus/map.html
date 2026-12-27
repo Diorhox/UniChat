@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title data-i18n="campusMap.title">Campus map · UniChat</title><meta name="color-scheme" content="light dark">
+  <script>(function(){try{var m=JSON.parse(localStorage.getItem('uc:theme'))||'light';if(m==='system')m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=m}catch(e){}})();</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="../../assets/css/tokens.css"><link rel="stylesheet" href="../../assets/css/base.css"><link rel="stylesheet" href="../../assets/css/components.css"><link rel="stylesheet" href="../../assets/css/shell.css"><link rel="stylesheet" href="../../assets/css/pages/campus-community.css"><link rel="stylesheet" href="../../assets/css/pages/search.css">
+</head>
+<body data-page="campus/map" data-nav="campus" data-shell="app">
+  <main id="page-content" class="page__content campus-community" data-screen="map">
+    <header class="cc-header"><div><p class="cc-eyebrow" data-i18n="campusCommunity.eyebrow"></p><h1 data-i18n="campusMap.title"></h1><p data-i18n="campusMap.subtitle"></p></div></header>
+    <div class="cc-map-tools"><label class="cc-search"><span class="cc-sr-only" data-i18n="campusMap.search"></span><input id="map-search" class="cc-input" type="search" data-i18n-placeholder="campusMap.search"><span data-icon="search"></span></label><div id="map-categories" class="cc-chips" role="group" data-i18n-aria-label="campusMap.categoriesLabel"></div></div>
+    <div class="cc-layout cc-layout--map"><section class="cc-map-card"><div class="cc-map-heading"><h2 data-i18n="campusMap.illustration"></h2><span data-i18n="campusMap.staticNote"></span></div><div id="campus-map" class="cc-map" aria-label="Illustrated campus map"></div></section><aside><section class="cc-card"><h2 data-i18n="campusMap.nearby"></h2><div id="map-place-list" class="cc-stack cc-map-list" aria-live="polite"></div></section><section id="map-place-detail" class="cc-card cc-place-detail" aria-live="polite"></section></aside></div>
+  </main>
+  <script src="../../assets/js/core/loader.js" data-lang-files="search,campus-community,campus-map" data-data="places,courses,chat-dates,groups,notifications,posts,announcements,resources,events,clubs,opportunities,listings" data-page="search/palette,campus/community,campus/map"></script>
+</body>
+</html>

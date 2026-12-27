@@ -11,10 +11,16 @@
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/components.css">
   <link rel="stylesheet" href="../../assets/css/shell.css">
+  <link rel="stylesheet" href="../../assets/css/pages/campus-events.css">
+  <link rel="stylesheet" href="../../assets/css/pages/search.css">
 </head>
-<body data-page="Events" data-nav="campus" data-shell="app">
-  <!-- PLACEHOLDER. Replace this <main> with the real screen (keep id="page-content"). -->
-  <main id="page-content" class="page__content" data-stub data-stub-title="Events" data-stub-owner="Dev 5" data-stub-figma="Events list"></main>
-  <script src="../../assets/js/core/loader.js"></script>
+<body data-nav="campus" data-roles="student,professor,staff,council,admin">
+  <main id="page-content" class="page__content campus-events">
+    <div id="events-root" aria-live="polite"></div>
+  </main>
+  <script src="../../assets/js/core/loader.js"
+          data-lang-files="campus-events,campus-clubs,notifications,search"
+          data-data="chat-dates,events,clubs,groups,users,courses,notifications,posts,announcements,resources,opportunities,listings"
+          data-page="campus/events,campus/clubs,search/palette"></script>
 </body>
 </html>
