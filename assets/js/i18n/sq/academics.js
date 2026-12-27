@@ -35,3 +35,7 @@ UC.i18n.add('sq', { academics: {
   resources: { sort: 'Rendit', newest: 'Më të rejat', az: 'Titulli A–Zh' },
   courses: { grid: 'Rrjetë', list: 'Listë' }
 } });
+UC.i18n.add('sq', { academics: {
+  calendar: { month: 'Muaji', agenda: 'Agjenda', reminder: 'Përkujtues', date: 'Data', add: 'Shto përkujtues', remove: 'Fshi përkujtuesin', none: 'Asgjë këtë muaj' },
+  resources: { save: 'Ruaj', saved: 'E ruajtur', onlySaved: 'Vetëm të ruajturat' }
+} });
