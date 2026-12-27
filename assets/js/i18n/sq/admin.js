@@ -32,6 +32,17 @@ UC.i18n.add('sq', {
       "remove": "Largo përmbajtjen",
       "confirm": "Ta largoj këtë postim?",
       "empty": "S’ka raportime këtu."
+    },
+    "verify": {
+      "title": "Kërkesat për verifikim",
+      "pending": "Në pritje",
+      "approved": "Të aprovuara",
+      "rejected": "Të refuzuara",
+      "approve": "Aprovo",
+      "reject": "Refuzo",
+      "reason": "Arsyeja e refuzimit",
+      "required": "Shkruaj së pari arsyen.",
+      "empty": "S’ka kërkesa këtu."
     }
   }
 });

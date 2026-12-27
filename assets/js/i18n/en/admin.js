@@ -32,6 +32,17 @@ UC.i18n.add('en', {
       "remove": "Remove content",
       "confirm": "Remove this post?",
       "empty": "No reports here."
+    },
+    "verify": {
+      "title": "Verification requests",
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "approve": "Approve",
+      "reject": "Reject",
+      "reason": "Reason for rejection",
+      "required": "Write a reason first.",
+      "empty": "No requests here."
     }
   }
 });
