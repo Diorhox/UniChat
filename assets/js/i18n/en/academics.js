@@ -30,3 +30,8 @@ UC.i18n.add('en', { academics: {
   planner: { task: 'Working on', none: 'No task' },
   assignments: { upcoming: 'Upcoming', overdue: 'Overdue', completed: 'Completed' }
 } });
+UC.i18n.add('en', { academics: {
+  booking: { cancel: 'Cancel' },
+  resources: { sort: 'Sort', newest: 'Newest', az: 'Title A–Z' },
+  courses: { grid: 'Grid', list: 'List' }
+} });
