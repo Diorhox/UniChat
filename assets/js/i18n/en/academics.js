@@ -9,6 +9,7 @@ UC.i18n.add('en', {
       monday: 'Monday', tuesday: 'Tuesday', wednesday: 'Wednesday', thursday: 'Thursday', friday: 'Friday' },
     gpa: { title: 'GPA calculator', subtitle: 'Saved only in this browser', average: 'Weighted average',
       course: 'Course', grade: 'Grade', add: 'Add course', remove: 'Remove course' },
+    assignments: { title: 'Assignments', subtitle: 'Track what is due', task: 'New task', due: 'Due date', add: 'Add task', empty: 'No tasks' },
     mine: { title: 'My courses', subtitle: 'Courses you follow this semester', empty: 'You are not following any course yet', browse: 'Browse catalog' }
   }
 });
