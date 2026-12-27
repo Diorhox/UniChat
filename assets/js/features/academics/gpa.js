@@ -1,6 +1,7 @@
 (function ($, UC) {
   'use strict';
   UC.ready(function () {
+    $(document).on('uc:lang', function () { window.location.reload(); });
     var $root = $('#screen-root');
     var esc = UC.util.esc;
     var t = UC.i18n.t;
@@ -9,6 +10,10 @@
     UC.ui.state($root, 'loading');
     UC.api.collection('courses').list().then(function (courses) {
       var rows = UC.store.get(key, courses.map(function (c) { return { name: c.name, ects: c.ects, grade: '' }; }));
+
+      // ECTS must stay a whole number from 1 to 30
+      function validEcts(value) { return Math.min(30, Math.max(1, Math.round(Number(value)) || 6)); }
+      rows.forEach(function (r) { r.ects = validEcts(r.ects); });
 
       function result() {
         var passed = rows.filter(function (r) { return r.grade > 5; });
@@ -37,7 +42,9 @@
 
       $('#page-content').on('change', '[data-field]', function () {
         var i = $(this).closest('[data-index]').data('index');
-        rows[i][$(this).data('field')] = this.value;
+        var field = $(this).data('field');
+        if (field === 'ects') { this.value = validEcts(this.value); }
+        rows[i][field] = this.value;
         UC.store.set(key, rows);
         result();
       });
