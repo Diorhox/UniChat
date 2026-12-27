@@ -22,16 +22,18 @@
         <p class="page-header__sub" data-i18n="chat.saved.sub"></p>
       </div>
     </header>
-    <div id="saved-tabs"></div>
-    <div class="chat-saved-grid">
-      <div class="chat-saved-main" id="saved-main" role="tabpanel"></div>
-      <aside class="chat-saved-side" id="saved-side"></aside>
-    </div>
+    <div id="saved-root"></div>
   </main>
 
   <script src="../../assets/js/core/loader.js"
           data-lang-files="chat"
           data-data="chat-dates,notifications,chat-profiles,course-spaces,groups,join-requests,conversations,chat-states,messages,channel-posts"
-          data-page="chat/core,chat/components/message,chat/components/dialogs,chat/saved"></script>
+          data-page="chat/core,chat/components/message,chat/components/dialogs"></script>
+
+  <!-- This screen is built with React. Babel turns the JSX into JavaScript in the browser. -->
+  <script src="../../assets/js/vendor/react-18.3.1.min.js"></script>
+  <script src="../../assets/js/vendor/react-dom-18.3.1.min.js"></script>
+  <script src="../../assets/js/vendor/babel-standalone-7.29.21.min.js"></script>
+  <script type="text/babel" data-presets="react" src="../../assets/js/features/chat/saved.jsx"></script>
 </body>
 </html>
