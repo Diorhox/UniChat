@@ -9,7 +9,7 @@
 
     UC.ui.state($root, 'loading');
     UC.api.collection('courses').list().then(function (courses) {
-      var follow = UC.store.get(key, []);
+      var follow = UC.store.get(key, ['CS201', 'MAT101', 'CS204']);
       // professors see the courses they teach, everyone else the ones they follow
       var me = UC.auth.current().id;
       UC.auth.define('academicsTeaching', ['professor']);
