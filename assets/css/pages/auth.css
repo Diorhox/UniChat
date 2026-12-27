@@ -85,3 +85,24 @@
 .onb__actions { display: flex; gap: var(--space-2); margin-top: auto; }
 .onb__actions #next { flex: 1; }
 .onb__skip { text-align: center; }
+
+/* role verification (inside the app shell) */
+.vr__head { margin-bottom: var(--space-4); }
+.vr { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+.vr[hidden] { display: none; }
+.vr__side { display: grid; gap: var(--space-4); }
+.vr .card { padding: var(--space-4); }
+.vr__h { font-size: var(--fs-lg); margin-bottom: var(--space-2); }
+.vr__fields { border: 0; padding: 0; margin: 0; min-width: 0; }
+.vr__drop { position: relative; display: grid; justify-items: center; gap: 4px; padding: var(--space-4); text-align: center; border: 1px solid var(--color-primary); border-radius: var(--radius-md); background: var(--color-primary-soft); color: var(--color-primary); cursor: pointer; overflow-wrap: anywhere; }
+.vr__drop:focus-within { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.vr__drop input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.vr__drop small { color: var(--color-text-2); }
+.vr__steps, .vr__unlock { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-3); }
+.vr__steps li, .vr__unlock li { display: flex; gap: var(--space-2); align-items: center; }
+.vr__steps small { display: block; color: var(--color-text-2); }
+.vr__dot { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--color-border); }
+.vr__steps .is-done .vr__dot { background: var(--color-success); color: #fff; }
+.vr__steps .is-current .vr__dot { border: 2px solid var(--color-primary); background: var(--color-primary-soft); color: var(--color-primary); }
+.vr__unlock [data-icon], .vr__unlock .icon { color: var(--color-success); }
+@media (min-width: 1024px) { .vr { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
