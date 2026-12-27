@@ -1,0 +1,497 @@
+/* UniChat campus events and clubs screens. */
+.campus-events {
+  max-width: none;
+  padding: 0;
+}
+.campus-events__page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+.campus-events__page-head h1 { font-size: var(--fs-4xl); line-height: var(--lh-tight); }
+.campus-events__page-head p { margin-top: var(--space-2); color: var(--color-text-2); font-size: var(--fs-md); }
+.campus-events__page-head .btn { flex: 0 0 auto; }
+.campus-events__loading, .campus-events__state {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-12) var(--space-5);
+  text-align: center;
+  color: var(--color-text-2);
+}
+.campus-events__state {
+  min-height: 190px;
+  align-content: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+.campus-events__state h2 { color: var(--color-text); font-size: var(--fs-xl); }
+.campus-events__back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+  color: var(--color-text-2);
+  font-size: var(--fs-md);
+  font-weight: 600;
+}
+.campus-events__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+.campus-events__search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 220px;
+  max-width: 440px;
+  height: 42px;
+  padding: 0 var(--space-3);
+  color: var(--color-muted);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+.campus-events__search:focus-within { border-color: var(--color-focus); box-shadow: 0 0 0 2px var(--color-primary-soft); }
+.campus-events__search .icon { width: 17px; height: 17px; flex: 0 0 auto; }
+.campus-events__search input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  color: var(--color-text);
+  background: transparent;
+  border: 0;
+  outline: 0;
+  font: inherit;
+}
+.campus-events__view-toggle {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background: var(--color-surface-2);
+  border-radius: var(--radius-sm);
+}
+.campus-events__view-toggle button {
+  min-height: 32px;
+  padding: 0 var(--space-3);
+  color: var(--color-text-2);
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+.campus-events__view-toggle button.is-active { color: var(--color-primary); background: var(--color-surface); box-shadow: var(--shadow-sm); }
+.campus-events__chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-5); }
+.campus-events__chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 0 13px;
+  color: var(--color-text-2);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+.campus-events__chip.is-active { color: var(--color-primary); background: var(--color-primary-soft); border-color: transparent; }
+.campus-events__tabs, .campus-events__club-tabs {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  min-height: 42px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--color-border);
+}
+.campus-events__tabs button, .campus-events__club-tabs button {
+  position: relative;
+  flex: 0 0 auto;
+  min-height: 42px;
+  padding: 0 1px;
+  color: var(--color-text-2);
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-size: var(--fs-md);
+  cursor: pointer;
+}
+.campus-events__tabs button.is-active, .campus-events__club-tabs button.is-active { color: var(--color-primary); font-weight: 600; }
+.campus-events__tabs button.is-active::after, .campus-events__club-tabs button.is-active::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: var(--color-primary);
+  content: "";
+}
+.campus-events__results-count { margin: var(--space-4) 0; color: var(--color-muted); font-size: var(--fs-sm); }
+.campus-events__grid, .campus-events__club-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.campus-events__event-card, .campus-events__club-card {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+.campus-events__event-cover {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  min-height: 132px;
+  padding: var(--space-4);
+  background: var(--color-primary-soft);
+}
+.campus-events__event-card--peach .campus-events__event-cover, .campus-events__detail-hero--peach { background: var(--color-warning-soft); }
+.campus-events__event-card--mint .campus-events__event-cover, .campus-events__detail-hero--mint { background: var(--color-community-soft); }
+.campus-events__event-card--sky .campus-events__event-cover, .campus-events__detail-hero--sky { background: var(--role-student-soft); }
+.campus-events__event-card--lilac .campus-events__event-cover, .campus-events__detail-hero--lilac { background: var(--role-professor-soft); }
+.campus-events__event-card--lavender .campus-events__event-cover, .campus-events__detail-hero--lavender { background: var(--color-primary-soft); }
+.campus-events__date-tile {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  width: 52px;
+  height: 58px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+}
+.campus-events__date-tile strong { font-size: var(--fs-xl); line-height: 1; }
+.campus-events__date-tile span { margin-top: 4px; color: var(--color-text-2); font-size: var(--fs-xs); text-transform: uppercase; }
+.campus-events__category {
+  display: inline-flex;
+  align-items: center;
+  min-height: 23px;
+  padding: 0 9px;
+  color: var(--color-primary);
+  background: var(--color-surface);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+.campus-events__pending-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 23px;
+  padding: 0 9px;
+  color: var(--color-warning);
+  background: var(--color-surface);
+  border: 1px solid var(--color-warning);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+.campus-events__pending-note { padding: var(--space-3); color: var(--color-warning); background: var(--color-warning-soft); border-radius: var(--radius-sm); }
+.campus-events__event-copy, .campus-events__club-copy { padding: var(--space-4); }
+.campus-events__event-copy h2, .campus-events__club-copy h2 { margin-bottom: var(--space-3); font-size: var(--fs-lg); line-height: var(--lh-tight); }
+.campus-events__event-copy h2 a, .campus-events__club-copy h2 a { color: var(--color-text); }
+.campus-events__event-date, .campus-events__event-place {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  color: var(--color-text-2);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+}
+.campus-events__event-date .icon, .campus-events__event-place .icon { width: 15px; height: 15px; flex: 0 0 auto; color: var(--color-primary); }
+.campus-events__event-meta, .campus-events__club-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  color: var(--color-text-2);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--fs-xs);
+}
+.campus-events__event-meta span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.campus-events__event-link { display: inline-flex; gap: var(--space-2); margin-top: var(--space-3); color: var(--color-primary); font-size: var(--fs-sm); font-weight: 700; }
+.campus-events__event-link span { font-size: var(--fs-lg); line-height: 1; }
+.campus-events__calendar { padding: var(--space-5); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.campus-events__calendar h2 { margin-bottom: var(--space-4); font-size: var(--fs-xl); }
+.campus-events__calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid var(--color-border); border-left: 1px solid var(--color-border); }
+.campus-events__calendar-weekday { padding: var(--space-2); color: var(--color-text-2); border-right: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); font-size: var(--fs-xs); font-weight: 700; text-align: center; }
+.campus-events__calendar-day {
+  min-width: 0;
+  min-height: 86px;
+  padding: var(--space-2);
+  color: var(--color-text-2);
+  border-right: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--fs-xs);
+}
+.campus-events__calendar-day.is-blank { background: var(--color-bg); }
+.campus-events__calendar-day.has-events { background: var(--color-primary-soft); }
+.campus-events__calendar-day > span { color: var(--color-text); font-weight: 700; }
+.campus-events__calendar-day a { display: block; overflow: hidden; margin-top: var(--space-1); color: var(--color-primary); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.campus-events__map-layout { display: grid; grid-template-columns: minmax(250px, .8fr) minmax(0, 1.8fr); gap: var(--space-4); }
+.campus-events__map-list { display: grid; align-content: start; gap: var(--space-2); }
+.campus-events__map-row {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  text-align: left;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.campus-events__map-row span { color: var(--color-text-2); font-size: var(--fs-sm); }
+.campus-events__map-row.is-selected { border-color: var(--color-primary); box-shadow: 0 0 0 2px var(--color-primary-soft); }
+.campus-events__map {
+  position: relative;
+  min-height: 460px;
+  overflow: hidden;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  isolation: isolate;
+}
+.campus-events__map-water {
+  position: absolute;
+  top: -18%;
+  right: -10%;
+  width: 31%;
+  height: 145%;
+  transform: rotate(17deg);
+  background: var(--color-community-soft);
+  border-radius: 50%;
+  opacity: .85;
+  z-index: -1;
+}
+.campus-events__map-road { position: absolute; height: 18px; background: var(--color-surface); border: 1px solid var(--color-border); opacity: .9; }
+.campus-events__map-road--one { top: 44%; left: -5%; width: 115%; transform: rotate(-13deg); }
+.campus-events__map-road--two { top: 10%; left: 48%; width: 110%; transform: rotate(67deg); }
+.campus-events__map-label { position: absolute; color: var(--color-text-2); font-size: var(--fs-xs); font-weight: 700; }
+.campus-events__map-label--one { top: 24%; left: 27%; }
+.campus-events__map-label--two { right: 15%; bottom: 18%; }
+.campus-events__pin {
+  position: absolute;
+  z-index: 1;
+  width: 32px;
+  height: 32px;
+  transform: translate(-50%, -50%);
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  border: 2px solid var(--color-surface);
+  border-radius: 50% 50% 50% 4px;
+  box-shadow: var(--shadow-md);
+  font: inherit;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  cursor: pointer;
+}
+.campus-events__pin.is-selected { transform: translate(-50%, -50%) scale(1.18); background: var(--color-community); }
+.campus-events__map-card {
+  position: absolute;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  left: var(--space-4);
+  display: grid;
+  gap: var(--space-1);
+  max-width: 330px;
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+}
+.campus-events__map-card span { color: var(--color-text-2); font-size: var(--fs-sm); }
+.campus-events__map-card a { color: var(--color-primary); font-size: var(--fs-sm); font-weight: 700; }
+.campus-events__detail-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; align-items: start; gap: var(--space-5); }
+.campus-events__detail-main { display: grid; gap: var(--space-4); min-width: 0; }
+.campus-events__detail-hero { display: grid; gap: var(--space-3); min-height: 210px; align-content: end; padding: var(--space-6); border-radius: var(--radius-md); }
+.campus-events__detail-hero h1 { font-size: var(--fs-4xl); }
+.campus-events__detail-hero p { max-width: 760px; color: var(--color-text-2); line-height: var(--lh-loose); }
+.campus-events__detail-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.campus-events__detail-facts article { display: flex; gap: var(--space-3); padding: var(--space-4); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.campus-events__detail-facts article > .icon { width: 20px; height: 20px; color: var(--color-primary); }
+.campus-events__detail-facts article div { display: grid; gap: var(--space-1); }
+.campus-events__detail-facts small, .campus-events__muted { color: var(--color-text-2); font-size: var(--fs-sm); }
+.campus-events__detail-facts strong { font-size: var(--fs-sm); }
+.campus-events__panel { min-width: 0; padding: var(--space-5); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.campus-events__panel h2 { margin-bottom: var(--space-3); font-size: var(--fs-lg); }
+.campus-events__panel p { color: var(--color-text-2); line-height: var(--lh-loose); }
+.campus-events__panel ol { display: grid; gap: var(--space-2); padding-left: var(--space-5); color: var(--color-text-2); }
+.campus-events__detail-side { position: sticky; top: calc(var(--topbar-h) + var(--space-4)); }
+.campus-events__rsvp { display: grid; gap: var(--space-3); }
+.campus-events__rsvp > .btn { width: 100%; justify-content: center; }
+.campus-events__rsvp > p { margin: 0; }
+.campus-events__rsvp > strong { margin-top: calc(-1 * var(--space-2)); }
+.campus-events__owner-note { padding: var(--space-2); color: var(--color-success); background: var(--color-success-soft); border-radius: var(--radius-sm); }
+.campus-events__comment-form { display: flex; gap: var(--space-2); margin-bottom: var(--space-4); }
+.campus-events__comment-form input { min-width: 0; flex: 1; padding: 0 var(--space-3); color: var(--color-text); background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-sm); font: inherit; }
+.campus-events__comments { display: grid; gap: var(--space-3); }
+.campus-events__comment { display: flex; align-items: flex-start; gap: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
+.campus-events__comment > div { display: grid; gap: var(--space-1); }
+.campus-events__comment strong { font-size: var(--fs-sm); }
+.campus-events__comment small { color: var(--color-muted); font-size: var(--fs-xs); }
+.campus-events__comment p { color: var(--color-text-2); font-size: var(--fs-sm); }
+.campus-events__avatar { display: inline-flex; width: 36px; height: 36px; flex: 0 0 auto; align-items: center; justify-content: center; color: var(--color-primary); background: var(--color-primary-soft); border-radius: 50%; font-size: var(--fs-sm); font-weight: 700; }
+.campus-events__sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+.campus-events__create-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(260px, .8fr); align-items: start; gap: var(--space-5); }
+.campus-events__form { display: grid; gap: var(--space-4); }
+.campus-events__field { display: grid; gap: var(--space-2); color: var(--color-text); font-size: var(--fs-sm); font-weight: 600; }
+.campus-events__field input, .campus-events__field select, .campus-events__field textarea {
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 11px;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-weight: 400;
+}
+.campus-events__field textarea { min-height: 100px; resize: vertical; }
+.campus-events__field-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+.campus-events__check, .campus-events__visibility label { display: flex; align-items: center; gap: var(--space-2); color: var(--color-text-2); font-size: var(--fs-sm); }
+.campus-events__check input, .campus-events__visibility input { accent-color: var(--color-primary); }
+.campus-events__cover-field, .campus-events__visibility { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: 0; padding: 0; border: 0; }
+.campus-events__cover-field legend, .campus-events__visibility legend { width: 100%; margin-bottom: var(--space-1); color: var(--color-text); font-size: var(--fs-sm); font-weight: 600; }
+.campus-events__cover-option { position: relative; display: inline-flex; width: 34px; height: 34px; align-items: center; justify-content: center; background: var(--color-primary-soft); border: 1px solid transparent; border-radius: 50%; cursor: pointer; }
+.campus-events__cover-option--peach { background: var(--color-warning-soft); }
+.campus-events__cover-option--mint { background: var(--color-community-soft); }
+.campus-events__cover-option--sky { background: var(--role-student-soft); }
+.campus-events__cover-option--lilac { background: var(--role-professor-soft); }
+.campus-events__cover-option input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.campus-events__cover-option:has(input:checked) { border-color: var(--color-primary); box-shadow: 0 0 0 2px var(--color-primary-soft); }
+.campus-events__form-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); padding-top: var(--space-2); border-top: 1px solid var(--color-border); }
+.campus-events__form-error { padding: var(--space-3); color: var(--color-danger); background: var(--color-danger-soft); border-radius: var(--radius-sm); font-size: var(--fs-sm); }
+.campus-events__preview { position: sticky; top: calc(var(--topbar-h) + var(--space-4)); display: grid; gap: var(--space-3); }
+.campus-events__preview h2 { font-size: var(--fs-lg); }
+.campus-events__preview .campus-events__event-cover { min-height: 84px; }
+.campus-events__preview .campus-events__event-copy { display: grid; gap: var(--space-2); }
+.campus-events__preview .campus-events__event-copy p, .campus-events__preview .campus-events__event-copy > span { color: var(--color-text-2); font-size: var(--fs-sm); }
+.campus-events__club-card { display: flex; flex-direction: column; }
+.campus-events__club-cover {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  min-height: 130px;
+  padding: var(--space-4);
+  background: var(--role-student-soft);
+}
+.campus-events__club-card--peach .campus-events__club-cover, .campus-events__club-profile--peach .campus-events__club-banner { background: var(--color-warning-soft); }
+.campus-events__club-card--mint .campus-events__club-cover, .campus-events__club-profile--mint .campus-events__club-banner { background: var(--color-community-soft); }
+.campus-events__club-card--lilac .campus-events__club-cover, .campus-events__club-profile--lilac .campus-events__club-banner { background: var(--role-professor-soft); }
+.campus-events__club-card--sky .campus-events__club-cover, .campus-events__club-profile--sky .campus-events__club-banner { background: var(--role-student-soft); }
+.campus-events__club-mark {
+  display: inline-flex;
+  width: 54px;
+  height: 54px;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+.campus-events__club-mark--large { width: 72px; height: 72px; font-size: var(--fs-2xl); }
+.campus-events__club-copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; }
+.campus-events__club-copy p { display: -webkit-box; min-height: 58px; overflow: hidden; color: var(--color-text-2); font-size: var(--fs-sm); line-height: var(--lh-normal); -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.campus-events__club-copy .campus-events__club-meta { width: 100%; margin-top: auto; }
+.campus-events__club-profile { overflow: hidden; margin-bottom: var(--space-5); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.campus-events__club-banner { height: 150px; background: var(--role-student-soft); }
+.campus-events__club-profile-inner { display: flex; align-items: center; gap: var(--space-4); padding: 0 var(--space-5) var(--space-5); }
+.campus-events__club-profile-inner > .campus-events__club-mark { flex: 0 0 auto; margin-top: -34px; }
+.campus-events__club-profile-copy { min-width: 0; flex: 1; padding-top: var(--space-3); }
+.campus-events__club-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); }
+.campus-events__club-title-row h1 { font-size: var(--fs-2xl); }
+.campus-events__club-profile-copy > p { margin-top: var(--space-2); color: var(--color-text-2); font-size: var(--fs-sm); }
+.campus-events__club-profile-copy .campus-events__club-meta { justify-content: flex-start; border: 0; }
+.campus-events__club-actions { display: flex; flex: 0 0 auto; flex-wrap: wrap; gap: var(--space-2); }
+.campus-events__club-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; align-items: start; gap: var(--space-5); }
+.campus-events__club-tabs { grid-column: 1 / -1; gap: var(--space-5); }
+.campus-events__club-section { min-width: 0; }
+.campus-events__club-section > .campus-events__muted { padding: var(--space-5); }
+.campus-events__club-aside { grid-column: 2; grid-row: 2; }
+.campus-events__club-tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+.campus-events__member-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.campus-events__member { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-sm); }
+.campus-events__member > div { display: grid; gap: var(--space-1); min-width: 0; }
+.campus-events__member strong { overflow: hidden; font-size: var(--fs-sm); text-overflow: ellipsis; white-space: nowrap; }
+.campus-events__member small { color: var(--color-text-2); font-size: var(--fs-xs); }
+.campus-events__club-posts { display: grid; gap: var(--space-3); }
+.campus-events__post-meta { margin-bottom: var(--space-2); color: var(--color-muted); font-size: var(--fs-xs); }
+.campus-events__club-events { display: grid; gap: var(--space-2); }
+.campus-events__club-event { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-3); color: var(--color-text); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-sm); }
+.campus-events__club-event > span:first-child { display: grid; min-height: 42px; place-items: center; color: var(--color-primary); background: var(--color-primary-soft); border-radius: var(--radius-sm); font-size: var(--fs-sm); font-weight: 700; }
+.campus-events__club-event div { display: grid; gap: var(--space-1); min-width: 0; }
+.campus-events__club-event strong { font-size: var(--fs-sm); }
+.campus-events__club-event small { overflow: hidden; color: var(--color-text-2); font-size: var(--fs-xs); text-overflow: ellipsis; white-space: nowrap; }
+.campus-events :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+@media (max-width: 1050px) {
+  .campus-events__grid, .campus-events__club-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .campus-events__detail-layout { grid-template-columns: minmax(0, 1fr) 280px; }
+  .campus-events__club-profile-inner { align-items: flex-start; flex-wrap: wrap; }
+  .campus-events__club-profile-copy { flex-basis: calc(100% - 100px); }
+  .campus-events__club-actions { width: 100%; padding-left: 88px; }
+}
+@media (max-width: 767px) {
+  .campus-events { padding: 0; }
+  .campus-events__page-head { align-items: flex-start; flex-direction: column; }
+  .campus-events__page-head h1 { font-size: var(--fs-3xl); }
+  .campus-events__page-head .btn { width: 100%; justify-content: center; }
+  .campus-events__toolbar { align-items: stretch; flex-direction: column; }
+  .campus-events__search { max-width: none; width: 100%; }
+  .campus-events__view-toggle { align-self: flex-start; }
+  .campus-events__tabs { gap: var(--space-4); }
+  .campus-events__grid, .campus-events__club-grid { grid-template-columns: minmax(0, 1fr); }
+  .campus-events__event-cover, .campus-events__club-cover { min-height: 116px; }
+  .campus-events__map-layout { grid-template-columns: minmax(0, 1fr); }
+  .campus-events__map-list { order: 2; }
+  .campus-events__map { min-height: 350px; }
+  .campus-events__detail-layout, .campus-events__create-layout { grid-template-columns: minmax(0, 1fr); }
+  .campus-events__detail-side, .campus-events__preview { position: static; }
+  .campus-events__detail-hero { min-height: 180px; padding: var(--space-4); }
+  .campus-events__detail-hero h1 { font-size: var(--fs-3xl); }
+  .campus-events__detail-facts { grid-template-columns: minmax(0, 1fr); }
+  .campus-events__comment-form { align-items: stretch; flex-direction: column; }
+  .campus-events__comment-form input { min-height: 42px; }
+  .campus-events__field-row { grid-template-columns: minmax(0, 1fr); }
+  .campus-events__form-actions { justify-content: stretch; }
+  .campus-events__form-actions .btn { flex: 1 1 auto; justify-content: center; }
+  .campus-events__calendar { padding: var(--space-2); }
+  .campus-events__calendar-day { min-height: 58px; padding: 3px; }
+  .campus-events__calendar-day a { font-size: 8px; }
+  .campus-events__club-profile-inner { gap: var(--space-3); padding: 0 var(--space-3) var(--space-4); }
+  .campus-events__club-profile-copy { flex-basis: calc(100% - 84px); }
+  .campus-events__club-mark--large { width: 60px; height: 60px; }
+  .campus-events__club-actions { padding-left: 0; }
+  .campus-events__club-actions .btn { flex: 1 1 auto; justify-content: center; }
+  .campus-events__club-layout { grid-template-columns: minmax(0, 1fr); }
+  .campus-events__club-tabs, .campus-events__club-aside { grid-column: 1; }
+  .campus-events__club-aside { grid-row: auto; }
+  .campus-events__member-grid { grid-template-columns: minmax(0, 1fr); }
+  .campus-events__club-event { grid-template-columns: 42px minmax(0, 1fr); }
+  .campus-events__club-event > span:last-child { display: none; }
+}

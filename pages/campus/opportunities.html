@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title data-i18n="campusOpportunities.title">Opportunities · UniChat</title><meta name="color-scheme" content="light dark">
+  <script>(function(){try{var m=JSON.parse(localStorage.getItem('uc:theme'))||'light';if(m==='system')m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=m}catch(e){}})();</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="../../assets/css/tokens.css"><link rel="stylesheet" href="../../assets/css/base.css"><link rel="stylesheet" href="../../assets/css/components.css"><link rel="stylesheet" href="../../assets/css/shell.css"><link rel="stylesheet" href="../../assets/css/pages/campus-community.css"><link rel="stylesheet" href="../../assets/css/pages/search.css">
+</head>
+<body data-page="campus/opportunities" data-nav="campus" data-shell="app">
+  <main id="page-content" class="page__content campus-community" data-screen="opportunities">
+    <header class="cc-header"><div><p class="cc-eyebrow" data-i18n="campusCommunity.eyebrow"></p><h1 data-i18n="campusOpportunities.title"></h1><p data-i18n="campusOpportunities.subtitle"></p></div><button class="btn btn--secondary" type="button" data-action="saved" data-i18n="campusOpportunities.saved"></button></header>
+    <section class="cc-card cc-market-controls"><label class="cc-search"><span class="cc-sr-only" data-i18n="campusOpportunities.search"></span><input id="opportunity-search" class="cc-input" type="search" data-i18n-placeholder="campusOpportunities.search"><span data-icon="search"></span></label><div id="opportunity-tabs" class="cc-chips" role="group" data-i18n-aria-label="campusOpportunities.categoriesLabel"></div><div class="cc-filter-row cc-filter-row--checks"><label class="cc-check"><input type="checkbox" data-filter="paid"><span data-i18n="campusOpportunities.paid"></span></label><label class="cc-check"><input type="checkbox" data-filter="remote"><span data-i18n="campusOpportunities.remote"></span></label><label class="cc-check"><input type="checkbox" data-filter="official"><span data-i18n="campusOpportunities.official"></span></label><label><span data-i18n="campusOpportunities.year"></span><select id="opportunity-year" class="cc-input"><option value="" data-i18n="campusOpportunities.any"></option><option value="1" data-i18n="campusOpportunities.yearOne"></option><option value="2" data-i18n="campusOpportunities.yearTwo"></option><option value="3" data-i18n="campusOpportunities.yearThree"></option></select></label></div></section>
+    <div id="opportunity-results" class="cc-stack" aria-live="polite"></div>
+  </main>
+  <script src="../../assets/js/core/loader.js" data-lang-files="search,campus-community,campus-opportunities" data-data="opportunities,notifications,courses,chat-dates,groups,posts,announcements,resources,events,clubs,listings" data-page="search/palette,campus/community,campus/opportunities"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create event · UniChat</title>
+  <meta name="color-scheme" content="light dark">
+  <script>(function(){try{var m=JSON.parse(localStorage.getItem('uc:theme'))||'light';if(m==='system')m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=m}catch(e){}})();</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/shell.css">
+  <link rel="stylesheet" href="../../assets/css/pages/campus-events.css">
+  <link rel="stylesheet" href="../../assets/css/pages/search.css">
+</head>
+<body data-nav="campus" data-roles="student,professor,staff,council">
+  <main id="page-content" class="page__content campus-events">
+    <div id="events-root" aria-live="polite"></div>
+  </main>
+  <script src="../../assets/js/core/loader.js"
+          data-lang-files="campus-events,campus-clubs,notifications,search"
+          data-data="chat-dates,events,clubs,groups,users,courses,notifications,posts,announcements,resources,opportunities,listings"
+          data-page="campus/events,campus/clubs,search/palette"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+UC.i18n.add('sq', { campusMarketplace: {
+  title: 'Tregu i kampusit', subtitle: 'Bli, shit dhe kalo gjërat e dobishme te studentët e tjerë.', sell: 'Krijo njoftim', search: 'Kërko njoftime', filtersLabel: 'Kërkimi dhe filtrat e tregut',
+  condition: 'Gjendja', conditionLikeNew: 'Si i ri', conditionGood: 'Në gjendje të mirë', conditionUsed: 'I përdorur', sort: 'Rendit sipas', any: 'Çfarëdo', newest: 'Më të rejat', cheapest: 'Çmimi më i ulët', maxPrice: 'Çmimi maks. (€)', priceLabel: 'Çmimi (€)',
+  safety: 'Takohuni në një hapësirë publike të kampusit, kontrolloni produktin para pagesës dhe mbajini private të dhënat personale.', categoryLabel: 'Kategoria', category: { all: 'Të gjitha', electronics: 'Elektronikë', books: 'Libra', gear: 'Pajisje studimi', accessories: 'Aksesorë' },
+  back: '← Tregu', detailTitle: 'Detajet e njoftimit', details: 'Detajet', seller: 'Shitësi', meetAt: 'Takim i sugjeruar: {place}', messageSeller: 'Shkruaji shitësit', reportListing: 'Raporto njoftimin', similar: 'Njoftime të ngjashme', listingUnavailable: 'Ky njoftim nuk është i disponueshëm.',
+  price: '€{price}', messageTitle: 'Mesazh për tregun', reportTitle: 'Raporto njoftimin', reportReason: 'Trego pse ky njoftim duhet shqyrtuar', sendReport: 'Dërgo raportin', listingReported: 'Njoftimi u raportua për shqyrtim.', noSeller: 'Anëtar i kampusit', newListing: 'Njoftim i ri', contactMock: 'Kërkesa për mesazh iu dërgua shitësit.'
+} });

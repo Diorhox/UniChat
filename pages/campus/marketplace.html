@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="campusMarketplace.title">Marketplace · UniChat</title>
+  <meta name="color-scheme" content="light dark">
+  <script>(function(){try{var m=JSON.parse(localStorage.getItem('uc:theme'))||'light';if(m==='system')m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=m}catch(e){}})();</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../assets/css/tokens.css"><link rel="stylesheet" href="../../assets/css/base.css"><link rel="stylesheet" href="../../assets/css/components.css"><link rel="stylesheet" href="../../assets/css/shell.css">  <link rel="stylesheet" href="../../assets/css/pages/campus-community.css"><link rel="stylesheet" href="../../assets/css/pages/search.css">
+</head>
+<body data-page="campus/marketplace" data-nav="campus" data-shell="app">
+  <main id="page-content" class="page__content campus-community" data-screen="marketplace">
+    <header class="cc-header"><div><p class="cc-eyebrow" data-i18n="campusCommunity.eyebrow"></p><h1 data-i18n="campusMarketplace.title"></h1><p data-i18n="campusMarketplace.subtitle"></p></div><button class="btn btn--primary" type="button" data-action="sell" data-i18n="campusMarketplace.sell"></button></header>
+    <section class="cc-card cc-market-controls" data-i18n-aria-label="campusMarketplace.filtersLabel"><label class="cc-search"><span class="cc-sr-only" data-i18n="campusMarketplace.search"></span><input id="market-search" class="cc-input" type="search" data-i18n-placeholder="campusMarketplace.search" autocomplete="off"><span data-icon="search"></span></label><div id="market-categories" class="cc-chips" role="group" data-i18n-aria-label="campusMarketplace.categoryLabel"></div><div class="cc-filter-row"><label><span data-i18n="campusMarketplace.condition"></span><select id="market-condition" class="cc-input"><option value="" data-i18n="campusMarketplace.any"></option><option value="Like new" data-i18n="campusMarketplace.conditionLikeNew"></option><option value="Good" data-i18n="campusMarketplace.conditionGood"></option><option value="Used" data-i18n="campusMarketplace.conditionUsed"></option></select></label><label><span data-i18n="campusMarketplace.sort"></span><select id="market-sort" class="cc-input"><option value="newest" data-i18n="campusMarketplace.newest"></option><option value="cheapest" data-i18n="campusMarketplace.cheapest"></option></select></label><label><span data-i18n="campusMarketplace.maxPrice"></span><input id="market-price" class="cc-input" type="number" min="0" inputmode="numeric"></label></div></section>
+    <div class="cc-callout"><span data-icon="shield"></span><p data-i18n="campusMarketplace.safety"></p></div>
+    <div id="market-results" class="cc-products" aria-live="polite"></div>
+  </main>
+  <script src="../../assets/js/core/loader.js" data-lang-files="search,campus-community,campus-marketplace" data-data="listings,reports,notifications,courses,chat-dates,groups,posts,announcements,resources,events,clubs,opportunities" data-page="search/palette,campus/community,campus/marketplace"></script>
+</body>
+</html>

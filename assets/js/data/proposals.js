@@ -1,0 +1,6 @@
+/* UniChat seed data: campus proposals and student support. */
+UC.seed.add('proposals', [
+  { id: 'p_library', title: 'Extend library opening hours during exam weeks', category: 'Campus services', body: 'Keep the reading room open until 22:00 during the main exam period so students have a quiet place to study.', authorId: 'u_arta', anonymous: false, supporters: ['u_blerim', 'u_era', 'u_liridon', 'u_visar'], status: 'open', response: '', createdAt: '2026-12-12T08:00:00.000Z' },
+  { id: 'p_water', title: 'Add water refill points on every floor', category: 'Facilities', body: 'Install accessible refill stations in the main FIEK building and publish maintenance contacts.', authorId: 'u_dritona', anonymous: true, supporters: ['u_arta', 'u_hana'], status: 'review', response: 'Council is collecting a facilities estimate.', createdAt: '2026-12-16T11:00:00.000Z' },
+  { id: 'p_bus', title: 'Coordinate a later campus bus after evening labs', category: 'Transport', body: 'A later departure on days with scheduled evening labs would make commuting safer and more reliable.', authorId: 'u_liridon', anonymous: false, supporters: ['u_arta'], status: 'decided', response: 'Forwarded to the university transport office for review.', createdAt: '2026-12-05T12:00:00.000Z' }
+]);

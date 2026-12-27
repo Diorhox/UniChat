@@ -1,0 +1,3 @@
+UC.i18n.add('sq', { campusMap: {
+  title: 'Harta dhe shërbimet e kampusit', subtitle: 'Gjej shërbimet rreth FIEK-ut në një pamje të vetme.', search: 'Kërko vende në kampus', categoriesLabel: 'Kategoritë e hartës', illustration: 'Harta e kampusit FIEK', staticNote: 'Udhëzues i ilustruar · jo sipas përmasave', nearby: 'Shërbimet pranë', open: 'Hapur', closed: 'Mbyllur', openNow: 'Hapur tani', closedNow: 'Mbyllur tani', hours: 'Sot · {open}–{close}', bus: 'Autobusi pas rreth {n} min', menu: 'Menyja e sotme e mensës', openPlace: 'Shfaq {name}', category: { all: 'Të gjitha vendet', food: 'Ushqim', study: 'Studim', services: 'Shërbime', labs: 'Laboratorë', transport: 'Transport' }
+} });

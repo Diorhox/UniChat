@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Notifications center · UniChat</title>
+  <title>Notifications · UniChat</title>
   <meta name="color-scheme" content="light dark">
   <script>(function(){try{var m=JSON.parse(localStorage.getItem('uc:theme'))||'light';if(m==='system')m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=m}catch(e){}})();</script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
@@ -11,10 +11,49 @@
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/components.css">
   <link rel="stylesheet" href="../../assets/css/shell.css">
+  <link rel="stylesheet" href="../../assets/css/pages/notifications.css">
+  <link rel="stylesheet" href="../../assets/css/pages/search.css">
 </head>
-<body data-page="Notifications center" data-nav="notifications" data-shell="app">
-  <!-- PLACEHOLDER. Replace this <main> with the real screen (keep id="page-content"). -->
-  <main id="page-content" class="page__content" data-stub data-stub-title="Notifications center" data-stub-owner="Dev 5" data-stub-figma="Notifications center"></main>
-  <script src="../../assets/js/core/loader.js"></script>
+<body data-page="notifications/center,search/palette" data-nav="notifications" data-shell="app">
+  <main id="page-content" class="page__content notifications">
+    <header class="notifications__header">
+      <div>
+        <p class="notifications__eyebrow" data-i18n="notifications.eyebrow">YOUR CAMPUS, IN THE LOOP</p>
+        <h1 data-i18n="notifications.title">Notifications</h1>
+        <p class="notifications__subtitle" data-i18n="notifications.subtitle">Updates from your classes, clubs and campus.</p>
+      </div>
+      <button class="btn btn--secondary" type="button" data-action="mark-all-read" data-i18n="notifications.markAll">Mark all as read</button>
+    </header>
+    <div class="notifications__layout">
+      <section class="notifications__main card" aria-labelledby="notification-list-title">
+        <div class="notifications__toolbar">
+          <div id="notification-tabs" class="notifications__tabs" role="group" data-i18n-aria-label="notifications.statusLabel" aria-label="Notification status"></div>
+          <label class="notifications__select-label" for="notification-type" data-i18n="notifications.filterLabel">Filter by type</label>
+          <select id="notification-type" class="select notifications__select" name="type"></select>
+        </div>
+        <h2 id="notification-list-title" class="sr-only" data-i18n="notifications.listTitle">Your notifications</h2>
+        <div id="notification-list" class="notifications__list" aria-live="polite"></div>
+      </section>
+      <aside class="notifications__aside">
+        <section class="card notifications__preferences">
+          <div class="notifications__aside-title">
+            <span class="notifications__aside-icon" data-icon="sliders" aria-hidden="true"></span>
+            <div><h2 data-i18n="notifications.preferencesTitle">Notification preferences</h2><p data-i18n="notifications.preferencesText">Choose what you want to hear about.</p></div>
+          </div>
+          <label class="notifications__preference"><span><strong data-i18n="notifications.quietHours">Quiet hours</strong><small data-i18n="notifications.quietHoursText">Pause non-urgent notifications overnight</small></span><input type="checkbox" data-pref="quietHours"></label>
+          <label class="notifications__preference"><span><strong data-i18n="notifications.events">Campus events</strong><small data-i18n="notifications.eventsText">RSVP updates and event reminders</small></span><input type="checkbox" data-pref="events" checked></label>
+          <label class="notifications__preference"><span><strong data-i18n="notifications.community">Community activity</strong><small data-i18n="notifications.communityText">Clubs, proposals and marketplace</small></span><input type="checkbox" data-pref="community" checked></label>
+        </section>
+        <section class="notifications__tip">
+          <span class="notifications__tip-icon" data-icon="bell" aria-hidden="true"></span>
+          <div><h2 data-i18n="notifications.tipTitle">Stay in the loop</h2><p data-i18n="notifications.tipText">Your unread count is shared with the bell in the top bar, so important updates are easy to find.</p></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <script src="../../assets/js/core/loader.js"
+    data-lang-files="notifications,search,campus-events,campus-clubs,campus-community,campus-marketplace,campus-lost-found,campus-opportunities,campus-map"
+    data-data="chat-dates,groups,notifications,events,clubs,listings,opportunities,proposals,lost-found,places,courses,posts,announcements,resources"
+    data-page="notifications/center,search/palette"></script>
 </body>
 </html>

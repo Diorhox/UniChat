@@ -1,0 +1,3 @@
+UC.i18n.add('en', { campusOpportunities: {
+  title: 'Opportunities', subtitle: 'Internships, scholarships and experiences for your next step.', saved: 'Saved opportunities', search: 'Search opportunities', categoriesLabel: 'Opportunity categories', paid: 'Paid', remote: 'Remote', official: 'Official', year: 'Year', any: 'Any year', allYears: 'All years', yearOne: '1+', yearTwo: '2+', yearThree: '3+', yearLabel: 'Year: {year}', deadline: 'Apply by {date}', closed: 'Deadline passed · {date}', details: 'Details', apply: 'Apply', category: { all: 'All', Internships: 'Internships', Jobs: 'Jobs', Scholarships: 'Scholarships', Exchange: 'Exchange', Competitions: 'Competitions' }
+} });
