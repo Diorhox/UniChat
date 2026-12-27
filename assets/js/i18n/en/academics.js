@@ -7,6 +7,8 @@ UC.i18n.add('en', {
     course: { title: 'Course', subtitle: 'Course overview', professor: 'Professor', schedule: 'Schedule', missing: 'Course not found' },
     timetable: { title: 'Timetable', subtitle: 'Your weekly classes', export: 'Export .ics',
       monday: 'Monday', tuesday: 'Tuesday', wednesday: 'Wednesday', thursday: 'Thursday', friday: 'Friday' },
+    gpa: { title: 'GPA calculator', subtitle: 'Saved only in this browser', average: 'Weighted average',
+      course: 'Course', grade: 'Grade', add: 'Add course', remove: 'Remove course' },
     mine: { title: 'My courses', subtitle: 'Courses you follow this semester', empty: 'You are not following any course yet', browse: 'Browse catalog' }
   }
 });
