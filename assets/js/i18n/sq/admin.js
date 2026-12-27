@@ -43,6 +43,19 @@ UC.i18n.add('sq', {
       "reason": "Arsyeja e refuzimit",
       "required": "Shkruaj së pari arsyen.",
       "empty": "S’ka kërkesa këtu."
+    },
+    "users": {
+      "title": "Përdoruesit dhe rolet",
+      "search": "Kërko me emër ose email…",
+      "all": "Të gjitha rolet",
+      "role": "Ndrysho rolin",
+      "suspend": "Pezullo",
+      "unsuspend": "Hiq pezullimin",
+      "suspended": "I pezulluar",
+      "reason": "Arsyeja",
+      "save": "Ruaj",
+      "required": "Shkruaj së pari arsyen.",
+      "empty": "S’u gjet asnjë përdorues."
     }
   }
 });

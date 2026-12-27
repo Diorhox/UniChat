@@ -43,6 +43,19 @@ UC.i18n.add('en', {
       "reason": "Reason for rejection",
       "required": "Write a reason first.",
       "empty": "No requests here."
+    },
+    "users": {
+      "title": "Users & roles",
+      "search": "Search by name or email…",
+      "all": "All roles",
+      "role": "Change role",
+      "suspend": "Suspend",
+      "unsuspend": "Unsuspend",
+      "suspended": "Suspended",
+      "reason": "Reason",
+      "save": "Save",
+      "required": "Write a reason first.",
+      "empty": "No users found."
     }
   }
 });

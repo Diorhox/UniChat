@@ -1,3 +1,5 @@
 .dash-stats { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
 .dash-stat { display: grid; gap: var(--space-1); padding: var(--space-4); }
 .dash-stat strong { font-size: var(--fs-2xl); }
+.saved-user { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); }
+.saved-user__who { flex: 1; min-width: 0; overflow-wrap: anywhere; }
