@@ -24,6 +24,8 @@
       var seconds = left % 60;
       $('#timer').text(Math.floor(left / 60) + ':' + (seconds < 10 ? '0' : '') + seconds);
       $('[data-action="toggle"]').text(t(state.end ? 'academics.planner.pause' : 'academics.planner.start'));
+      var done = 100 - Math.round(left / (state.minutes * 60) * 100);
+      $('#timer').css('background', 'radial-gradient(closest-side, var(--color-surface) 86%, transparent 87%), conic-gradient(#2f5be7 ' + done + '%, var(--color-border) 0)');
       $('#count').text(t('academics.planner.done') + ': ' + state.count);
     }
 
