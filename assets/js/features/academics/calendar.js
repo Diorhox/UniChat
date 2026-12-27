@@ -1,11 +1,14 @@
 (function ($, UC) {
   'use strict';
   UC.ready(function () {
-        $(document).on('uc:lang', function () { window.location.reload(); });
+    $(document).on('uc:lang', function () { window.location.reload(); });
     var $root = $('#screen-root');
     var esc = UC.util.esc;
     var t = UC.i18n.t;
-    var month = new Date(2027, 0, 1);
+    // ?month=2027-01 keeps the month after a refresh; default is the current month
+    var saved = /^(\d{4})-(\d{2})$/.exec(UC.util.qs.get('month', ''));
+    var now = new Date();
+    var month = saved ? new Date(Number(saved[1]), saved[2] - 1, 1) : new Date(now.getFullYear(), now.getMonth(), 1);
 
     function pad(n) { return n < 10 ? '0' + n : String(n); }
 
@@ -16,11 +19,9 @@
         var m = month.getMonth();
         var total = new Date(year, m + 1, 0).getDate();
         var blanks = (month.getDay() + 6) % 7;
-        // Chrome has no Albanian date names, so both languages are listed here
-        var sq = document.documentElement.lang === 'sq';
-        var weekdays = sq ? ['Hën', 'Mar', 'Mër', 'Enj', 'Pre', 'Sht', 'Die'] : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-        var months = sq ? ['Janar', 'Shkurt', 'Mars', 'Prill', 'Maj', 'Qershor', 'Korrik', 'Gusht', 'Shtator', 'Tetor', 'Nëntor', 'Dhjetor']
-          : ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        // Chrome has no Albanian date names, so they come from the translations
+        var weekdays = t('academics.calendar.weekdays').split(',');
+        var months = t('academics.calendar.months').split(',');
         var cells = '';
         var i;
         for (i = 0; i < 7; i += 1) { cells += '<strong>' + weekdays[i] + '</strong>'; }
@@ -41,6 +42,7 @@
 
       $root.on('click', '[data-step]', function () {
         month = new Date(month.getFullYear(), month.getMonth() + Number($(this).attr('data-step')), 1);
+        UC.util.qs.set({ month: month.getFullYear() + '-' + pad(month.getMonth() + 1) });
         draw();
       });
 
