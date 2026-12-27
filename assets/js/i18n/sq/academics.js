@@ -13,6 +13,7 @@ UC.i18n.add('sq', {
     planner: { title: 'Planifikuesi i mësimit', subtitle: 'Qëndro i fokusuar', focus: 'Fokus', short: 'Pushim i shkurtër', long: 'Pushim i gjatë',
       start: 'Fillo', pause: 'Ndalo', reset: 'Rifillo', done: 'Pomodoro sot', finished: 'Sesioni përfundoi' },
     calendar: { title: 'Kalendari i provimeve', subtitle: 'Provimet dhe afatet', previous: 'Muaji i kaluar', next: 'Muaji tjetër' },
-    mine: { title: 'Lëndët e mia', subtitle: 'Lëndët që po i ndjek këtë semestër', empty: 'Ende s’po ndjek asnjë lëndë', browse: 'Shfleto katalogun' }
+    mine: { title: 'Lëndët e mia', subtitle: 'Lëndët që po i ndjek këtë semestër', empty: 'Ende s’po ndjek asnjë lëndë', browse: 'Shfleto katalogun' },
+    terms: { title: 'Kalendari akademik', subtitle: 'Semestrat dhe afatet e provimeve' }
   }
 });
