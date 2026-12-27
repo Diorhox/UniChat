@@ -22,7 +22,7 @@
     }
     UC.ui.render('#ann-compose', '<section class="card ann-detail"><h1 class="ann__title">' + k('heading') + '</h1>' +
       field('title', '<input id="c-title" class="input" maxlength="120">') +
-      field('category', '<select id="c-category" class="select">' + options(['general', 'exams', 'enrollment', 'scholarships', 'events', 'course'], draft.category,
+      field('category', '<select id="c-category" class="select">' + options(['general', 'exams', 'enrollment', 'scholarships', 'events', 'course'].filter(function (c) { return UC.store.get('admin:hiddenCategories', []).indexOf(c) < 0; }), draft.category,
         function (v) { return t('feed.category.' + v); }) + '</select>') +
       field('audience', '<select id="c-audience" class="select">' + options(audiences, draft.audience) + '</select>') +
       field('body', '<textarea id="c-body" class="textarea" rows="8"></textarea>') +

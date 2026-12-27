@@ -56,6 +56,15 @@ UC.i18n.add('en', {
       "save": "Save",
       "required": "Write a reason first.",
       "empty": "No users found."
+    },
+    "tags": {
+      "title": "Categories & tags",
+      "categories": "Announcement categories",
+      "uses": "uses",
+      "hide": "Hide in composer",
+      "show": "Show in composer",
+      "tags": "Tags",
+      "none": "No tags yet."
     }
   }
 });

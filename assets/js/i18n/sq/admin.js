@@ -56,6 +56,15 @@ UC.i18n.add('sq', {
       "save": "Ruaj",
       "required": "Shkruaj së pari arsyen.",
       "empty": "S’u gjet asnjë përdorues."
+    },
+    "tags": {
+      "title": "Kategoritë dhe tags",
+      "categories": "Kategoritë e njoftimeve",
+      "uses": "përdorime",
+      "hide": "Fshihe te composer-i",
+      "show": "Shfaqe te composer-i",
+      "tags": "Tags",
+      "none": "Ende s’ka tags."
     }
   }
 });
