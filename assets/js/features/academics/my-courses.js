@@ -17,8 +17,11 @@
         return $root.append(link);
       }
       UC.ui.render($root, link + '<div class="academics-grid">' + mine.map(function (c) {
-        var times = c.schedule.map(function (s) { return '<li>' + esc(s.day + ' ' + s.from + ' · ' + s.room) + '</li>'; }).join('');
-        return '<div class="card"><p>' + esc(c.code) + '</p><h2><a href="course.html?id=' + esc(c.id) + '">' + esc(c.name) + '</a></h2><ul>' + times + '</ul></div>';
+        var days = c.schedule.map(function (s) { return s.day.slice(0, 3) + ' ' + s.from; }).join(' · ');
+        return '<article class="card academics-color-' + (courses.indexOf(c) % 4) + '"><span class="academics-badge">' + esc(c.code) + '</span>' +
+          '<h2><a href="course.html?id=' + esc(c.id) + '">' + esc(c.name) + '</a></h2>' +
+          '<div class="academics-facts"><div><small>' + esc(t('academics.course.schedule')) + '</small><br>' + esc(days) + '</div>' +
+          '<div><small>ECTS</small><br>' + esc(c.ects) + '</div></div></article>';
       }).join('') + '</div>');
     }).catch(function () { UC.ui.state($root, 'error'); });
   });
