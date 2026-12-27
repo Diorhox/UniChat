@@ -49,7 +49,9 @@
       Promise.all([list('users', { where: { id: id } }), list('posts', { sort: '-createdAt' }), list('courseSpaces'), list('chatProfiles', { where: { id: id } }), list('groups')]).then(function (r) {
         var u = r[0][0];
         if (!u) { return UC.ui.state('#profile', 'empty', { title: t('profile.p.missing') }); }
-        var codes = (r[3][0] || {}).courses || [];
+        var pv = u.privacy || {};
+        if (!own && (pv.profileVisibility === 'private' || (pv.profileVisibility === 'faculty' && u.faculty !== me.faculty))) { return UC.ui.state('#profile', 'empty', { title: t('profile.p.private') }); }
+        var codes = !own && pv.showCourses === false ? [] : (r[3][0] || {}).courses || [];
         d = { user: u, posts: r[1].filter(function (p) { return p.authorId === id; }), courses: r[2].filter(function (c) { return codes.indexOf(c.code) > -1; }),
           groups: r[4].filter(function (g) { return g.members.indexOf(id) > -1; }) };
         draw();

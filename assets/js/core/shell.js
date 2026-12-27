@@ -142,6 +142,10 @@
       if (open) { $m.find('a,button').first().focus(); }
     });
     $(document).on('click', function (e) { if (!$(e.target).closest('.menu-wrap').length) { $('#usermenu').prop('hidden', true); $('[data-action="toggle-usermenu"]').attr('aria-expanded', false); } });
+    // keep the top bar in step when the language is changed elsewhere (Settings, dev panel)
+    $(document).on('uc:lang', function (e, l) {
+      $('.langswitch button').each(function () { $(this).attr('aria-pressed', this.getAttribute('data-lang') === l); });
+    });
     $(document).on('click', '[data-lang]', function () {
       var l = this.getAttribute('data-lang'); UC.i18n.setLang(l);
       $('.langswitch button').each(function () { $(this).attr('aria-pressed', this.getAttribute('data-lang') === l); });
