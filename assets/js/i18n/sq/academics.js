@@ -9,6 +9,7 @@ UC.i18n.add('sq', {
       monday: 'E hënë', tuesday: 'E martë', wednesday: 'E mërkurë', thursday: 'E enjte', friday: 'E premte' },
     gpa: { title: 'Kalkulatori i mesatares', subtitle: 'Ruhet vetëm në këtë shfletues', average: 'Mesatarja e ponderuar',
       course: 'Lënda', grade: 'Nota', add: 'Shto lëndë', remove: 'Fshi lëndën' },
+    assignments: { title: 'Detyrat', subtitle: 'Përcjelli afatet', task: 'Detyrë e re', due: 'Afati', add: 'Shto detyrë', empty: 'S’ke detyra' },
     mine: { title: 'Lëndët e mia', subtitle: 'Lëndët që po i ndjek këtë semestër', empty: 'Ende s’po ndjek asnjë lëndë', browse: 'Shfleto katalogun' }
   }
 });
