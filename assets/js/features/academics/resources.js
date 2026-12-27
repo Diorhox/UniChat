@@ -1,7 +1,7 @@
 (function ($, UC) {
   'use strict';
   UC.ready(function () {
-        $(document).on('uc:lang', function () { window.location.reload(); });
+    $(document).on('uc:lang', function () { window.location.reload(); });
     var $root = $('#screen-root');
     var esc = UC.util.esc;
     var t = UC.i18n.t;
@@ -31,15 +31,18 @@
       UC.ui.render($root,
         '<form id="upload-form" class="card academics-form"><strong>' + label('add') + '</strong>' +
         '<input class="input" name="title" required aria-label="' + label('name') + '" placeholder="' + label('name') + '">' +
-        '<select class="input" name="course" aria-label="course">' + options + '</select>' +
+        '<select class="input" name="course" aria-label="' + label('course') + '">' + options + '</select>' +
         '<input class="input" type="file" name="file" required accept=".pdf,.docx,.pptx,.xlsx,.zip" aria-label="' + label('add') + '">' +
         '<button type="submit" class="btn btn--secondary">' + label('upload') + '</button></form>' +
-        '<p class="academics-form"><input type="search" class="input" id="resource-search" aria-label="' + label('search') + '" placeholder="' + label('search') + '"></p>' +
+        '<p class="academics-form"><input type="search" class="input" id="resource-search" aria-label="' + label('search') + '" placeholder="' + label('search') + '" value="' + esc(UC.util.qs.get('q', '')) + '"></p>' +
         '<div id="resource-list" class="academics-grid"></div>');
       draw();
     }, function () { UC.ui.state($root, 'error'); });
 
-    $root.on('input', '#resource-search', draw);
+    $root.on('input', '#resource-search', function () {
+      UC.util.qs.set({ q: this.value });
+      draw();
+    });
 
     $root.on('submit', '#upload-form', function (e) {
       e.preventDefault();
@@ -48,7 +51,7 @@
       var courseId = this.elements.course.value;
       if (!title || !file) { return; }
       if (!/\.(pdf|docx|pptx|xlsx|zip)$/i.test(file.name) || file.size > 25 * 1024 * 1024) {
-        return UC.ui.toast('PDF, DOCX, PPTX, XLSX, ZIP · max 25 MB');
+        return UC.ui.toast(t('academics.resources.invalid'));
       }
       UC.store.update(key, function (list) {
         return [{ id: 'up_' + Date.now(), title: title, courseId: courseId, file: file.name }].concat(list);
