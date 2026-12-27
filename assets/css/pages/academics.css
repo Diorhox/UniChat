@@ -223,3 +223,20 @@ body[data-page="academic-calendar"] .academics-term:nth-child(2) { border-left-c
 body[data-page="academic-calendar"] .academics-term:nth-child(3),
 body[data-page="academic-calendar"] .academics-term:nth-child(4) { border-left-color: #d93a3a; }
 body[data-page="academic-calendar"] .academics-term:nth-child(5) { border-left-color: #1f9d55; }
+.academics-due {
+  margin-left: auto;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+.academics-due--red { background: #fdeaea; color: #a52828; }
+.academics-due--amber { background: #fff1d6; color: #8a5a00; }
+.academics-due--blue { background: #e8edfd; color: #2448b8; }
+.academics-due--gray { background: var(--color-surface-2); }
+.academics-clock {
+  display: grid;
+  place-items: center;
+  width: 220px;
+  height: 220px;
+  margin: var(--space-4) auto;
+  border-radius: 50%;
+}
