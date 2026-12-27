@@ -11,5 +11,6 @@ UC.i18n.add('sq', {
       course: 'Lënda', grade: 'Nota', add: 'Shto lëndë', remove: 'Fshi lëndën' },
     assignments: { title: 'Detyrat', subtitle: 'Përcjelli afatet', task: 'Detyrë e re', due: 'Afati', add: 'Shto detyrë', empty: 'S’ke detyra' },
     mine: { title: 'Lëndët e mia', subtitle: 'Lëndët që po i ndjek këtë semestër', empty: 'Ende s’po ndjek asnjë lëndë', browse: 'Shfleto katalogun' }
+        planner: { title: 'Planifikuesi i mësimit', subtitle: 'Qëndro i fokusuar', focus: 'Fokus', short: 'Pushim i shkurtër', long: 'Pushim i gjatë', start: 'Fillo', pause: 'Ndalo', reset: 'Rifillo', done: 'Pomodoro sot', finished: 'Sesioni përfundoi' },
   }
 });
