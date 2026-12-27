@@ -39,3 +39,7 @@ UC.i18n.add('sq', { academics: {
   calendar: { month: 'Muaji', agenda: 'Agjenda', reminder: 'Përkujtues', date: 'Data', add: 'Shto përkujtues', remove: 'Fshi përkujtuesin', none: 'Asgjë këtë muaj' },
   resources: { save: 'Ruaj', saved: 'E ruajtur', onlySaved: 'Vetëm të ruajturat' }
 } });
+UC.i18n.add('sq', { academics: {
+  course: { overview: 'Përmbledhje', materials: 'Materialet', deadlines: 'Afatet', none: 'Ende s’ka asgjë' },
+  assignments: { progress: 'Progresi sipas lëndëve' }
+} });
