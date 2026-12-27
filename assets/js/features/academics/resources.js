@@ -13,6 +13,9 @@
       var list = UC.store.get(key, []).concat(seed).filter(function (r) {
         return (r.title + ' ' + r.courseId).toLowerCase().indexOf(q) > -1;
       });
+      if ($('#resource-sort').val() === 'title') {
+        list.sort(function (a, b) { return a.title.localeCompare(b.title); });
+      }
       $('#resource-list').html(list.map(function (r) {
         var type = r.file.split('.').pop().toUpperCase();
         return '<article class="card"><div class="academics-person"><span class="academics-file academics-file--' + esc(type.toLowerCase()) + '" aria-hidden="true">' + esc(type) + '</span>' +
@@ -34,13 +37,20 @@
         '<select class="input" name="course" aria-label="' + label('course') + '">' + options + '</select>' +
         '<input class="input" type="file" name="file" required accept=".pdf,.docx,.pptx,.xlsx,.zip" aria-label="' + label('add') + '">' +
         '<button type="submit" class="btn btn--secondary">' + label('upload') + '</button></form>' +
-        '<p class="academics-form"><input type="search" class="input" id="resource-search" aria-label="' + label('search') + '" placeholder="' + label('search') + '" value="' + esc(UC.util.qs.get('q', '')) + '"></p>' +
+        '<p class="academics-form"><input type="search" class="input" id="resource-search" aria-label="' + label('search') + '" placeholder="' + label('search') + '" value="' + esc(UC.util.qs.get('q', '')) + '">' +
+        '<select class="input" id="resource-sort" aria-label="' + label('sort') + '"><option value="new">' + label('newest') + '</option>' +
+        '<option value="title"' + (UC.util.qs.get('sort', '') === 'title' ? ' selected' : '') + '>' + label('az') + '</option></select></p>' +
         '<div id="resource-list" class="academics-grid"></div>');
       draw();
     }, function () { UC.ui.state($root, 'error'); });
 
     $root.on('input', '#resource-search', function () {
       UC.util.qs.set({ q: this.value });
+      draw();
+    });
+
+    $root.on('change', '#resource-sort', function () {
+      UC.util.qs.set({ sort: this.value });
       draw();
     });
 
