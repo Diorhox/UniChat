@@ -42,7 +42,10 @@
         if (status !== 'published' && !note) { return UC.ui.toast(t('admin.approvals.required'), { type: 'error' }); }
         $card.find('button').prop('disabled', true);
         UC.api.collection('announcements').update($card.data('id'), { status: status, reviewNote: note, reviewedBy: user.id, reviewedAt: UC.util.isoNow() })
-          .then(load).catch(function () { $card.find('button').prop('disabled', false); UC.ui.toast(t('state.error.title'), { type: 'error' }); });
+          .then(function () {
+            UC.audit.log({ type: 'announcement_' + (status === 'published' ? 'approved' : status), target: $card.find('h2').text(), details: note });
+            load();
+          }).catch(function () { $card.find('button').prop('disabled', false); UC.ui.toast(t('state.error.title'), { type: 'error' }); });
       });
     load();
   });

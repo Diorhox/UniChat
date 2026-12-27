@@ -31,7 +31,10 @@
       }).catch(function () { UC.ui.state('#rep-list', 'error'); });
     }
     function close(id, status) {
-      return UC.api.collection('reports').update(id, { status: status, resolvedBy: user.id, resolvedAt: UC.util.isoNow() }).then(load);
+      return UC.api.collection('reports').update(id, { status: status, resolvedBy: user.id, resolvedAt: UC.util.isoNow() }).then(function () {
+        UC.audit.log({ type: status === 'resolved' ? 'content_removed' : 'report_dismissed', target: id });
+        load();
+      });
     }
     function fail() { UC.ui.toast(t('state.error.title'), { type: 'error' }); }
     $('#page-content')

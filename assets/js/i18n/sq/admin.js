@@ -65,6 +65,12 @@ UC.i18n.add('sq', {
       "show": "Shfaqe te composer-i",
       "tags": "Tags",
       "none": "Ende s’ka tags."
+    },
+    "audit": {
+      "title": "Regjistri i veprimeve",
+      "search": "Kërko në regjistër…",
+      "export": "Eksporto CSV",
+      "empty": "Ende s’ka veprime të regjistruara."
     }
   }
 });

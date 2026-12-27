@@ -65,6 +65,12 @@ UC.i18n.add('en', {
       "show": "Show in composer",
       "tags": "Tags",
       "none": "No tags yet."
+    },
+    "audit": {
+      "title": "Audit log",
+      "search": "Search the log…",
+      "export": "Export CSV",
+      "empty": "No actions recorded yet."
     }
   }
 });

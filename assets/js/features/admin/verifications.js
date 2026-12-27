@@ -48,7 +48,10 @@
         var first = approve ? UC.api.collection('users').update(r.userId, { role: r.role, verified: true }) : Promise.resolve();
         first.then(function () {
           return UC.api.collection('verificationRequests').update(r.id, approve ? { status: 'approved' } : { status: 'rejected', reason: reason });
-        }).then(load).catch(function () {
+        }).then(function () {
+          UC.audit.log({ type: 'verification_' + (approve ? 'approved' : 'rejected'), target: (users[r.userId] || {}).name || r.userId, details: reason });
+          load();
+        }).catch(function () {
           $card.find('button').prop('disabled', false);
           UC.ui.toast(t('state.error.title'), { type: 'error' });
         });

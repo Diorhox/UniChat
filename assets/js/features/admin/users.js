@@ -39,7 +39,7 @@
           if (!reason) { UC.ui.fieldError($('#m-why').closest('.field'), t('admin.users.required')); return false; }
           var patch = action === 'role' ? { role: $('#m-role').val() } : { status: u.status === 'suspended' ? 'active' : 'suspended' };
           UC.api.collection('users').update(u.id, patch).then(function () {
-            return UC.api.collection('auditLog').create({ actorId: me.id, targetId: u.id, action: patch.role ? 'role:' + patch.role : patch.status, reason: reason, createdAt: UC.util.isoNow() });
+            UC.audit.log({ type: patch.role ? 'role_changed' : 'user_' + patch.status, target: u.name, details: (patch.role ? u.role + ' → ' + patch.role + ' · ' : '') + reason });
           }).then(load).catch(function () { UC.ui.toast(t('state.error.title'), { type: 'error' }); });
         } }]
       });
