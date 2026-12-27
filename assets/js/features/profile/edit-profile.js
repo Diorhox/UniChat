@@ -18,6 +18,7 @@
       $('#year').html((user.role === 'student' ? ['1', '2', '3', 'master', 'phd'] : ['']).map(function (y) { return '<option value="' + y + '">' + esc(Number(y) ? t('profile.p.yearN', { n: y }) : y || '—') + '</option>'; }).join('')).val(value);
     }
     years(String(user.year || ''));
+    if (/^(professor|staff)$/.test(UC.auth.needsVerification(user) ? user.requestedRole : user.role)) { $('#f-year').prop('hidden', true); }
     $(document).on('uc:lang', function () { years($('#year').val()); draw(); });
     draw();
     $('#edit').on('input change', '#first, #last, #bio, #link, #year', changed);

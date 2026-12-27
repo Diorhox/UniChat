@@ -27,7 +27,8 @@
     var views = {
       account: function () {
         var pw = ['current', 'new', 'confirm'].map(function (k) { return '<div class="field" id="f-' + k + '"><label class="field__label" for="pw-' + k + '">' + s(k) + '</label><input class="input" type="password" id="pw-' + k + '"><span class="field__error" role="alert"></span></div>'; }).join('');
-        return card('email', '<p>' + esc(user.email) + '<br><small class="text-2">' + s('emailSub') + '</small></p>') +
+        var verify = user.role === 'student' ? '<section class="card st-card"><h2>' + s('roleTitle') + '</h2><p class="text-2">' + s('roleText') + '</p><div><a class="btn btn--secondary" href="../auth/role-verification.html">' + s('roleLink') + '</a></div></section>' : '';
+        return verify + card('email', '<p>' + esc(user.email) + '<br><small class="text-2">' + s('emailSub') + '</small></p>') +
           card('password', '<form id="pw" class="st-card st-flush" novalidate><div class="st-three">' + pw + '</div><div class="st-row st-end"><button class="btn btn--primary" type="submit">' + s('update') + '</button></div></form>') +
           card('sessions', line('thisDevice', '') + sessions.map(function (x, i) { return '<div class="st-line"><span>' + esc(x) + '</span>' + btn('data-signout="' + i + '"', 'signOut') + '</div>'; }).join('')) +
           '<section class="card st-card st-danger"><h2>' + s('danger') + '</h2><p>' + s('dangerText') + '</p><div>' + btn('id="del-open"', 'del') + '</div></section>';

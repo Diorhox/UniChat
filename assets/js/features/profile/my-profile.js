@@ -33,11 +33,13 @@
     }
     function draw() {
       var u = d.user, following = (me.following || []).indexOf(id) > -1;
-      var line = [u.program, u.year && (Number(u.year) ? t('profile.p.yearN', { n: u.year }) : u.year), u.faculty].filter(Boolean).join(' · ');
+      var teaches = /^(professor|staff)$/.test(UC.auth.needsVerification(u) ? u.requestedRole : u.role);
+      var line = [!teaches && u.program, !teaches && u.year && (Number(u.year) ? t('profile.p.yearN', { n: u.year }) : u.year), u.faculty].filter(Boolean).join(' · ');
       var message = '<a class="btn btn--secondary" href="../chat/chat-hub.html?to=' + encodeURIComponent(id) + '">' + esc(t('profile.p.message')) + '</a>';
       var actions = own ? '<a class="btn btn--primary" href="edit-profile.html">' + esc(t('profile.p.edit')) + '</a>' :
         message + '<button class="btn btn--primary" type="button" id="follow" aria-pressed="' + following + '">' + esc(t(following ? 'profile.p.following' : 'profile.p.follow')) + '</button>';
-      $('#profile').html('<header class="card pf-preview"><div class="pf-cover"></div><div class="pf-head">' + UC.ui.avatar(u, { size: 96 }) +
+      var verify = own && UC.auth.needsVerification(u) ? '<div class="card pf-card pf-verify"><p>' + esc(t('profile.p.verifyText')) + '</p><a class="btn btn--primary" href="../auth/role-verification.html">' + esc(t('profile.p.verify')) + '</a></div>' : '';
+      $('#profile').html(verify + '<header class="card pf-preview"><div class="pf-cover"></div><div class="pf-head">' + UC.ui.avatar(u, { size: 96 }) +
         '<div class="pf-grow"><h1>' + esc(u.name) + ' ' + UC.ui.roleChip(u.role) + (u.verified ? ' <span class="chip chip--success">' + esc(t('profile.p.verified')) + '</span>' : '') + '</h1><p class="text-2">' + esc(line) + '</p></div><div class="pf-row">' + actions + '</div></div></header>' +
         '<nav class="pf-tabs">' + TABS.map(function (x) { return '<a href="?id=' + encodeURIComponent(id) + '&tab=' + x + '"' + (x === tab ? ' aria-current="page"' : '') + '>' + esc(t('profile.p.' + x)) + '</a>'; }).join('') + '</nav>' +
         '<div class="pf"><div class="pf-side">' + panel(u) + '</div><aside class="pf-side">' + about(u) +

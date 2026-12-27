@@ -106,3 +106,5 @@
 .vr__steps .is-current .vr__dot { border: 2px solid var(--color-primary); background: var(--color-primary-soft); color: var(--color-primary); }
 .vr__unlock [data-icon], .vr__unlock .icon { color: var(--color-success); }
 @media (min-width: 1024px) { .vr { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
+
+#f-program[hidden], #f-year[hidden] { display: none; }

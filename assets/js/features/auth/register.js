@@ -10,7 +10,9 @@
     // back from "Change it" on the verify screen: restore what was typed
     var saved = UC.util.qs.get('change') && UC.store.get('pendingUser');
     $form.on('click', '[data-year]', function () { year = String($(this).data('year')); $form.find('[data-year]').attr('aria-pressed', 'false'); $(this).attr('aria-pressed', 'true'); });
-    $form.on('click', '[data-role]', function () { role = $(this).data('role'); $form.find('[data-role]').attr('aria-pressed', 'false'); $(this).attr('aria-pressed', 'true'); });
+    $form.on('click', '[data-role]', function () { role = $(this).data('role'); $form.find('[data-role]').attr('aria-pressed', 'false'); $(this).attr('aria-pressed', 'true');
+      $('#f-program, #f-year').prop('hidden', !studies()); });
+    function studies() { return role === 'student' || role === 'council'; } // council members are students
     if (saved) {
       var savedFac = faculties.filter(function (f) { return f.short === saved.faculty; })[0];
       if (savedFac) { $('#faculty').val(savedFac.name); programs(); $('#program').val(saved.program); }
@@ -40,8 +42,8 @@
       UC.api.collection('users').list({ where: { email: email } }).then(function (rows) {
         if (rows.length) { UC.ui.setLoading($btn, false); fail('email', 'auth.err.taken'); return; }
         var fac = faculties.filter(function (f) { return f.name === $('#faculty').val(); })[0];
-        UC.store.set('pendingUser', { name: first + ' ' + last, first: first, last: last, code: String(UC.util.rand(100000, 999999)), email: email, password: pw, faculty: fac.short, program: $('#program').val(),
-          year: Number(year) || year, requestedRole: role, sentAt: Date.now() });
+        UC.store.set('pendingUser', { name: first + ' ' + last, first: first, last: last, code: String(UC.util.rand(100000, 999999)), email: email, password: pw, faculty: fac.short, program: studies() ? $('#program').val() : '',
+          year: studies() ? Number(year) || year : '', requestedRole: role, sentAt: Date.now() });
         location.href = 'verify-email.html';
       }).catch(function () { UC.ui.setLoading($btn, false); UC.ui.toast(t('state.error.text'), { type: 'error' }); });
     });

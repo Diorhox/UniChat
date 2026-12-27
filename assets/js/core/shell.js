@@ -110,6 +110,7 @@
               '<div class="menu" id="usermenu" role="menu" hidden>' +
                 '<div class="menu__header"><div class="fw-600">' + userName(user) + '</div><div class="text-xs text-2">' + esc(user.email) + '</div></div>' +
                 '<a class="menu__item" role="menuitem" href="' + UC.url('pages/profile/my-profile.html') + '">' + UC.icon('user') + '<span data-i18n="shell.profile">' + esc(t('shell.profile')) + '</span></a>' +
+                (UC.auth.needsVerification(user) ? '<a class="menu__item" role="menuitem" href="' + UC.url('pages/auth/role-verification.html') + '">' + UC.icon('shield') + '<span data-i18n="shell.verify">' + esc(t('shell.verify')) + '</span></a>' : '') +
                 '<a class="menu__item" role="menuitem" href="' + UC.url('pages/settings/account.html') + '">' + UC.icon('sliders') + '<span data-i18n="shell.settings">' + esc(t('shell.settings')) + '</span></a>' +
                 '<a class="menu__item" role="menuitem" href="' + UC.url('pages/help/help-center.html') + '">' + UC.icon('help') + '<span data-i18n="shell.help">' + esc(t('shell.help')) + '</span></a>' +
                 '<button class="menu__item menu__item--danger" role="menuitem" data-action="logout">' + UC.icon('out') + '<span data-i18n="shell.logout">' + esc(t('shell.logout')) + '</span></button>' +
