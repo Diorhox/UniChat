@@ -3,6 +3,7 @@ UC.i18n.add('sq', {
   academics: {
     today: { title: 'Dita ime', subtitle: 'Orët dhe afatet e tua', empty: 'S’ke asgjë të planifikuar, kalofsh mirë' },
     courses: { title: 'Katalogu i lëndëve', subtitle: 'Shfleto të gjitha lëndët e këtij semestri', empty: 'S’u gjet asnjë lëndë',
-      search: 'Kërko lëndë ose kod', follow: 'Ndiq', following: 'Duke ndjekur' }
+      search: 'Kërko lëndë ose kod', follow: 'Ndiq', following: 'Duke ndjekur' },
+    mine: { title: 'Lëndët e mia', subtitle: 'Lëndët që po i ndjek këtë semestër', empty: 'Ende s’po ndjek asnjë lëndë', browse: 'Shfleto katalogun' }
   }
 });
