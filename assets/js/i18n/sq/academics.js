@@ -25,3 +25,8 @@ UC.i18n.add('sq', {
       well: 'Çka shkoi mirë?', improve: 'Çka mund të përmirësohet?', q1: 'Përmbajtja e lëndës', q2: 'Cilësia e mësimdhënies', q3: 'Materialet', q4: 'Ngarkesa', q5: 'Drejtësia e vlerësimit' }
   }
 });
+UC.i18n.add('sq', { academics: {
+  forms: { todo: 'Shto te detyrat e mia', added: 'U shtua te Detyrat' },
+  planner: { task: 'Po punoj në', none: 'Asnjë detyrë' },
+  assignments: { upcoming: 'Në vijim', overdue: 'Të vonuara', completed: 'Të kryera' }
+} });
