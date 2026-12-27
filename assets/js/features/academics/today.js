@@ -29,6 +29,15 @@
 
     UC.ui.state($root, 'loading');
     $.when(UC.api.collection('courses').list(), UC.api.collection('assignments').list()).then(function (courses, assignments) {
+      // a professor sees only the courses they teach and their assignments
+      var me = UC.auth.current().id;
+      UC.auth.define('academicsTeaching', ['professor']);
+      if (UC.auth.can('academicsTeaching')) {
+        courses = courses.filter(function (c) { return c.professorId === me; });
+        var ids = courses.map(function (c) { return c.id; });
+        assignments = assignments.filter(function (a) { return ids.indexOf(a.courseId) > -1; });
+      }
+
       var rows = [];
       courses.forEach(function (c) {
         c.schedule.forEach(function (s) {
