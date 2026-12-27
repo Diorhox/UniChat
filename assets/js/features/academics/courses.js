@@ -23,7 +23,7 @@
     UC.ui.state($root, 'loading');
     UC.api.collection('courses').list().then(function (courses) {
       all = courses;
-      UC.ui.render($root, '<input type="search" class="input" id="course-search" aria-label="' + esc(t('academics.courses.search')) + '" placeholder="' + esc(t('academics.courses.search')) + '" value="' + esc(UC.util.qs.get('q', '')) + '"><div id="course-list"></div>');
+      UC.ui.render($root, '<input type="search" class="input" id="course-search" aria-label="' + esc(t('academics.courses.search')) + '" placeholder="' + esc(t('academics.courses.search')) + '" value="' + esc(UC.util.qs.get('q', '')) + '"><div id="course-list" class="academics-grid"></div>');
       draw();
     }).catch(function () { UC.ui.state($root, 'error'); });
 
