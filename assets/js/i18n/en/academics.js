@@ -10,8 +10,9 @@ UC.i18n.add('en', {
     gpa: { title: 'GPA calculator', subtitle: 'Saved only in this browser', average: 'Weighted average',
       course: 'Course', grade: 'Grade', add: 'Add course', remove: 'Remove course' },
     assignments: { title: 'Assignments', subtitle: 'Track what is due', task: 'New task', due: 'Due date', add: 'Add task', empty: 'No tasks' },
-    mine: { title: 'My courses', subtitle: 'Courses you follow this semester', empty: 'You are not following any course yet', browse: 'Browse catalog' },
-   planner: { title: 'Study planner', subtitle: 'Stay focused', focus: 'Focus', short: 'Short break', long: 'Long break', start: 'Start', pause: 'Pause', reset: 'Reset', done: 'Pomodoros today', finished: 'Session finished' },
-    
+    planner: { title: 'Study planner', subtitle: 'Stay focused', focus: 'Focus', short: 'Short break', long: 'Long break',
+      start: 'Start', pause: 'Pause', reset: 'Reset', done: 'Pomodoros today', finished: 'Session finished' },
+    calendar: { title: 'Exam calendar', subtitle: 'Exams and deadlines', previous: 'Previous month', next: 'Next month' },
+    mine: { title: 'My courses', subtitle: 'Courses you follow this semester', empty: 'You are not following any course yet', browse: 'Browse catalog' }
   }
 });
