@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edit profile · UniChat</title>
+  <meta name="color-scheme" content="light dark">
+  <!-- Applies the saved theme before first paint (the ONLY inline script allowed in a page). -->
+  <script>(function(){try{var m=JSON.parse(localStorage.getItem('uc:theme'))||'light';if(m==='system')m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=m}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/shell.css">
+  <link rel="stylesheet" href="../../assets/css/pages/profile.css">
+</head>
+<body data-page="edit-profile" data-nav="" data-shell="app">
+  <main id="page-content" class="page__content">
+<h1 data-i18n="profile.p.editTitle"></h1><p class="text-2 pf-sub" data-i18n="profile.p.editSub"></p>
+<div class="pf"><form class="card pf-card pf-form" id="edit" novalidate>
+<h2 data-i18n="profile.p.details"></h2>
+<div class="pf-row"><span id="photo"></span><label class="btn btn--secondary pf-upload"><span data-i18n="profile.p.upload"></span><input type="file" id="file" accept="image/*"></label><button class="btn btn--ghost" type="button" id="remove" data-i18n="profile.p.remove"></button></div>
+<div class="pf-two"><div class="field" id="f-first"><label class="field__label" for="first" data-i18n="profile.p.first"></label><input class="input" id="first" type="text"><span class="field__error" role="alert"></span></div><div class="field" id="f-last"><label class="field__label" for="last" data-i18n="profile.p.last"></label><input class="input" id="last" type="text"><span class="field__error" role="alert"></span></div></div>
+<div class="field" id="f-bio"><label class="field__label" for="bio" data-i18n="profile.p.bio"></label><textarea class="textarea" id="bio" rows="3" maxlength="200"></textarea><span class="field__error" role="alert"></span></div>
+<div class="pf-two"><div class="field" id="f-faculty"><label class="field__label" for="faculty" data-i18n="profile.p.faculty"></label><input class="input" id="faculty" disabled><span class="field__error" role="alert"></span></div><div class="field" id="f-year"><label class="field__label" for="year" data-i18n="profile.p.year"></label><select class="select" id="year"></select><span class="field__error" role="alert"></span></div></div>
+<div class="field"><span class="field__label" data-i18n="profile.p.interests"></span><div class="pf-row" id="tags"></div><div class="pf-row"><input class="input pf-grow" id="interest" maxlength="30" data-i18n-aria-label="profile.p.addInterest" data-i18n-placeholder="profile.p.addInterest"><button class="btn btn--secondary" type="button" id="add" data-i18n="profile.p.add"></button></div></div>
+<div class="field" id="f-link"><label class="field__label" for="link" data-i18n="profile.p.link"></label><input class="input" id="link" type="text"><span class="field__error" role="alert"></span></div>
+<div class="pf-row pf-end"><a class="btn btn--secondary" href="my-profile.html" data-i18n="profile.p.cancel"></a><button class="btn btn--primary" type="submit"><span data-i18n="profile.p.save"></span></button></div>
+</form>
+<aside class="pf-side"><section class="card pf-preview"><div class="pf-cover"></div><div class="pf-card" id="preview" aria-live="polite"></div></section>
+<section class="card pf-card"><h2 data-i18n="profile.p.tips"></h2><p class="text-2" data-i18n="profile.p.tip"></p></section></aside></div></main>
+  <script src="../../assets/js/core/loader.js" data-lang-files="profile" data-data="chat-dates,chat-profiles,course-spaces,groups,posts" data-page="profile/edit-profile"></script>
+</body>
+</html>
