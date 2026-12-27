@@ -5,6 +5,8 @@ UC.i18n.add('sq', {
     courses: { title: 'Katalogu i lëndëve', subtitle: 'Shfleto të gjitha lëndët e këtij semestri', empty: 'S’u gjet asnjë lëndë',
       search: 'Kërko lëndë ose kod', follow: 'Ndiq', following: 'Duke ndjekur' },
     course: { title: 'Lënda', subtitle: 'Përmbledhje e lëndës', professor: 'Profesori', schedule: 'Orari', missing: 'Lënda nuk u gjet' },
+    timetable: { title: 'Orari', subtitle: 'Orët e tua javore', export: 'Eksporto .ics',
+      monday: 'E hënë', tuesday: 'E martë', wednesday: 'E mërkurë', thursday: 'E enjte', friday: 'E premte' },
     mine: { title: 'Lëndët e mia', subtitle: 'Lëndët që po i ndjek këtë semestër', empty: 'Ende s’po ndjek asnjë lëndë', browse: 'Shfleto katalogun' }
   }
 });
