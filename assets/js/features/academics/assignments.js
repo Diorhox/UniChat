@@ -10,6 +10,12 @@
 
     UC.ui.state($root, 'loading');
     UC.api.collection('assignments').list().then(function (assignments) {
+      // red: under 24 h or overdue, amber: under 3 days, blue: this week, gray: later
+      function urgency(dueAt) {
+        var days = (new Date(dueAt).getTime() - Date.now()) / 86400000;
+        return days < 1 ? 'red' : days < 3 ? 'amber' : days < 7 ? 'blue' : 'gray';
+      }
+
       function draw() {
         var done = UC.store.get(doneKey, []);
         var all = assignments.concat(UC.store.get(tasksKey, []));
@@ -19,7 +25,8 @@
           var checked = done.indexOf(a.id) > -1;
           return '<label class="card academics-task"><input type="checkbox" data-id="' + esc(a.id) + '"' + (checked ? ' checked' : '') + '>' +
             '<span' + (checked ? ' class="academics-done"' : '') + '>' + esc(a.title) + '</span>' +
-            '<small>' + esc((a.courseId || '') + ' ' + a.dueAt.replace('T', ' ')) + '</small></label>';
+            (a.courseId ? '<small>' + esc(a.courseId) + '</small>' : '') +
+            '<small class="academics-due academics-due--' + urgency(a.dueAt) + '">' + esc(a.dueAt.replace('T', ' ')) + '</small></label>';
         }).join('') || '<p>' + esc(t('academics.assignments.empty')) + '</p>';
 
         UC.ui.render($root,
