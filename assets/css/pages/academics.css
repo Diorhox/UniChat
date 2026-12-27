@@ -218,6 +218,11 @@
   width: 100%;
   min-height: 80px;
 }
+#feedback-form fieldset label {
+  min-width: 44px;
+  padding: 6px;
+  gap: 4px;
+}
 body[data-page="academic-calendar"] .academics-term { border-left: 4px solid #2f5be7; }
 body[data-page="academic-calendar"] .academics-term:nth-child(2) { border-left-color: #d6336c; }
 body[data-page="academic-calendar"] .academics-term:nth-child(3),
