@@ -223,3 +223,11 @@ body[data-page="academic-calendar"] .academics-term:nth-child(5) { border-left-c
 [data-view][aria-pressed="true"] {
   background: var(--color-primary-soft);
 }
+.academics-progress {
+  margin-top: var(--space-4);
+}
+.academics-progress progress {
+  display: block;
+  width: 100%;
+  accent-color: var(--color-primary);
+}
