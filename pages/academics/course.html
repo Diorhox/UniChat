@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Course · UniChat</title>
+  <meta name="color-scheme" content="light dark">
+  <script>(function(){try{var m=JSON.parse(localStorage.getItem('uc:theme'))||'light';if(m==='system')m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=m}catch(e){}})();</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/shell.css">
+  <link rel="stylesheet" href="../../assets/css/pages/academics.css">
+</head>
+<body data-page="course" data-nav="academics">
+  <main id="page-content" class="page__content">
+    <div class="page-header">
+      <div>
+        <h1 data-i18n="academics.course.title"></h1>
+        <p class="page-header__sub" data-i18n="academics.course.subtitle"></p>
+      </div>
+    </div>
+    <div id="screen-root"></div>
+  </main>
+  <script src="../../assets/js/core/loader.js" data-lang-files="academics" data-data="courses,resources,assignments" data-page="academics/course"></script>
+</body>
+</html>

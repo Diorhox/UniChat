@@ -1,2 +1,27 @@
-/* UniChat · page styles for module "feed". Only this module's developer edits this file.
-   Use BEM class names prefixed with the module (e.g. .feed-card__title) and CSS variables from tokens.css. */
+.feed__title { font-size: var(--fs-2xl); margin-bottom: var(--space-4); }
+.feed { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); align-items: start; }
+.feed__main, .feed__list { display: grid; gap: var(--space-3); min-width: 0; }
+.feed__main > .btn { justify-self: end; }
+.feed__rail { display: none; padding: var(--space-4); }
+.feed-card { display: grid; gap: var(--space-3); padding: var(--space-4); border: 1px solid var(--color-official-accent); }
+.feed-card__head, .feed-card__foot { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.feed-card__who { flex: 1; min-width: 0; }
+.feed-card__title { font-size: var(--fs-lg); }
+.feed-card__foot { justify-content: flex-end; border-top: 1px solid var(--color-border); padding-top: var(--space-3); }
+.feed-urgent { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4);
+  background: var(--color-danger-soft); border: 1px solid var(--color-danger); border-radius: var(--radius-md); }
+@media (min-width: 1200px) {
+  .feed { grid-template-columns: minmax(0, 1fr) 280px; }
+  .feed__rail { display: block; }
+}
+.feed__compose { justify-content: flex-start; }
+.feed-card--community { border-color: var(--color-border); }
+.feed-card__body { white-space: pre-wrap; overflow-wrap: anywhere; }
+.feed__main > .feed__compose { justify-self: stretch; }
+.feed-comment { background: var(--color-surface-2); border-radius: var(--radius-md); padding: var(--space-3); }
+.feed-comment--reply { margin-left: var(--space-8); }
+.feed-comment--verified { background: var(--color-success-soft); }
+.saved-row { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); }
+.saved-row > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.poll-option { display: grid; gap: var(--space-1); }
+.poll-option progress { width: 100%; }

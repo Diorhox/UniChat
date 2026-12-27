@@ -11,100 +11,10 @@
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/components.css">
   <link rel="stylesheet" href="../../assets/css/shell.css">
-  <link rel="stylesheet" href="../../assets/css/pages/campus.css">
-  <link rel="stylesheet" href="../../assets/css/pages/search.css">
 </head>
 <body data-page="Student council" data-nav="campus" data-shell="app">
-  <main id="page-content" class="page__content campus-council">
-    <section class="campus-council__hero" data-i18n-aria-label="campusCouncil.profileLabel" aria-label="Student council profile">
-      <div class="campus-council__banner"></div>
-      <div class="campus-council__profile">
-        <div class="campus-council__identity">
-          <span class="campus-council__avatar">CF</span>
-          <div class="campus-council__identity-copy">
-            <div class="campus-council__title-row">
-              <h1 data-i18n="campusCouncil.name">Student Council FIEK</h1>
-              <span class="chip chip--council" data-i18n="campusCouncil.council">Council</span>
-              <span class="campus-council__verified"><span data-icon="check"></span> <span data-i18n="campusCouncil.verified">Verified</span></span>
-            </div>
-            <p data-i18n="campusCouncil.summary">Official representation of FIEK students · 9 members · 1,240 followers</p>
-          </div>
-        </div>
-        <div class="campus-council__profile-actions">
-          <button class="btn btn--secondary btn--sm" type="button" data-council-action="contact"><span data-icon="mail"></span> <span data-i18n="campusCouncil.contact">Contact council</span></button>
-          <button class="btn btn--primary-soft btn--sm" type="button" data-council-action="follow" aria-pressed="true"><span data-icon="check"></span> <span data-i18n="campusCouncil.following">Following</span></button>
-        </div>
-      </div>
-    </section>
-
-    <div class="campus-council__body">
-      <div class="campus-council__main">
-        <nav class="campus-council__tabs" data-i18n-aria-label="campusCouncil.sectionsLabel" aria-label="Council sections">
-          <button class="is-active" type="button" data-council-tab="about" aria-current="page" data-i18n="campusCouncil.about">About</button>
-          <button type="button" data-council-tab="announcements" data-i18n="campusCouncil.announcements">Announcements</button>
-          <button type="button" data-council-tab="members" data-i18n="campusCouncil.members">Members</button>
-          <button type="button" data-council-tab="minutes" data-i18n="campusCouncil.minutes">Minutes</button>
-          <button type="button" data-council-tab="proposals" data-i18n="campusCouncil.proposals">Proposals</button>
-        </nav>
-
-        <article class="campus-council-card campus-council-card--official" id="council-announcement">
-          <div class="campus-council-card__meta">
-            <span class="campus-council-official"><span data-icon="shield"></span> <span data-i18n="campusCouncil.official">OFFICIAL</span></span>
-            <span class="chip chip--council" data-i18n="campusCouncil.council">Council</span>
-            <span class="campus-council-card__time" data-i18n="campusCouncil.twoDaysAgo">2 days ago</span>
-          </div>
-          <h2 data-i18n="campusCouncil.announcementTitle">Library hours extended during exam period</h2>
-          <p data-i18n="campusCouncil.announcementBody">After talks with the Dean's office, the FIEK reading room will stay open until 22:00 from 14 December to 5 February.</p>
-        </article>
-
-        <section class="campus-council-card" id="council-members">
-          <div class="campus-council-section-title"><h2 data-i18n="campusCouncil.membersTitle">Council members</h2><span></span></div>
-          <div class="campus-council-members">
-            <article><span class="campus-council-member-avatar">RH</span><strong>Rina Hasani</strong><small data-i18n="campusCouncil.president">President</small></article>
-            <article><span class="campus-council-member-avatar">DM</span><strong>Drilon Mustafa</strong><small data-i18n="campusCouncil.vicePresident">Vice president</small></article>
-            <article><span class="campus-council-member-avatar">AZ</span><strong>Anita Zeqiri</strong><small data-i18n="campusCouncil.secretary">Secretary</small></article>
-            <article><span class="campus-council-member-avatar">EB</span><strong>Edon Bajrami</strong><small data-i18n="campusCouncil.finance">Finance</small></article>
-          </div>
-        </section>
-
-        <section class="campus-council-card" id="council-minutes">
-          <div class="campus-council-section-title"><h2 data-i18n="campusCouncil.minutesTitle">Meeting minutes</h2><button type="button" data-council-action="all-minutes" data-i18n="campusCouncil.all">All</button></div>
-          <div class="campus-council-minutes">
-            <button type="button" data-council-minute="Council meeting 14 | 10 Dec 2026"><span class="campus-council-pdf"><span data-icon="file"></span></span><span><strong data-i18n="campusCouncil.minute14">Council meeting #14</strong><small>10 Dec 2026 · PDF</small></span><span data-icon="up"></span></button>
-            <button type="button" data-council-minute="Council meeting 13 | 26 Nov 2026"><span class="campus-council-pdf"><span data-icon="file"></span></span><span><strong data-i18n="campusCouncil.minute13">Council meeting #13</strong><small>26 Nov 2026 · PDF</small></span><span data-icon="up"></span></button>
-            <button type="button" data-council-minute="Extraordinary meeting: exam period | 12 Nov 2026"><span class="campus-council-pdf"><span data-icon="file"></span></span><span><strong data-i18n="campusCouncil.minuteExtra">Extraordinary meeting: exam period</strong><small>12 Nov 2026 · PDF</small></span><span data-icon="up"></span></button>
-          </div>
-        </section>
-      </div>
-
-      <aside class="campus-council__side">
-        <section class="campus-council-card">
-          <div class="campus-council-section-title"><h2 data-i18n="campusCouncil.nextMeeting">Next open meeting</h2><span></span></div>
-          <h3 data-i18n="campusCouncil.meetingDate">Thursday 24 Dec · 16:00</h3>
-          <p data-i18n="campusCouncil.meetingPlace">FIEK, Room B-201 · Students can attend and speak</p>
-          <p class="campus-council-card__agenda" data-i18n="campusCouncil.meetingAgenda">Agenda: exam-period schedule, Faculty Day, cafeteria prices</p>
-          <button class="btn btn--primary-soft btn--block btn--sm" type="button" data-council-action="attend" aria-pressed="false"><span data-icon="check"></span> <span data-i18n="campusCouncil.attend">I'll attend</span></button>
-        </section>
-
-        <section class="campus-council-card campus-council-card--voice">
-          <div class="campus-council-section-title campus-council-section-title--voice"><h2><span data-icon="megaphone"></span> <span data-i18n="campusCouncil.voiceTitle">Voice to council</span></h2></div>
-          <p data-i18n="campusCouncil.voiceText">Have a suggestion or a problem? Tell us; you can stay anonymous.</p>
-          <button class="btn btn--primary btn--block btn--sm" type="button" data-council-action="message"><span data-icon="send"></span> <span data-i18n="campusCouncil.sendMessage">Send a message</span></button>
-        </section>
-
-        <section class="campus-council-card">
-          <div class="campus-council-section-title"><h2 data-i18n="campusCouncil.activePolls">Active polls</h2><span></span></div>
-          <button class="campus-council-poll" type="button" data-council-action="poll">
-            <span data-icon="chart"></span>
-            <span><strong data-i18n="campusCouncil.pollTitle">Library hours during exams</strong><small data-i18n="campusCouncil.pollCount">412 votes · closes 20 Dec</small></span>
-          </button>
-        </section>
-      </aside>
-    </div>
-  </main>
-  <script src="../../assets/js/core/loader.js"
-    data-lang-files="search,notifications,campus-council"
-    data-data="chat-dates,groups,notifications,events,clubs,listings,opportunities,proposals,lost-found,places,courses,posts,announcements,resources"
-    data-page="campus/council,search/palette"></script>
+  <!-- PLACEHOLDER. Replace this <main> with the real screen (keep id="page-content"). -->
+  <main id="page-content" class="page__content" data-stub data-stub-title="Student council" data-stub-owner="Dev 5" data-stub-figma="Student council page"></main>
+  <script src="../../assets/js/core/loader.js"></script>
 </body>
 </html>

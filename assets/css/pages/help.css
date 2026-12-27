@@ -1,2 +1,19 @@
 /* UniChat · page styles for module "help". Only this module's developer edits this file.
    Use BEM class names prefixed with the module (e.g. .help-card__title) and CSS variables from tokens.css. */
+.hc-hero { display: grid; justify-items: center; gap: var(--space-2); text-align: center; padding: var(--space-8) var(--space-4); border-radius: var(--radius-md); background: #16214a; color: #fff; }
+.hc-hero .input { max-width: 420px; }
+.hc-cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-3); margin: var(--space-4) 0; }
+.hc-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); align-content: start; padding: var(--space-4); }
+.hc-cat { justify-items: start; text-align: left; color: var(--color-text); cursor: pointer; }
+.hc-cat[aria-pressed="true"] { border-color: var(--color-primary); background: var(--color-primary-soft); }
+.hc, .doc { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+.hc-item { border-top: 1px solid var(--color-border); padding: var(--space-2) 0; }
+.hc-q { display: flex; justify-content: space-between; gap: var(--space-2); width: 100%; padding: var(--space-2) 0; border: 0; background: none; color: var(--color-text); text-align: left; cursor: pointer; }
+.doc-toc a { padding: var(--space-1) var(--space-2); border-radius: var(--radius-md); color: var(--color-text); }
+.doc-toc a[aria-current] { background: var(--color-primary-soft); color: var(--color-primary); }
+.doc-body { gap: var(--space-4); padding: var(--space-6); }
+.doc-body section { scroll-margin-top: 80px; }
+.doc-meta, .doc-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.doc-actions { justify-content: flex-end; }
+@media (min-width: 1024px) { .hc { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } .doc { grid-template-columns: 240px minmax(0, 1fr); } .doc-toc { position: sticky; top: 80px; } }
+@media print { .sidebar, .topbar, .doc-toc, .doc-actions { display: none !important; } }

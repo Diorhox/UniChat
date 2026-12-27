@@ -110,6 +110,7 @@
               '<div class="menu" id="usermenu" role="menu" hidden>' +
                 '<div class="menu__header"><div class="fw-600">' + userName(user) + '</div><div class="text-xs text-2">' + esc(user.email) + '</div></div>' +
                 '<a class="menu__item" role="menuitem" href="' + UC.url('pages/profile/my-profile.html') + '">' + UC.icon('user') + '<span data-i18n="shell.profile">' + esc(t('shell.profile')) + '</span></a>' +
+                (UC.auth.needsVerification(user) ? '<a class="menu__item" role="menuitem" href="' + UC.url('pages/auth/role-verification.html') + '">' + UC.icon('shield') + '<span data-i18n="shell.verify">' + esc(t('shell.verify')) + '</span></a>' : '') +
                 '<a class="menu__item" role="menuitem" href="' + UC.url('pages/settings/account.html') + '">' + UC.icon('sliders') + '<span data-i18n="shell.settings">' + esc(t('shell.settings')) + '</span></a>' +
                 '<a class="menu__item" role="menuitem" href="' + UC.url('pages/help/help-center.html') + '">' + UC.icon('help') + '<span data-i18n="shell.help">' + esc(t('shell.help')) + '</span></a>' +
                 '<button class="menu__item menu__item--danger" role="menuitem" data-action="logout">' + UC.icon('out') + '<span data-i18n="shell.logout">' + esc(t('shell.logout')) + '</span></button>' +
@@ -132,7 +133,6 @@
     $(document).on('click', '[data-action="close-drawer"]', function () { $app.removeClass('app--drawer-open'); });
     $(document).on('click', '[data-action="toggle-theme"]', function () {
       UC.theme.toggle();
-      $(this).html(UC.icon(document.documentElement.dataset.theme === 'dark' ? 'sun' : 'moon'));
     });
     $(document).on('click', '[data-action="logout"]', function () { UC.auth.logout(); });
     $(document).on('click', '[data-action="toggle-usermenu"]', function (e) {
@@ -142,6 +142,14 @@
       if (open) { $m.find('a,button').first().focus(); }
     });
     $(document).on('click', function (e) { if (!$(e.target).closest('.menu-wrap').length) { $('#usermenu').prop('hidden', true); $('[data-action="toggle-usermenu"]').attr('aria-expanded', false); } });
+    // the icon follows the theme wherever it is changed (top bar, Settings, dev panel)
+    $(document).on('uc:theme', function () {
+      $('.topbar__theme').html(UC.icon(document.documentElement.dataset.theme === 'dark' ? 'sun' : 'moon'));
+    });
+    // keep the top bar in step when the language is changed elsewhere (Settings, dev panel)
+    $(document).on('uc:lang', function (e, l) {
+      $('.langswitch button').each(function () { $(this).attr('aria-pressed', this.getAttribute('data-lang') === l); });
+    });
     $(document).on('click', '[data-lang]', function () {
       var l = this.getAttribute('data-lang'); UC.i18n.setLang(l);
       $('.langswitch button').each(function () { $(this).attr('aria-pressed', this.getAttribute('data-lang') === l); });
@@ -176,12 +184,23 @@
   /* ---------- boot ---------- */
   $(function () {
     UC.theme.apply(); UC.i18n.init();
+    // pages without the app shell (welcome, login, sign-up) still need a language switch
+    function pageLangSwitch() {
+      var $slot = $('[data-lang-slot]');
+      var $box = $('<div class="langswitch langswitch--page' + ($slot.length ? '' : ' langswitch--corner') + '" role="group" data-i18n-aria-label="shell.language">' +
+        '<button type="button" data-lang="sq">SQ</button><button type="button" data-lang="en">EN</button></div>');
+      function mark() { $box.find('button').each(function () { $(this).attr('aria-pressed', this.getAttribute('data-lang') === UC.i18n.lang); }); }
+      $box.on('click', 'button', function () { UC.i18n.setLang(this.getAttribute('data-lang')); });
+      $(document).on('uc:lang', function () { UC.ui.clearFieldErrors(document.body); mark(); });
+      mark();
+      if ($slot.length) { $slot.append($box); } else { $('body').append($box); }
+    }
     var d = document.body.dataset, mode = d.shell || 'app', user = UC.auth.current();
     $('body').append('<div id="toast-root" class="toast-root" aria-live="polite"></div>');
 
     if (mode === 'none' || (mode === 'auto' && !user)) {
       if (d.redirectAuth !== undefined && user) { location.replace(UC.url(UC.auth.homeFor(user.role))); return; }
-      stubs(); UC.i18n.apply(document); UC.icon.apply(document); UC.bootDone(); return;
+      stubs(); pageLangSwitch(); UC.i18n.apply(document); UC.icon.apply(document); UC.bootDone(); return;
     }
     user = guard(mode);
     if (!user) { return; }

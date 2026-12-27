@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verify your role · UniChat</title>
+  <meta name="color-scheme" content="light dark">
+  <!-- Applies the saved theme before first paint (the ONLY inline script allowed in a page). -->
+  <script>(function(){try{var m=JSON.parse(localStorage.getItem('uc:theme'))||'light';if(m==='system')m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=m}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/shell.css">
+  <link rel="stylesheet" href="../../assets/css/pages/auth.css">
+</head>
+<body data-page="role-verification" data-nav="" data-roles="student,professor,staff,council">
+  <main id="page-content" class="page__content">
+    <div class="vr__head"><h1 data-i18n="auth.vr.title"></h1><p class="text-2" data-i18n="auth.vr.sub"></p></div>
+    <div id="vr-state"></div>
+    <div class="vr" hidden>
+      <form class="card auth-card__stack" id="vr-form" novalidate>
+        <h2 class="vr__h" data-i18n="auth.vr.details"></h2>
+        <div id="vr-notice"></div>
+        <fieldset class="vr__fields auth-card__stack">
+          <div class="field"><span class="field__label" data-i18n="auth.vr.as"></span><div class="segmented auth-years" id="vr-roles" role="group"></div></div>
+          <div class="auth-grid"><div class="field" id="f-faculty"><label class="field__label" for="faculty" data-i18n="auth.vr.faculty"></label><select class="select" id="faculty"></select><span class="field__error" role="alert"></span></div><div class="field" id="f-department"><label class="field__label" for="department" data-i18n="auth.vr.department"></label><select class="select" id="department"></select><span class="field__error" role="alert"></span></div></div>
+          <div class="field" id="f-email"><label class="field__label" for="email" data-i18n="auth.vr.email"></label><input class="input" id="email" type="email" autocomplete="email"><span class="field__error" role="alert"></span></div>
+          <div class="field" id="f-position"><label class="field__label" for="position" data-i18n="auth.vr.position"></label><input class="input" id="position" type="text"><span class="field__error" role="alert"></span></div>
+          <div class="field" id="f-file"><label class="vr__drop"><input type="file" id="file" accept=".pdf,image/*"><span data-icon="up"></span><strong id="file-name"></strong><small data-i18n="auth.vr.fileHint"></small></label><span class="field__error" role="alert"></span></div>
+          <div class="field" id="f-note"><label class="field__label" for="note" data-i18n="auth.vr.note"></label><textarea class="textarea" id="note" rows="2" data-i18n-placeholder="auth.vr.notePh"></textarea><span class="field__error" role="alert"></span></div>
+          <button class="btn btn--primary btn--lg btn--block" type="submit"><span data-i18n="auth.vr.submit"></span></button>
+        </fieldset>
+      </form>
+      <aside class="vr__side">
+        <section class="card"><h2 class="vr__h" data-i18n="auth.vr.status"></h2><ol class="vr__steps" id="vr-steps"></ol></section>
+        <section class="card"><h2 class="vr__h" data-i18n="auth.vr.unlock"></h2><ul class="vr__unlock" id="vr-unlock"></ul></section>
+      </aside>
+    </div>
+  </main>
+  <script src="../../assets/js/core/loader.js" data-lang-files="auth" data-data="notifications,verification-requests" data-page="auth/role-verification"></script>
+</body>
+</html>

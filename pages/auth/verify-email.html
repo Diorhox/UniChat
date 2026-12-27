@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verify email · UniChat</title>
+  <meta name="color-scheme" content="light dark">
+  <!-- Applies the saved theme before first paint (the ONLY inline script allowed in a page). -->
+  <script>(function(){try{var m=JSON.parse(localStorage.getItem('uc:theme'))||'light';if(m==='system')m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=m}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/shell.css">
+  <link rel="stylesheet" href="../../assets/css/pages/auth.css">
+</head>
+<body data-page="verify-email" data-shell="none" data-redirect-auth>
+  <main id="page-content" class="auth-card-page">
+    <div class="auth-card auth-card--center">
+<form id="verify-form" class="auth-card__stack" novalidate>
+<span class="auth-icon" data-icon="mail"></span>
+<h1 data-i18n="auth.verify.title"></h1>
+<p id="verify-to" class="text-2"></p>
+<div class="otp"><input class="input otp__box" inputmode="numeric" maxlength="1" data-i18n-aria-label="auth.verify.digit" autocomplete=one-time-code><input class="input otp__box" inputmode="numeric" maxlength="1" data-i18n-aria-label="auth.verify.digit" ><input class="input otp__box" inputmode="numeric" maxlength="1" data-i18n-aria-label="auth.verify.digit" ><input class="input otp__box" inputmode="numeric" maxlength="1" data-i18n-aria-label="auth.verify.digit" ><input class="input otp__box" inputmode="numeric" maxlength="1" data-i18n-aria-label="auth.verify.digit" ><input class="input otp__box" inputmode="numeric" maxlength="1" data-i18n-aria-label="auth.verify.digit" ></div>
+<p class="auth-error" id="code-error" role="alert"></p>
+<button class="btn btn--primary btn--lg btn--block" type="submit"><span data-i18n="auth.verify.submit"></span></button>
+<button class="btn btn--ghost" type="button" id="resend" disabled></button>
+<a href="register.html?change=1" data-i18n="auth.verify.change"></a>
+</form>
+    </div>
+  </main>
+  <script src="../../assets/js/core/loader.js" data-lang-files="auth" data-page="auth/verify-email"></script>
+</body>
+</html>

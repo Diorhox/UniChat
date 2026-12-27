@@ -16,6 +16,7 @@
       '<button class="dev-fab" data-dev="toggle" aria-label="Developer tools" title="Developer tools">' + UC.icon('sliders') + '</button>' +
       '<div class="dev-panel" id="dev-panel" hidden>' +
         '<h3>Developer tools</h3>' +
+        '<p id="dev-code" hidden></p>' +
         (user ? '<label>View as role<select class="select" data-dev="role">' + opts + '</select></label>' : '<p class="text-xs text-2">Log in to switch roles.</p>') +
         '<label>Language<select class="select" data-dev="lang"><option value="en">English</option><option value="sq">Shqip</option></select></label>' +
         '<label>Theme<select class="select" data-dev="theme"><option value="light">Light</option><option value="dark">Dark</option><option value="system">System</option></select></label>' +
@@ -25,6 +26,11 @@
         '<button class="btn btn--outline-danger btn--sm" data-dev="reset">Reset mock data</button>' +
       '</div>';
     $('body').append(html);
+    function showCode(p) {
+      $('#dev-code').prop('hidden', !(p && p.code)).html(p && p.code ? 'Email code: <strong>' + UC.util.esc(p.code) + '</strong>' : '');
+    }
+    showCode(UC.store.get('pendingUser'));
+    UC.store.on('pendingUser', showCode);
     $('[data-dev="lang"]').val(UC.i18n.lang); $('[data-dev="theme"]').val(UC.theme.get());
 
     function setFlag(k, v) { UC.store.update('dev', function (f) { if (v === null) { delete f[k]; } else { f[k] = v; } return f; }, {}); }

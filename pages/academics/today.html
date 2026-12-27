@@ -11,10 +11,18 @@
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/components.css">
   <link rel="stylesheet" href="../../assets/css/shell.css">
+  <link rel="stylesheet" href="../../assets/css/pages/academics.css">
 </head>
-<body data-page="My day" data-nav="academics" data-shell="app">
-  <!-- PLACEHOLDER. Replace this <main> with the real screen (keep id="page-content"). -->
-  <main id="page-content" class="page__content" data-stub data-stub-title="My day" data-stub-owner="Dev 4" data-stub-figma="My day (today dashboard)"></main>
-  <script src="../../assets/js/core/loader.js"></script>
+<body data-page="today" data-nav="academics" data-roles="student,professor">
+  <main id="page-content" class="page__content">
+    <div class="page-header">
+      <div>
+        <h1 data-i18n="academics.today.title"></h1>
+        <p class="page-header__sub" data-i18n="academics.today.subtitle"></p>
+      </div>
+    </div>
+    <div id="screen-root"></div>
+  </main>
+ <script src="../../assets/js/core/loader.js" data-lang-files="academics" data-data="courses,assignments" data-page="academics/today"></script>
 </body>
 </html>

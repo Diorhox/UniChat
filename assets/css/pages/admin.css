@@ -1,2 +1,7 @@
-/* UniChat · page styles for module "admin". Only this module's developer edits this file.
-   Use BEM class names prefixed with the module (e.g. .admin-card__title) and CSS variables from tokens.css. */
+.dash-stats { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.dash-stat { display: grid; gap: var(--space-1); padding: var(--space-4); }
+.dash-stat strong { font-size: var(--fs-2xl); }
+.saved-user { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); }
+.saved-user__who { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.poll-bar { display: grid; gap: var(--space-1); }
+.poll-bar progress { width: 100%; }
