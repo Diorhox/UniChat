@@ -88,3 +88,15 @@
   font-size: 12px;
   font-weight: 600;
 }
+.card.academics-color-0 { border-left: 4px solid #2f5be7; }
+.card.academics-color-1 { border-left: 4px solid #7a3fd0; }
+.card.academics-color-2 { border-left: 4px solid #0f9d8a; }
+.card.academics-color-3 { border-left: 4px solid #d98a00; }
+.academics-event {
+  margin-top: 4px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: #fdeaea;
+  color: #a52828;
+  font-size: 12px;
+}
