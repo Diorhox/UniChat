@@ -1,7 +1,7 @@
 (function ($, UC) {
   'use strict';
   UC.ready(function () {
-        $(document).on('uc:lang', function () { window.location.reload(); });
+    $(document).on('uc:lang', function () { window.location.reload(); });
     var $root = $('#screen-root');
     var esc = UC.util.esc;
     var t = UC.i18n.t;
@@ -45,15 +45,24 @@
             (taken ? ' disabled' : '') + '>' + slot.slice(5) + (taken ? ' · ' + esc(t('academics.booking.taken')) : '') + '</button>';
         }).join('') || '<p>' + esc(t('academics.booking.none')) + '</p>';
 
-        var mine = booked.map(function (b) { return '<li>' + esc(b.name + ' · ' + b.slot) + '</li>'; }).join('');
+        var mine = booked.map(function (b, i) {
+          return '<div class="academics-row"><span>' + esc(b.name + ' · ' + b.slot) + '</span>' +
+            '<button type="button" class="btn btn--secondary" data-cancel="' + i + '">' + esc(t('academics.booking.cancel')) + '</button></div>';
+        }).join('');
 
         UC.ui.render($root, '<div class="card"><h2>' + esc(prof.name) + '</h2><div class="academics-form">' + buttons + '</div>' +
           '<p class="academics-form"><button type="button" class="btn btn--secondary" data-action="book"' + (selected ? '' : ' disabled') + '>' + esc(t('academics.booking.confirm')) + '</button></p></div>' +
-          (mine ? '<div class="card academics-term"><h2>' + esc(t('academics.booking.mine')) + '</h2><ul>' + mine + '</ul></div>' : ''));
+          (mine ? '<div class="card academics-term"><h2>' + esc(t('academics.booking.mine')) + '</h2>' + mine + '</div>' : ''));
       }
 
       $root.on('click', '[data-slot]', function () {
         selected = $(this).attr('data-slot');
+        draw();
+      });
+
+      $root.on('click', '[data-cancel]', function () {
+        var index = Number($(this).attr('data-cancel'));
+        UC.store.update(key, function (list) { return list.filter(function (b, i) { return i !== index; }); }, []);
         draw();
       });
 
