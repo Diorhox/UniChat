@@ -1,7 +1,7 @@
-/* UniChat · en translations for module "academics". Owner: see docs/CONTRIBUTING.md.
-   Keys follow  module.screen.element  (e.g. academics.title). Nested objects are flattened by UC.i18n.add(). */
+/* UniChat · en translations for module "academics". Owner: Dev 4 */
 UC.i18n.add('en', {
   academics: {
-    today: { title: 'My day', subtitle: 'Your classes and deadlines', empty: 'Nothing scheduled, enjoy your day' }
+    today: { title: 'My day', subtitle: 'Your classes and deadlines', empty: 'Nothing scheduled, enjoy your day' },
+    courses: { title: 'Course catalog', subtitle: 'Browse every course offered this semester', empty: 'No courses yet' }
   }
 });
