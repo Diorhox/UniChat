@@ -14,7 +14,8 @@
         var passed = rows.filter(function (r) { return r.grade > 5; });
         var ects = passed.reduce(function (sum, r) { return sum + Number(r.ects); }, 0);
         var points = passed.reduce(function (sum, r) { return sum + r.grade * r.ects; }, 0);
-        $('#gpa-result').text(t('academics.gpa.average') + ': ' + (ects ? (points / ects).toFixed(2) : '—') + ' · ECTS: ' + ects);
+        $('#gpa-result').html('<small>' + esc(t('academics.gpa.average')) + '</small>' +
+          '<strong class="academics-average">' + (ects ? (points / ects).toFixed(2) : '—') + '</strong><small>ECTS: ' + ects + '</small>');
       }
 
       function draw() {
