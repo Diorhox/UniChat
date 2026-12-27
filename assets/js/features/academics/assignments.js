@@ -17,12 +17,27 @@
         return days < 1 ? 'red' : days < 3 ? 'amber' : days < 7 ? 'blue' : 'gray';
       }
 
+      var tab = UC.util.qs.get('tab', 'upcoming');
+      var follow = UC.store.get('academics:follow:' + userKey, ['CS201', 'MAT101', 'CS204']);
+      var followed = assignments.filter(function (a) { return follow.indexOf(a.courseId) > -1; });
+
+      function groupOf(a, done) {
+        if (done.indexOf(a.id) > -1) { return 'completed'; }
+        return new Date(a.dueAt).getTime() < Date.now() ? 'overdue' : 'upcoming';
+      }
+
       function draw() {
         var done = UC.store.get(doneKey, []);
-        var all = assignments.concat(UC.store.get(tasksKey, []));
+        var all = followed.concat(UC.store.get(tasksKey, []));
         all.sort(function (a, b) { return a.dueAt.localeCompare(b.dueAt); });
 
-        var list = all.map(function (a) {
+        var tabs = ['upcoming', 'overdue', 'completed'].map(function (name) {
+          var count = all.filter(function (a) { return groupOf(a, done) === name; }).length;
+          return '<button type="button" class="btn ' + (name === tab ? 'btn--tonal' : 'btn--secondary') + '" data-tab="' + name + '" aria-pressed="' + (name === tab) + '">' +
+            esc(t('academics.assignments.' + name)) + ' (' + count + ')</button>';
+        }).join('');
+
+        var list = all.filter(function (a) { return groupOf(a, done) === tab; }).map(function (a) {
           var checked = done.indexOf(a.id) > -1;
           // only the student's own tasks can be deleted, not course assignments
           var remove = a.id.indexOf('task_') === 0 ? '<button type="button" class="btn btn--secondary" data-action="remove" data-id="' + esc(a.id) + '" aria-label="' +
@@ -37,7 +52,8 @@
           '<form id="task-form" class="academics-form">' +
           '<input class="input" name="title" required aria-label="' + esc(t('academics.assignments.task')) + '" placeholder="' + esc(t('academics.assignments.task')) + '">' +
           '<input class="input" name="dueAt" type="datetime-local" required aria-label="' + esc(t('academics.assignments.due')) + '">' +
-          '<button type="submit" class="btn btn--secondary">' + esc(t('academics.assignments.add')) + '</button></form>' + list);
+          '<button type="submit" class="btn btn--secondary">' + esc(t('academics.assignments.add')) + '</button></form>' +
+          '<div class="academics-form">' + tabs + '</div>' + list);
       }
 
       $('#page-content').on('change', '[type="checkbox"]', function () {
@@ -46,6 +62,12 @@
         UC.store.update(doneKey, function (ids) {
           return checked ? ids.concat(id) : ids.filter(function (x) { return x !== id; });
         }, []);
+        draw();
+      });
+
+      $('#page-content').on('click', '[data-tab]', function () {
+        tab = $(this).attr('data-tab');
+        UC.util.qs.set({ tab: tab });
         draw();
       });
 
