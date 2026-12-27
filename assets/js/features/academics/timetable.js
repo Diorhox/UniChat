@@ -21,11 +21,19 @@
 
     UC.ui.state($root, 'loading');
     UC.api.collection('courses').list().then(function (courses) {
-      // a professor sees only the courses they teach
+      // students see the courses they follow, professors the ones they teach
       var me = UC.auth.current().id;
       UC.auth.define('academicsTeaching', ['professor']);
-      if (UC.auth.can('academicsTeaching')) {
-        courses = courses.filter(function (c) { return c.professorId === me; });
+      var follow = UC.store.get('academics:follow:' + me, ['CS201', 'MAT101', 'CS204']);
+      courses = courses.filter(function (c) {
+        return UC.auth.can('academicsTeaching') ? c.professorId === me : follow.indexOf(c.id) > -1;
+      });
+      var bookings = UC.store.get('academics:bookings:' + me, []);
+      function pad(n) { return n < 10 ? '0' + n : String(n); }
+      function isoDate(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+      function plus15(time) {
+        var total = Number(time.slice(0, 2)) * 60 + Number(time.slice(3)) + 15;
+        return pad(Math.floor(total / 60)) + ':' + pad(total % 60);
       }
 
       var columns = days.map(function (day, i) {
@@ -34,6 +42,14 @@
           c.schedule.forEach(function (s) {
             if (s.day === day) { rows.push({ name: c.name, from: s.from, to: s.to, room: s.room, color: courses.indexOf(c) % 4 }); }
           });
+        });
+        // booked office hours of this week
+        var date = isoDate(dateFor(i, '00:00'));
+        bookings.forEach(function (k) {
+          var time = k.slot.slice(11);
+          if (k.slot.slice(0, 10) === date) {
+            rows.push({ name: t('academics.booking.title') + ' · ' + k.name, from: time, to: plus15(time), room: 'B-214', color: 3 });
+          }
         });
         rows.sort(function (a, b) { return a.from.localeCompare(b.from); });
         rows.forEach(function (r) {
