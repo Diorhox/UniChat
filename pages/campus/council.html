@@ -11,10 +11,123 @@
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/components.css">
   <link rel="stylesheet" href="../../assets/css/shell.css">
+  <link rel="stylesheet" href="../../assets/css/pages/campus.css">
 </head>
 <body data-page="Student council" data-nav="campus" data-shell="app">
-  <!-- PLACEHOLDER. Replace this <main> with the real screen (keep id="page-content"). -->
-  <main id="page-content" class="page__content" data-stub data-stub-title="Student council" data-stub-owner="Dev 5" data-stub-figma="Student council page"></main>
+  <main id="page-content" class="page__content campus-council">
+    <header class="campus-council__header">
+      <div>
+        <h1>Student Council FIEK</h1>
+        <p>Representing students and improving campus life</p>
+      </div>
+      <button class="btn btn--primary btn--sm" type="button"><span data-icon="plus"></span> New proposal</button>
+    </header>
+
+    <nav class="campus-council__tabs" aria-label="Council sections">
+      <button class="is-active" type="button" aria-current="page">Overview</button>
+      <button type="button">Proposals</button>
+      <button type="button">Meetings</button>
+      <button type="button">Members</button>
+      <button type="button">Documents</button>
+    </nav>
+
+    <div class="campus-council__layout">
+      <section class="campus-council__board" aria-label="Council proposals">
+        <div class="campus-board-column">
+          <header class="campus-board-column__header">
+            <div><span class="campus-board-column__dot campus-board-column__dot--pink"></span><h2>Open proposals</h2></div>
+            <span class="campus-board-column__count">3</span>
+          </header>
+          <article class="campus-proposal">
+            <div class="campus-proposal__meta"><span class="chip chip--pink">Facilities</span><span>12 Dec</span></div>
+            <h3>Extend library opening hours</h3>
+            <p>Keep the FIEK library open until 22:00 during exam weeks.</p>
+            <footer><span class="avatar avatar--c1" style="--s:24px">A</span><span>Arta Krasniqi</span><strong>18</strong></footer>
+          </article>
+          <article class="campus-proposal">
+            <div class="campus-proposal__meta"><span class="chip chip--student">Academic</span><span>11 Dec</span></div>
+            <h3>More study rooms for groups</h3>
+            <p>Reserve quiet rooms for teams and exam preparation.</p>
+            <footer><span class="avatar avatar--c2" style="--s:24px">E</span><span>Era Berisha</span><strong>11</strong></footer>
+          </article>
+          <article class="campus-proposal">
+            <div class="campus-proposal__meta"><span class="chip chip--neutral">Events</span><span>9 Dec</span></div>
+            <h3>Winter student fair</h3>
+            <p>Organize clubs, projects and student opportunities fair.</p>
+            <footer><span class="avatar avatar--c3" style="--s:24px">B</span><span>Blerim Gashi</span><strong>9</strong></footer>
+          </article>
+        </div>
+
+        <div class="campus-board-column">
+          <header class="campus-board-column__header">
+            <div><span class="campus-board-column__dot campus-board-column__dot--blue"></span><h2>In discussion</h2></div>
+            <span class="campus-board-column__count">2</span>
+          </header>
+          <article class="campus-proposal">
+            <div class="campus-proposal__meta"><span class="chip chip--warning">Transport</span><span>10 Dec</span></div>
+            <h3>New evening bus stop</h3>
+            <p>A bus stop near the north campus entrance after 18:00.</p>
+            <footer><span class="avatar avatar--c4" style="--s:24px">L</span><span>Liridon Morina</span><strong>24</strong></footer>
+          </article>
+          <article class="campus-proposal">
+            <div class="campus-proposal__meta"><span class="chip chip--success">Wellbeing</span><span>8 Dec</span></div>
+            <h3>Mental health peer hours</h3>
+            <p>Weekly student support sessions with university staff.</p>
+            <footer><span class="avatar avatar--c5" style="--s:24px">D</span><span>Dritona Shala</span><strong>16</strong></footer>
+          </article>
+        </div>
+
+        <div class="campus-board-column">
+          <header class="campus-board-column__header">
+            <div><span class="campus-board-column__dot campus-board-column__dot--teal"></span><h2>Approved</h2></div>
+            <span class="campus-board-column__count">2</span>
+          </header>
+          <article class="campus-proposal">
+            <div class="campus-proposal__meta"><span class="chip chip--council">Campus</span><span>5 Dec</span></div>
+            <h3>Outdoor charging stations</h3>
+            <p>USB and power sockets for students near the main entrance.</p>
+            <footer><span class="avatar avatar--c6" style="--s:24px">V</span><span>Visar Hoti</span><strong>31</strong></footer>
+          </article>
+          <article class="campus-proposal">
+            <div class="campus-proposal__meta"><span class="chip chip--student">Academic</span><span>2 Dec</span></div>
+            <h3>Past exam archive</h3>
+            <p>Central collection of anonymized past examination papers.</p>
+            <footer><span class="avatar avatar--c0" style="--s:24px">H</span><span>Hana Dervishi</span><strong>27</strong></footer>
+          </article>
+        </div>
+      </section>
+
+      <aside class="campus-council__side">
+        <section class="campus-council-panel">
+          <header><h2>Upcoming meeting</h2></header>
+          <div class="campus-meeting">
+            <div class="campus-meeting__date"><strong>18</strong><span>DEC</span></div>
+            <div><strong>General council meeting</strong><p><span data-icon="clock"></span> 16:00–17:30</p><p><span data-icon="pin"></span> Room A-201</p></div>
+          </div>
+          <button class="btn btn--secondary btn--block btn--sm" type="button">View agenda</button>
+        </section>
+
+        <section class="campus-council-panel">
+          <header><h2>Council members</h2><button class="btn btn--ghost btn--sm" type="button">View all</button></header>
+          <div class="campus-members">
+            <div><span class="avatar avatar--c1" style="--s:32px">A</span><span><strong>Arta Krasniqi</strong><small>President</small></span></div>
+            <div><span class="avatar avatar--c2" style="--s:32px">E</span><span><strong>Era Berisha</strong><small>Academic affairs</small></span></div>
+            <div><span class="avatar avatar--c3" style="--s:32px">B</span><span><strong>Blerim Gashi</strong><small>Events</small></span></div>
+            <div><span class="avatar avatar--c4" style="--s:32px">L</span><span><strong>Liridon Morina</strong><small>Student support</small></span></div>
+          </div>
+        </section>
+
+        <section class="campus-council-panel">
+          <header><h2>Quick actions</h2></header>
+          <div class="campus-actions">
+            <button type="button"><span data-icon="mail"></span><strong>Contact council</strong></button>
+            <button type="button"><span data-icon="file"></span><strong>Meeting notes</strong></button>
+            <button type="button"><span data-icon="users"></span><strong>Join council</strong></button>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
   <script src="../../assets/js/core/loader.js"></script>
 </body>
 </html>
