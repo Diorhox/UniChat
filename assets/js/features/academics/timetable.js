@@ -1,7 +1,7 @@
 (function ($, UC) {
   'use strict';
   UC.ready(function () {
-        $(document).on('uc:lang', function () { window.location.reload(); });
+    $(document).on('uc:lang', function () { window.location.reload(); });
     var $root = $('#screen-root');
     var esc = UC.util.esc;
     var t = UC.i18n.t;
@@ -21,6 +21,13 @@
 
     UC.ui.state($root, 'loading');
     UC.api.collection('courses').list().then(function (courses) {
+      // a professor sees only the courses they teach
+      var me = UC.auth.current().id;
+      UC.auth.define('academicsTeaching', ['professor']);
+      if (UC.auth.can('academicsTeaching')) {
+        courses = courses.filter(function (c) { return c.professorId === me; });
+      }
+
       var columns = days.map(function (day, i) {
         var rows = [];
         courses.forEach(function (c) {
