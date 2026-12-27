@@ -9,7 +9,12 @@
     var profs = {};
     var key = 'academics:follow:' + UC.auth.current().id;
 
+    var viewKey = 'academics:view';
+
     function draw() {
+      var view = UC.store.get(viewKey, 'grid');
+      $('#course-list').attr('class', view === 'list' ? 'academics-list' : 'academics-grid');
+      $('[data-view]').each(function () { $(this).attr('aria-pressed', $(this).attr('data-view') === view); });
       var q = UC.util.qs.get('q', '').toLowerCase();
       var follow = UC.store.get(key, ['CS201', 'MAT101', 'CS204']);
       var list = all.filter(function (c) { return (c.code + ' ' + c.name).toLowerCase().indexOf(q) > -1; });
@@ -30,12 +35,20 @@
     $.when(UC.api.collection('courses').list(), UC.api.collection('users').list()).then(function (courses, users) {
       all = courses;
       users.forEach(function (u) { profs[u.id] = u.name; });
-      UC.ui.render($root, '<input type="search" class="input" id="course-search" aria-label="' + esc(t('academics.courses.search')) + '" placeholder="' + esc(t('academics.courses.search')) + '" value="' + esc(UC.util.qs.get('q', '')) + '"><div id="course-list" class="academics-grid"></div>');
+      UC.ui.render($root, '<input type="search" class="input" id="course-search" aria-label="' + esc(t('academics.courses.search')) + '" placeholder="' + esc(t('academics.courses.search')) + '" value="' + esc(UC.util.qs.get('q', '')) + '"><div class="academics-form">' +
+        '<button type="button" class="btn btn--secondary" data-view="grid">' + esc(t('academics.courses.grid')) + '</button>' +
+        '<button type="button" class="btn btn--secondary" data-view="list">' + esc(t('academics.courses.list')) + '</button></div>' +
+        '<div id="course-list"></div>');
       draw();
     }, function () { UC.ui.state($root, 'error'); });
 
     $('#page-content').on('input', '#course-search', function () {
       UC.util.qs.set({ q: this.value });
+      draw();
+    });
+
+    $('#page-content').on('click', '[data-view]', function () {
+      UC.store.set(viewKey, $(this).attr('data-view'));
       draw();
     });
 
