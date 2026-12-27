@@ -1,6 +1,7 @@
 (function ($, UC) {
   'use strict';
   UC.ready(function () {
+        $(document).on('uc:lang', function () { window.location.reload(); });
     var $root = $('#screen-root');
     var esc = UC.util.esc;
     var t = UC.i18n.t;
