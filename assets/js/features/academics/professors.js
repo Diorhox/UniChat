@@ -1,11 +1,11 @@
 (function ($, UC) {
   'use strict';
   UC.ready(function () {
-        $(document).on('uc:lang', function () { window.location.reload(); });
+    $(document).on('uc:lang', function () { window.location.reload(); });
     var $root = $('#screen-root');
     var esc = UC.util.esc;
     var t = UC.i18n.t;
-    var tab = 'professors';
+    var tab = UC.util.qs.get('tab', 'professors');
     var professors = [];
     var offices = [];
 
@@ -44,6 +44,7 @@
     $root.on('input', '#people-search', draw);
     $root.on('click', '[data-tab]', function () {
       tab = $(this).attr('data-tab');
+      UC.util.qs.set({ tab: tab });
       draw();
     });
   });
