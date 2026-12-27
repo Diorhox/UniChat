@@ -1,2 +1,7 @@
-/* UniChat · page styles for module "academics". Only this module's developer edits this file.
-   Use BEM class names prefixed with the module (e.g. .academics-card__title) and CSS variables from tokens.css. */
+/* UniChat · page styles for module "academics". Owner: Dev 4 */
+.academics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
