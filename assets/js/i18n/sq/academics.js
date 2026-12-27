@@ -30,3 +30,8 @@ UC.i18n.add('sq', { academics: {
   planner: { task: 'Po punoj në', none: 'Asnjë detyrë' },
   assignments: { upcoming: 'Në vijim', overdue: 'Të vonuara', completed: 'Të kryera' }
 } });
+UC.i18n.add('sq', { academics: {
+  booking: { cancel: 'Anulo' },
+  resources: { sort: 'Rendit', newest: 'Më të rejat', az: 'Titulli A–Zh' },
+  courses: { grid: 'Rrjetë', list: 'Listë' }
+} });
