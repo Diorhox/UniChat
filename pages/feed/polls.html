@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Polls · UniChat</title>
+  <meta name="color-scheme" content="light dark">
+  <script>(function(){try{var m=JSON.parse(localStorage.getItem('uc:theme'))||'light';if(m==='system')m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=m}catch(e){}})();</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/shell.css">
+  <link rel="stylesheet" href="../../assets/css/pages/feed.css">
+</head>
+<body data-page="Polls" data-nav="home" data-shell="app">
+  <main id="page-content" class="page__content">
+    <h1 class="feed__title" data-i18n="feed.polls.title">Polls</h1>
+    <div class="feed__main">
+      <div id="poll-tabs"></div>
+      <div id="poll-list" class="feed__list"></div>
+      <section id="poll-new" class="card feed-card feed-card--community"></section>
+    </div>
+  </main>
+  <script src="../../assets/js/core/loader.js" data-lang-files="feed" data-data="polls" data-page="feed/polls"></script>
+</body>
+</html>
