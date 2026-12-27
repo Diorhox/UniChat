@@ -16,9 +16,11 @@
       }).join('');
 
       UC.ui.render($root,
-        '<div class="card"><p>' + esc(c.code) + '</p><h2>' + esc(c.name) + '</h2><p>' + esc(c.ects + ' ECTS') + '</p></div>' +
+        '<div class="academics-banner">' + esc(c.code) + '</div>' +
+        '<div class="card"><h2>' + esc(c.name) + '</h2><p>' + esc((prof ? prof.name : '—') + ' · ' + c.ects + ' ECTS') + '</p></div>' +
         '<div class="academics-grid">' +
-        '<div class="card"><h2>' + esc(t('academics.course.professor')) + '</h2><p>' + esc(prof ? prof.name : '—') + '</p></div>' +
+        '<div class="card"><h2>' + esc(t('academics.course.professor')) + '</h2><p>' + esc(prof ? prof.name : '—') + '</p>' +
+        (prof ? '<a class="btn btn--tonal" href="booking.html?prof=' + esc(prof.id) + '">' + esc(t('academics.people.book')) + '</a>' : '') + '</div>' +
         '<div class="card"><h2>' + esc(t('academics.course.schedule')) + '</h2><ul>' + times + '</ul></div>' +
         '</div>');
     }, function () { UC.ui.state($root, 'error'); });
