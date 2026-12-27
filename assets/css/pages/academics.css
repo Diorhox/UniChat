@@ -5,3 +5,15 @@
   gap: var(--space-4);
   margin-top: var(--space-4);
 }
+.academics-week {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+.academics-slot {
+  margin-top: var(--space-4);
+}
+@media (min-width: 1024px) {
+  .academics-week { grid-template-columns: repeat(5, 1fr); }
+}
