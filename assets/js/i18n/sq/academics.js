@@ -14,6 +14,12 @@ UC.i18n.add('sq', {
       start: 'Fillo', pause: 'Ndalo', reset: 'Rifillo', done: 'Pomodoro sot', finished: 'Sesioni përfundoi' },
     calendar: { title: 'Kalendari i provimeve', subtitle: 'Provimet dhe afatet', previous: 'Muaji i kaluar', next: 'Muaji tjetër' },
     mine: { title: 'Lëndët e mia', subtitle: 'Lëndët që po i ndjek këtë semestër', empty: 'Ende s’po ndjek asnjë lëndë', browse: 'Shfleto katalogun' },
-    terms: { title: 'Kalendari akademik', subtitle: 'Semestrat dhe afatet e provimeve' }
+    terms: { title: 'Kalendari akademik', subtitle: 'Semestrat dhe afatet e provimeve' },
+    people: { title: 'Profesorët dhe stafi', subtitle: 'Gjej kush çka ligjëron', search: 'Kërko me emër', professors: 'Profesorët', offices: 'Zyrat', book: 'Rezervo konsultime' },
+    booking: { title: 'Konsultimet', subtitle: 'Zgjidh një termin', confirm: 'Rezervo', mine: 'Rezervimet e tua', taken: 'E zënë', none: 'S’ka termine' },
+    resources: { title: 'Biblioteka e materialeve', subtitle: 'Shënime, provime të kaluara dhe slides', search: 'Kërko materiale', upload: 'Ngarko', name: 'Titulli', add: 'Ngarko material', empty: 'S’u gjet asnjë material' },
+    forms: { title: 'Formularët dhe dokumentet', subtitle: 'Udhëzime hap pas hapi', fee: 'Tarifa', ready: 'Gati për' },
+    feedback: { title: 'Vlerësimi i lëndës', subtitle: 'Emri yt nuk ruhet me përgjigjet', submit: 'Dërgo vlerësimin', thanks: 'Faleminderit për vlerësimin',
+      well: 'Çka shkoi mirë?', improve: 'Çka mund të përmirësohet?', q1: 'Përmbajtja e lëndës', q2: 'Cilësia e mësimdhënies', q3: 'Materialet', q4: 'Ngarkesa', q5: 'Drejtësia e vlerësimit' }
   }
 });
