@@ -26,3 +26,14 @@
 .academics-gpa .input {
   min-width: 0;
 }
+.academics-form,
+.academics-task {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: var(--space-4);
+}
+.academics-done {
+  text-decoration: line-through;
+}
