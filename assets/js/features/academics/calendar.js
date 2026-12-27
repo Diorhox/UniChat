@@ -15,7 +15,7 @@
         var m = month.getMonth();
         var total = new Date(year, m + 1, 0).getDate();
         var blanks = (month.getDay() + 6) % 7;
-        var lang = UC.i18n.lang === 'sq' ? 'sq-AL' : 'en-GB';
+        var lang = document.documentElement.lang === 'sq' ? 'sq-AL' : 'en-GB';
         var cells = '';
         var i;
         for (i = 0; i < 7; i += 1) {
