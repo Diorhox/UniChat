@@ -15,13 +15,14 @@
         var m = month.getMonth();
         var total = new Date(year, m + 1, 0).getDate();
         var blanks = (month.getDay() + 6) % 7;
-        var lang = document.documentElement.lang === 'sq' ? 'sq-AL' : 'en-GB';
+        // Chrome has no Albanian date names, so both languages are listed here
+        var sq = document.documentElement.lang === 'sq';
+        var weekdays = sq ? ['Hën', 'Mar', 'Mër', 'Enj', 'Pre', 'Sht', 'Die'] : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+        var months = sq ? ['Janar', 'Shkurt', 'Mars', 'Prill', 'Maj', 'Qershor', 'Korrik', 'Gusht', 'Shtator', 'Tetor', 'Nëntor', 'Dhjetor']
+          : ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
         var cells = '';
         var i;
-        for (i = 0; i < 7; i += 1) {
-          // 4 January 2027 is a Monday
-          cells += '<strong>' + new Date(2027, 0, 4 + i).toLocaleDateString(lang, { weekday: 'short' }) + '</strong>';
-        }
+        for (i = 0; i < 7; i += 1) { cells += '<strong>' + weekdays[i] + '</strong>'; }
         for (i = 0; i < blanks; i += 1) { cells += '<div></div>'; }
         for (i = 1; i <= total; i += 1) {
           var date = year + '-' + pad(m + 1) + '-' + pad(i);
@@ -30,7 +31,7 @@
             return '<p class="academics-event">' + esc(x.title) + '</p>';
           }).join('') + '</div>';
         }
-        var label = month.toLocaleDateString(lang, { month: 'long', year: 'numeric' });
+        var label = months[m] + ' ' + year;
         UC.ui.render($root,
           '<p><button type="button" class="btn btn--secondary" data-step="-1" aria-label="' + esc(t('academics.calendar.previous')) + '">‹</button> <strong>' + esc(label) + '</strong> ' +
           '<button type="button" class="btn btn--secondary" data-step="1" aria-label="' + esc(t('academics.calendar.next')) + '">›</button></p>' +
