@@ -25,3 +25,8 @@ UC.i18n.add('en', {
       well: 'What worked well?', improve: 'What could be improved?', q1: 'Course content', q2: 'Quality of teaching', q3: 'Materials', q4: 'Workload', q5: 'Fairness of assessment' }
   }
 });
+UC.i18n.add('en', { academics: {
+  forms: { todo: 'Add to my to-do', added: 'Added to Assignments' },
+  planner: { task: 'Working on', none: 'No task' },
+  assignments: { upcoming: 'Upcoming', overdue: 'Overdue', completed: 'Completed' }
+} });
