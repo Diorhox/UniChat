@@ -5,6 +5,7 @@
     var esc = UC.util.esc;
     var t = UC.i18n.t;
     var all = [];
+    var profs = {};
     var key = 'academics:follow:' + UC.auth.current().id;
 
     function draw() {
@@ -14,18 +15,23 @@
 
       $('#course-list').html(list.map(function (c) {
         var on = follow.indexOf(c.id) > -1;
-        return '<div class="card"><p>' + esc(c.code) + '</p><h2>' + esc(c.name) + '</h2><p>' + esc(c.ects + ' ECTS') + '</p>' +
+        var prof = profs[c.professorId] || '';
+        var days = c.schedule.map(function (x) { return x.day.slice(0, 3); }).join(' · ');
+        return '<article class="card academics-course"><p class="academics-course__top"><span class="academics-badge">' + esc(c.code) + '</span>' +
           '<button type="button" class="btn ' + (on ? 'btn--tonal' : 'btn--secondary') + '" data-action="follow" data-id="' + esc(c.id) + '" aria-pressed="' + on + '">' +
-          esc(t(on ? 'academics.courses.following' : 'academics.courses.follow')) + '</button></div>';
+          esc(t(on ? 'academics.courses.following' : 'academics.courses.follow')) + '</button></p>' +
+          '<h2><a href="course.html?id=' + esc(c.id) + '">' + esc(c.name) + '</a></h2><p>' + esc(prof) + '</p>' +
+          '<p><small>' + esc(days + ' · ' + c.schedule[0].room + ' · ' + c.ects + ' ECTS') + '</small></p></article>';
       }).join('') || '<p>' + esc(t('academics.courses.empty')) + '</p>');
     }
 
     UC.ui.state($root, 'loading');
-    UC.api.collection('courses').list().then(function (courses) {
+    $.when(UC.api.collection('courses').list(), UC.api.collection('users').list()).then(function (courses, users) {
       all = courses;
+      users.forEach(function (u) { profs[u.id] = u.name; });
       UC.ui.render($root, '<input type="search" class="input" id="course-search" aria-label="' + esc(t('academics.courses.search')) + '" placeholder="' + esc(t('academics.courses.search')) + '" value="' + esc(UC.util.qs.get('q', '')) + '"><div id="course-list" class="academics-grid"></div>');
       draw();
-    }).catch(function () { UC.ui.state($root, 'error'); });
+    }, function () { UC.ui.state($root, 'error'); });
 
     $('#page-content').on('input', '#course-search', function () {
       UC.util.qs.set({ q: this.value });
