@@ -13,7 +13,10 @@
         return (r.title + ' ' + r.courseId).toLowerCase().indexOf(q) > -1;
       });
       $('#resource-list').html(list.map(function (r) {
-        return '<div class="card"><h2>' + esc(r.title) + '</h2><p>' + esc(r.courseId + ' · ' + r.file) + '</p></div>';
+        var type = r.file.split('.').pop().toUpperCase();
+        return '<article class="card"><div class="academics-person"><span class="academics-file academics-file--' + esc(type.toLowerCase()) + '" aria-hidden="true">' + esc(type) + '</span>' +
+          '<div><h2>' + esc(r.title) + '</h2><small>' + esc(r.file) + '</small></div></div>' +
+          '<p><span class="academics-badge">' + esc(r.courseId) + '</span></p></article>';
       }).join('') || '<p>' + esc(t('academics.resources.empty')) + '</p>');
     }
 
