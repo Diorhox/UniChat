@@ -56,3 +56,6 @@
 .academics-day {
   min-height: 90px;
 }
+.academics-term {
+  margin-top: var(--space-4);
+}
