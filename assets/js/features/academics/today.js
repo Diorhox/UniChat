@@ -12,8 +12,16 @@
       return '<a class="btn btn--secondary" href="' + file + '.html">' + esc(UC.i18n.t('academics.' + pages[file] + '.title')) + '</a>';
     }).join('') + '</nav>');
 
+    function card(title, body) {
+      return '<div class="card"><h2>' + esc(UC.i18n.t(title)) + '</h2>' + body + '</div>';
+    }
+
+    function row(left, main, sub) {
+      return '<div class="academics-row"><strong>' + esc(left) + '</strong><span>' + esc(main) + '<br><small>' + esc(sub) + '</small></span></div>';
+    }
+
     UC.ui.state($root, 'loading');
-    UC.api.collection('courses').list().then(function (courses) {
+    $.when(UC.api.collection('courses').list(), UC.api.collection('assignments').list()).then(function (courses, assignments) {
       var rows = [];
       courses.forEach(function (c) {
         c.schedule.forEach(function (s) {
@@ -21,12 +29,20 @@
         });
       });
       rows.sort(function (a, b) { return a.from.localeCompare(b.from); });
-      if (!rows.length) {
-        return UC.ui.state($root, 'empty', { title: UC.i18n.t('academics.today.empty') });
-      }
-      UC.ui.render($root, rows.map(function (r) {
-        return '<div class="card"><h2>' + esc(r.name) + '</h2><p>' + esc(r.from + ' – ' + r.to + ' · ' + r.room) + '</p></div>';
-      }).join(''));
-    }).catch(function () { UC.ui.state($root, 'error'); });
+
+      var now = new Date().toTimeString().slice(0, 5);
+      var next = rows.filter(function (r) { return r.to > now; })[0];
+      var hero = next ? '<div class="academics-hero"><h2>' + esc(next.name) + '</h2><p>' + esc(next.from + ' – ' + next.to + ' · ' + next.room) + '</p></div>' : '';
+
+      var classes = rows.map(function (r) { return row(r.from, r.name, r.room); }).join('') ||
+        '<p>' + esc(UC.i18n.t('academics.today.empty')) + '</p>';
+
+      var due = assignments.slice().sort(function (a, b) { return a.dueAt.localeCompare(b.dueAt); }).map(function (a) {
+        return row(a.dueAt.slice(8, 10) + '.' + a.dueAt.slice(5, 7), a.title, a.courseId);
+      }).join('');
+
+      UC.ui.render($root, hero + '<div class="academics-grid">' +
+        card('academics.timetable.title', classes) + card('academics.assignments.title', due) + '</div>');
+    }, function () { UC.ui.state($root, 'error'); });
   });
 })(jQuery, window.UC);
