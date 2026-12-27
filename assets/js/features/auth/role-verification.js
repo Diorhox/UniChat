@@ -17,7 +17,7 @@
     function render() {
       var verified = user.verified && ROLES.indexOf(user.role) > -1;
       var status = request ? request.status : verified ? 'approved' : null;
-      var open = status === 'submitted' || status === 'in_review';
+      var open = status === 'pending' || status === 'in_review';
       var done = status === 'approved' ? 3 : open ? 1 : status === 'rejected' ? 2 : 0;
       var when = request ? UC.util.formatDate(request.createdAt) + ' ' + UC.util.formatTime(request.createdAt) : '';
       var subs = [when, t('auth.vr.reviewer'), t('auth.vr.usual')];
@@ -61,7 +61,7 @@
       if (!ok) { return; }
       UC.ui.setLoading($btn, true);
       requests.create({ userId: user.id, name: user.name, email: email, role: role, faculty: $('#faculty').val(), department: $('#department').val(),
-        title: position, note: $.trim($('#note').val()), file: { name: file.name, size: file.size }, status: 'submitted', reason: '' })
+        title: position, note: $.trim($('#note').val()), file: { name: file.name, size: file.size }, status: 'pending', reason: '' })
         .then(function (row) {
           request = row; UC.ui.setLoading($btn, false); render();
           UC.notify.add({ type: 'system', title: t('auth.vr.sent'), body: t('auth.vr.open'), target: 'pages/auth/role-verification.html' });
