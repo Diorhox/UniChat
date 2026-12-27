@@ -15,19 +15,24 @@
         var m = month.getMonth();
         var total = new Date(year, m + 1, 0).getDate();
         var blanks = (month.getDay() + 6) % 7;
+        var lang = UC.i18n.lang === 'sq' ? 'sq-AL' : 'en-GB';
         var cells = '';
         var i;
+        for (i = 0; i < 7; i += 1) {
+          // 4 January 2027 is a Monday
+          cells += '<strong>' + new Date(2027, 0, 4 + i).toLocaleDateString(lang, { weekday: 'short' }) + '</strong>';
+        }
         for (i = 0; i < blanks; i += 1) { cells += '<div></div>'; }
         for (i = 1; i <= total; i += 1) {
           var date = year + '-' + pad(m + 1) + '-' + pad(i);
           var found = exams.filter(function (x) { return x.date === date; });
           cells += '<div class="card academics-day"><strong>' + i + '</strong>' + found.map(function (x) {
-            return '<p>' + esc(x.title) + '</p>';
+            return '<p class="academics-event">' + esc(x.title) + '</p>';
           }).join('') + '</div>';
         }
-        var label = pad(m + 1) + ' / ' + year;
+        var label = month.toLocaleDateString(lang, { month: 'long', year: 'numeric' });
         UC.ui.render($root,
-          '<p><button type="button" class="btn btn--secondary" data-step="-1" aria-label="' + esc(t('academics.calendar.previous')) + '">‹</button> <strong>' + label + '</strong> ' +
+          '<p><button type="button" class="btn btn--secondary" data-step="-1" aria-label="' + esc(t('academics.calendar.previous')) + '">‹</button> <strong>' + esc(label) + '</strong> ' +
           '<button type="button" class="btn btn--secondary" data-step="1" aria-label="' + esc(t('academics.calendar.next')) + '">›</button></p>' +
           '<div class="academics-scroll"><div class="academics-month">' + cells + '</div></div>');
       }
