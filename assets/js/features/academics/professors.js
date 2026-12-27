@@ -12,7 +12,12 @@
       if (tab === 'offices') {
         return '<div class="card"><h2>' + esc(x.name) + '</h2><p>' + esc(x.room) + '</p><p>' + esc(x.hours) + '</p></div>';
       }
-      return '<div class="card"><h2>' + esc(x.name) + '</h2><p>' + esc(x.title + ' · ' + x.program) + '</p>' +
+      // initials without the "Prof. Dr." prefix
+      var initials = x.name.replace(/^(Prof\.|Dr\.|\s)+/g, '').split(' ').map(function (w) { return w.charAt(0); }).join('');
+      var hours = (x.officeHours || []).map(function (h) { return h.day.slice(0, 3) + ' ' + h.from; }).join(' · ');
+      return '<div class="card"><div class="academics-person"><span class="academics-avatar" aria-hidden="true">' + esc(initials) + '</span>' +
+        '<div><h2>' + esc(x.name) + '</h2><small>' + esc(x.title + ' · ' + x.program) + '</small></div></div>' +
+        '<p><span class="academics-badge">' + esc(hours) + '</span></p>' +
         '<a class="btn btn--secondary" href="booking.html?prof=' + esc(x.id) + '">' + esc(t('academics.people.book')) + '</a></div>';
     }
 
