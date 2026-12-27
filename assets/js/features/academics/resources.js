@@ -1,0 +1,56 @@
+(function ($, UC) {
+  'use strict';
+  UC.ready(function () {
+    var $root = $('#screen-root');
+    var esc = UC.util.esc;
+    var t = UC.i18n.t;
+    var key = 'academics:uploads:' + UC.auth.current().id;
+    var seed = [];
+
+    function draw() {
+      var q = String($('#resource-search').val() || '').toLowerCase();
+      var list = UC.store.get(key, []).concat(seed).filter(function (r) {
+        return (r.title + ' ' + r.courseId).toLowerCase().indexOf(q) > -1;
+      });
+      $('#resource-list').html(list.map(function (r) {
+        return '<div class="card"><h2>' + esc(r.title) + '</h2><p>' + esc(r.courseId + ' · ' + r.file) + '</p></div>';
+      }).join('') || '<p>' + esc(t('academics.resources.empty')) + '</p>');
+    }
+
+    function label(name) { return esc(t('academics.resources.' + name)); }
+
+    UC.ui.state($root, 'loading');
+    $.when(UC.api.collection('resources').list(), UC.api.collection('courses').list()).then(function (resources, courses) {
+      seed = resources;
+      var options = courses.map(function (c) { return '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>'; }).join('');
+
+      UC.ui.render($root,
+        '<form id="upload-form" class="card academics-form"><strong>' + label('add') + '</strong>' +
+        '<input class="input" name="title" required aria-label="' + label('name') + '" placeholder="' + label('name') + '">' +
+        '<select class="input" name="course" aria-label="course">' + options + '</select>' +
+        '<input class="input" type="file" name="file" required accept=".pdf,.docx,.pptx,.xlsx,.zip" aria-label="' + label('add') + '">' +
+        '<button type="submit" class="btn btn--secondary">' + label('upload') + '</button></form>' +
+        '<p class="academics-form"><input type="search" class="input" id="resource-search" aria-label="' + label('search') + '" placeholder="' + label('search') + '"></p>' +
+        '<div id="resource-list" class="academics-grid"></div>');
+      draw();
+    }, function () { UC.ui.state($root, 'error'); });
+
+    $root.on('input', '#resource-search', draw);
+
+    $root.on('submit', '#upload-form', function (e) {
+      e.preventDefault();
+      var file = this.elements.file.files[0];
+      var title = this.elements.title.value.trim();
+      var courseId = this.elements.course.value;
+      if (!title || !file) { return; }
+      if (!/\.(pdf|docx|pptx|xlsx|zip)$/i.test(file.name) || file.size > 25 * 1024 * 1024) {
+        return UC.ui.toast('PDF, DOCX, PPTX, XLSX, ZIP · max 25 MB');
+      }
+      UC.store.update(key, function (list) {
+        return [{ id: 'up_' + Date.now(), title: title, courseId: courseId, file: file.name }].concat(list);
+      }, []);
+      this.reset();
+      draw();
+    });
+  });
+})(jQuery, window.UC);
