@@ -5,16 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Help center · UniChat</title>
   <meta name="color-scheme" content="light dark">
+  <!-- Applies the saved theme before first paint (the ONLY inline script allowed in a page). -->
   <script>(function(){try{var m=JSON.parse(localStorage.getItem('uc:theme'))||'light';if(m==='system')m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=m}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="../../assets/css/tokens.css">
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/components.css">
   <link rel="stylesheet" href="../../assets/css/shell.css">
+  <link rel="stylesheet" href="../../assets/css/pages/help.css">
 </head>
-<body data-page="Help center" data-nav="" data-shell="app">
-  <!-- PLACEHOLDER. Replace this <main> with the real screen (keep id="page-content"). -->
-  <main id="page-content" class="page__content" data-stub data-stub-title="Help center" data-stub-owner="Dev 1" data-stub-figma="Help center & report a problem"></main>
-  <script src="../../assets/js/core/loader.js"></script>
+<body data-page="help-center" data-nav="" data-shell="app">
+  <main id="page-content" class="page__content"><section class="hc-hero"><h1 data-i18n="help.title"></h1><p data-i18n="help.sub"></p><input class="input" id="hc-search" type="search" data-i18n-placeholder="help.search" data-i18n-aria-label="help.search"></section><div class="hc-cats" id="hc-cats"></div><div class="hc"><section class="card hc-card"><h2 data-i18n="help.faq"></h2><div id="hc-faq"></div></section><form class="card hc-card" id="report" novalidate><h2 data-i18n="help.report"></h2><div class="field" id="f-type"><label class="field__label" for="type" data-i18n="help.type"></label><select class="select" id="type"><option value="bug" data-i18n="help.bug"></option><option value="idea" data-i18n="help.idea"></option><option value="other" data-i18n="help.other"></option></select><span class="field__error" role="alert"></span></div><div class="field" id="f-details"><label class="field__label" for="details" data-i18n="help.details"></label><textarea class="textarea" id="details" rows="4" data-i18n-placeholder="help.detailsPh"></textarea><span class="field__error" role="alert"></span></div><div class="field" id="f-shot"><label class="field__label" for="shot" data-i18n="help.shot"></label><input class="input" id="shot" type="file" accept="image/*"><span class="field__error" role="alert"></span></div><button class="btn btn--primary btn--block" type="submit"><span data-i18n="help.send"></span></button></form></div></main>
+  <script src="../../assets/js/core/loader.js" data-lang-files="help" data-data="reports" data-page="help/help-center"></script>
 </body>
 </html>
