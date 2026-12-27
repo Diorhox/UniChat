@@ -215,3 +215,11 @@ body[data-page="academic-calendar"] .academics-term:nth-child(5) { border-left-c
 .academics-due--amber { background: var(--color-warning-soft); color: var(--color-text); }
 .academics-due--blue { background: var(--color-primary-soft); color: var(--color-primary); }
 .academics-due--gray { background: var(--color-surface-2); }
+.academics-list {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+[data-view][aria-pressed="true"] {
+  background: var(--color-primary-soft);
+}
