@@ -132,7 +132,6 @@
     $(document).on('click', '[data-action="close-drawer"]', function () { $app.removeClass('app--drawer-open'); });
     $(document).on('click', '[data-action="toggle-theme"]', function () {
       UC.theme.toggle();
-      $(this).html(UC.icon(document.documentElement.dataset.theme === 'dark' ? 'sun' : 'moon'));
     });
     $(document).on('click', '[data-action="logout"]', function () { UC.auth.logout(); });
     $(document).on('click', '[data-action="toggle-usermenu"]', function (e) {
@@ -142,6 +141,10 @@
       if (open) { $m.find('a,button').first().focus(); }
     });
     $(document).on('click', function (e) { if (!$(e.target).closest('.menu-wrap').length) { $('#usermenu').prop('hidden', true); $('[data-action="toggle-usermenu"]').attr('aria-expanded', false); } });
+    // the icon follows the theme wherever it is changed (top bar, Settings, dev panel)
+    $(document).on('uc:theme', function () {
+      $('.topbar__theme').html(UC.icon(document.documentElement.dataset.theme === 'dark' ? 'sun' : 'moon'));
+    });
     // keep the top bar in step when the language is changed elsewhere (Settings, dev panel)
     $(document).on('uc:lang', function (e, l) {
       $('.langswitch button').each(function () { $(this).attr('aria-pressed', this.getAttribute('data-lang') === l); });

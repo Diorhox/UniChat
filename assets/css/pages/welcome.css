@@ -1,0 +1,31 @@
+/* UniChat landing page · OWNER: Dev 1 */
+html { scroll-behavior: smooth; }
+.wel { max-width: 1280px; margin: 0 auto; padding: var(--space-4); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
+.wel-bar, .wel-nav, .wel-actions, .wel-meta, .wel-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.wel-bar, .wel-foot { justify-content: space-between; }
+.wel-nav { display: none; gap: var(--space-6); }
+.wel-hero, .wel-features, .wel-preview { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+.wel-hero { gap: var(--space-8); align-items: center; }
+.wel h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.15; margin: var(--space-4) 0; }
+.wel-lead { font-size: var(--fs-lg); margin-bottom: var(--space-4); }
+.wel-card { display: grid; gap: var(--space-2); padding: var(--space-4); align-content: start; }
+.wel-tag--official { background: #16214a; color: #fff; }
+.wel-tag--community { background: #d9f3ee; color: #0f766e; }
+.wel-msg { justify-self: start; padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--color-bg); }
+.wel-msg--mine { justify-self: end; background: var(--color-primary); color: #fff; }
+.wel-icon { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: var(--radius-md); background: var(--color-primary-soft); color: var(--color-primary); }
+.wel-icon--community { background: #d9f3ee; color: #0f766e; }
+.wel-roles { display: flex; gap: var(--space-3); overflow-x: auto; }
+.wel-role { flex: 1 0 220px; display: grid; justify-items: start; gap: var(--space-2); padding: var(--space-4); border-radius: var(--radius-md); background: var(--color-bg); }
+@media (min-width: 960px) {
+  .wel-nav { display: flex; }
+  .wel-hero { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wel-features { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+body[data-page="welcome"] { background: var(--color-surface); }
+.wel-nav a { color: var(--color-text-2); }
+.wel-role { align-content: start; }
+/* phones: the two header buttons get their own row */
+@media (max-width: 479px) { .wel-bar > .wel-actions { width: 100%; } .wel-bar > .wel-actions .btn { flex: 1; } }
+/* show where an in-page link landed, even when the screen is too tall to scroll */
+.wel-role:target, .wel-features:target .wel-card { outline: 2px solid var(--color-primary); outline-offset: 2px; }

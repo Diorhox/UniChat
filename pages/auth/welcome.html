@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome · UniChat</title>
+  <meta name="color-scheme" content="light dark">
+  <!-- Applies the saved theme before first paint (the ONLY inline script allowed in a page). -->
+  <script>(function(){try{var m=JSON.parse(localStorage.getItem('uc:theme'))||'light';if(m==='system')m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=m}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/shell.css">
+  <link rel="stylesheet" href="../../assets/css/pages/auth.css">
+  <link rel="stylesheet" href="../../assets/css/pages/welcome.css">
+</head>
+<body data-page="welcome" data-shell="none" data-redirect-auth>
+  <main id="page-content" class="wel">
+    <header class="wel-bar"><span class="brand"><span class="brand__mark">U</span><span class="brand__text"><strong>UniChat</strong></span></span>
+      <nav class="wel-nav"><a href="#features" data-i18n="auth.wel.features"></a><a href="#for-professor" data-i18n="auth.wel.forProf"></a><a href="#for-staff" data-i18n="auth.wel.forStaff"></a></nav>
+      <span class="wel-actions"><a class="btn btn--secondary" href="login.html" data-i18n="auth.reg.login"></a><a class="btn btn--primary" href="register.html" data-i18n="auth.reg.submit"></a></span></header>
+    <section class="wel-hero"><div><span class="chip" data-i18n="auth.wel.badge"></span><h1 data-i18n="auth.wel.title"></h1><p class="wel-lead text-2" data-i18n="auth.wel.lead"></p>
+      <div class="wel-actions"><a class="btn btn--primary btn--lg" href="register.html" data-i18n="auth.wel.start"></a><a class="btn btn--secondary btn--lg" href="#features" data-i18n="auth.wel.how"></a></div></div>
+      <div class="wel-preview"><article class="card wel-card"><div class="wel-meta"><span class="chip wel-tag--official" data-i18n="auth.wel.tagOfficial"></span><span data-i18n="auth.wel.from"></span></div><strong data-i18n="auth.wel.annTitle"></strong><p class="text-2" data-i18n="auth.wel.annText"></p></article>
+        <article class="card wel-card"><div class="wel-meta"><span class="chip wel-tag--community" data-i18n="auth.wel.tagCommunity"></span><span>DS Exam Prep</span></div><p class="wel-msg" data-i18n="auth.wel.msg1"></p><p class="wel-msg wel-msg--mine" data-i18n="auth.wel.msg2"></p></article></div></section>
+    <section class="wel-features" id="features"><article class="card wel-card"><span class="wel-icon wel-icon--official" data-icon="shield"></span><h2 data-i18n="auth.wel.official"></h2><p class="text-2" data-i18n="auth.wel.officialText"></p></article><article class="card wel-card"><span class="wel-icon wel-icon--community" data-icon="users"></span><h2 data-i18n="auth.wel.community"></h2><p class="text-2" data-i18n="auth.wel.communityText"></p></article><article class="card wel-card"><span class="wel-icon wel-icon--chat" data-icon="chat"></span><h2 data-i18n="auth.wel.chat"></h2><p class="text-2" data-i18n="auth.wel.chatText"></p></article></section>
+    <section class="wel-roles"><article class="wel-role" id="for-student"><span class="chip chip--student" data-i18n="role.student"></span><p data-i18n="auth.wel.student"></p></article><article class="wel-role" id="for-professor"><span class="chip chip--professor" data-i18n="role.professor"></span><p data-i18n="auth.wel.professor"></p></article><article class="wel-role" id="for-staff"><span class="chip chip--staff" data-i18n="role.staff"></span><p data-i18n="auth.wel.staff"></p></article><article class="wel-role" id="for-council"><span class="chip chip--council" data-i18n="role.council"></span><p data-i18n="auth.wel.council"></p></article></section>
+    <footer class="wel-foot text-2"><span>© 2026 UniChat · University of Prishtina</span></footer>
+  </main>
+  <script src="../../assets/js/core/loader.js" data-lang-files="auth" data-page="auth/welcome"></script>
+</body>
+</html>
