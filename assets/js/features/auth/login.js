@@ -18,6 +18,12 @@
         if (u) { html += UC.ui.button(t('role.' + role), { variant: 'secondary', size: 'sm', attrs: { 'data-demo': u.email } }); }
       });
       $('#demo-list').html(html);
+      $(document).on('uc:lang', function () {
+        $('#demo-list [data-demo]').each(function () {
+          var email = $(this).data('demo');
+          $(this).text(t('role.' + users.filter(function (x) { return x.email === email; })[0].role));
+        });
+      });
     } else { $('#demo-accounts').remove(); }
 
     function showAlert(msg) { $('#login-alert-text').text(msg); $alert.prop('hidden', !msg); }

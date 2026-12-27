@@ -69,4 +69,9 @@
       UC.store.set('session', { userId: id, at: Date.now() }); return true;
     }
   };
+
+  // registered as professor, staff or council but not approved yet
+  UC.auth.needsVerification = function (u) {
+    return !!u && u.role === 'student' && ['professor', 'staff', 'council'].indexOf(u.requestedRole) > -1;
+  };
 })(jQuery, window);

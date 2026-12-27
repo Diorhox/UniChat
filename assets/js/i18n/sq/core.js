@@ -19,3 +19,4 @@ UC.i18n.add('sq', {
   more: { title: 'Më shumë', saved: 'Të ruajturat', council: 'Këshilli i studentëve', marketplace: 'Tregu', lostFound: 'Humbur & gjetur', opportunities: 'Mundësi',
           resources: 'Biblioteka e materialeve', map: 'Harta e kampusit', help: 'Qendra e ndihmës', settings: 'Cilësimet' }
 });
+UC.i18n.add('sq', { shell: { verify: 'Verifiko rolin' } });

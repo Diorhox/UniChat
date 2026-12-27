@@ -19,3 +19,4 @@ UC.i18n.add('en', {
   more: { title: 'More', saved: 'Saved', council: 'Student council', marketplace: 'Marketplace', lostFound: 'Lost & found', opportunities: 'Opportunities',
           resources: 'Resource library', map: 'Campus map', help: 'Help center', settings: 'Settings' }
 });
+UC.i18n.add('en', { shell: { verify: 'Verify your role' } });

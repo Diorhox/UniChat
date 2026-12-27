@@ -5,16 +5,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Register · UniChat</title>
   <meta name="color-scheme" content="light dark">
+  <!-- Applies the saved theme before first paint (the ONLY inline script allowed in a page). -->
   <script>(function(){try{var m=JSON.parse(localStorage.getItem('uc:theme'))||'light';if(m==='system')m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=m}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="../../assets/css/tokens.css">
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/components.css">
   <link rel="stylesheet" href="../../assets/css/shell.css">
+  <link rel="stylesheet" href="../../assets/css/pages/auth.css">
 </head>
-<body data-page="Register" data-nav="" data-shell="none">
-  <!-- PLACEHOLDER. Replace this <main> with the real screen (keep id="page-content"). -->
-  <main id="page-content" class="page__content" data-stub data-stub-title="Register" data-stub-owner="Dev 1" data-stub-figma="Register"></main>
-  <script src="../../assets/js/core/loader.js"></script>
+<body data-page="register" data-shell="none" data-redirect-auth>
+  <main id="page-content" class="auth-card-page">
+    <div class="auth-card auth-card--wide">
+<form id="register-form" class="auth-card__stack" novalidate>
+<span class="brand auth-card__brand"><span class="brand__mark">U</span><span class="brand__text"><strong>UniChat</strong></span></span>
+<h1 data-i18n="auth.reg.title"></h1>
+<div class="auth-steps"><span class="chip auth-steps__on" data-i18n="auth.reg.s1"></span><span class="chip" data-i18n="auth.reg.s2"></span><span class="chip" data-i18n="auth.reg.s3"></span></div>
+<div class="auth-grid"><div class="field" id="f-first"><label class="field__label" for="first" data-i18n="auth.reg.first"></label><span class="input-wrap"><input class="input" id="first" type="text" autocomplete="given-name" ></span><span class="field__error" role="alert"></span></div><div class="field" id="f-last"><label class="field__label" for="last" data-i18n="auth.reg.last"></label><span class="input-wrap"><input class="input" id="last" type="text" autocomplete="family-name" ></span><span class="field__error" role="alert"></span></div></div>
+<div class="field" id="f-email"><label class="field__label" for="email" data-i18n="auth.login.email"></label><span class="input-wrap input-wrap--icon"><span data-icon="mail"></span><input class="input" id="email" type="email" autocomplete="email" ></span><span class="field__error" role="alert"></span></div>
+<div class="auth-grid"><div class="field"><label class="field__label" for="faculty" data-i18n="auth.reg.faculty"></label><select class="select" id="faculty"></select></div><div class="field" id="f-program"><label class="field__label" for="program" data-i18n="auth.reg.program"></label><select class="select" id="program"></select></div></div>
+<div class="field" id="f-year"><span class="field__label" data-i18n="auth.reg.year"></span><div class="segmented auth-years" role="group"><button type="button" class="segmented__btn" data-year="1" aria-pressed="false" data-i18n="auth.reg.y1"></button><button type="button" class="segmented__btn" data-year="2" aria-pressed="true" data-i18n="auth.reg.y2"></button><button type="button" class="segmented__btn" data-year="3" aria-pressed="false" data-i18n="auth.reg.y3"></button><button type="button" class="segmented__btn" data-year="master" aria-pressed="false" data-i18n="auth.reg.ymaster"></button><button type="button" class="segmented__btn" data-year="phd" aria-pressed="false" data-i18n="auth.reg.yphd"></button></div></div>
+<div class="field"><span class="field__label" data-i18n="auth.reg.iam"></span><div class="role-cards" role="group"><button type="button" class="role-card" data-role="student" aria-pressed="true"><span data-icon="cap"></span><strong data-i18n="role.student"></strong><small data-i18n="auth.reg.instant"></small></button><button type="button" class="role-card" data-role="professor" aria-pressed="false"><span data-icon="book"></span><strong data-i18n="role.professor"></strong><small data-i18n="auth.reg.needs"></small></button><button type="button" class="role-card" data-role="staff" aria-pressed="false"><span data-icon="brief"></span><strong data-i18n="role.staff"></strong><small data-i18n="auth.reg.needs"></small></button><button type="button" class="role-card" data-role="council" aria-pressed="false"><span data-icon="users"></span><strong data-i18n="role.council"></strong><small data-i18n="auth.reg.needs"></small></button></div></div>
+<div class="auth-grid"><div class="field" id="f-password"><label class="field__label" for="password" data-i18n="auth.login.password"></label><span class="input-wrap input-wrap--icon input-wrap--action"><span data-icon="lock"></span><input class="input" id="password" type="password" autocomplete="new-password" ><button class="icon-btn input-wrap__action" type="button" data-eye="password" data-i18n-aria-label="auth.login.show"><span data-icon="eye"></span></button></span><span class="field__error" role="alert"></span></div><div class="field" id="f-confirm"><label class="field__label" for="confirm" data-i18n="auth.reg.confirm"></label><span class="input-wrap input-wrap--icon"><span data-icon="lock"></span><input class="input" id="confirm" type="password" autocomplete="new-password" ></span><span class="field__error" role="alert"></span></div></div>
+<div class="field" id="f-terms"><label class="check"><input type="checkbox" id="terms"> <span data-i18n="auth.reg.terms"></span></label><span class="auth__row"><a href="../help/guidelines.html?doc=terms" target="_blank" data-i18n="auth.foot.terms"></a><a href="../help/guidelines.html?doc=guidelines" target="_blank" data-i18n="auth.foot.guidelines"></a></span><span class="field__error" role="alert"></span></div>
+<button class="btn btn--primary btn--lg btn--block" type="submit"><span data-i18n="auth.reg.submit"></span></button>
+<p class="auth__alt"><span data-i18n="auth.reg.have"></span> <a href="login.html" data-i18n="auth.reg.login"></a></p>
+</form>
+    </div>
+  </main>
+  <script src="../../assets/js/core/loader.js" data-lang-files="auth" data-page="auth/register"></script>
 </body>
 </html>

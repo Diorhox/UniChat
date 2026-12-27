@@ -24,6 +24,9 @@
   UI.avatar = function (user, o) {
     o = o || {}; var name = (user && user.name) || o.name || '?', role = (user && user.role) || 'student';
     var cls = role === 'student' ? 'avatar--c' + (hash(name) % 7) : 'avatar--' + role;
+    if (user && /^data:image\//.test(user.avatar || '')) {
+      return '<img class="avatar' + (o.cls ? ' ' + o.cls : '') + '" style="--s:' + (o.size || 40) + 'px;object-fit:cover" src="' + esc(user.avatar) + '" alt="' + esc(name) + '">';
+    }
     return '<span class="avatar ' + cls + (o.cls ? ' ' + o.cls : '') + '" style="--s:' + (o.size || 40) + 'px" role="img" aria-label="' + esc(name) + '">' + esc(UC.util.initials(name)) + '</span>';
   };
   UI.roleChip = function (role) { return '<span class="chip chip--' + esc(role) + '">' + esc(t('role.' + role)) + '</span>'; };
