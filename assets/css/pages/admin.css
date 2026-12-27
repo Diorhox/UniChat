@@ -3,3 +3,5 @@
 .dash-stat strong { font-size: var(--fs-2xl); }
 .saved-user { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); }
 .saved-user__who { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.poll-bar { display: grid; gap: var(--space-1); }
+.poll-bar progress { width: 100%; }

@@ -71,6 +71,15 @@ UC.i18n.add('en', {
       "search": "Search the log…",
       "export": "Export CSV",
       "empty": "No actions recorded yet."
+    },
+    "analytics": {
+      "title": "Analytics",
+      "sent": "Announcements sent",
+      "avgRead": "Average read rate",
+      "acked": "Acknowledged",
+      "read": "Read",
+      "note": "Based on activity saved in this browser.",
+      "empty": "No published announcements."
     }
   }
 });

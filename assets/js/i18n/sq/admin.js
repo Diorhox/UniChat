@@ -71,6 +71,15 @@ UC.i18n.add('sq', {
       "search": "Kërko në regjistër…",
       "export": "Eksporto CSV",
       "empty": "Ende s’ka veprime të regjistruara."
+    },
+    "analytics": {
+      "title": "Analitika",
+      "sent": "Njoftime të dërguara",
+      "avgRead": "Mesatarja e leximit",
+      "acked": "Të konfirmuara",
+      "read": "Lexuar",
+      "note": "Bazuar në aktivitetin e ruajtur në këtë browser.",
+      "empty": "S’ka njoftime të publikuara."
     }
   }
 });
