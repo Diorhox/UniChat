@@ -27,7 +27,10 @@
         return '<article class="card academics-color-' + (courses.indexOf(c) % 4) + '"><span class="academics-badge">' + esc(c.code) + '</span>' +
           '<h2><a href="course.html?id=' + esc(c.id) + '">' + esc(c.name) + '</a></h2>' +
           '<div class="academics-facts"><div><small>' + esc(t('academics.course.schedule')) + '</small><br>' + esc(days) + '</div>' +
-          '<div><small>ECTS</small><br>' + esc(c.ects) + '</div></div></article>';
+          '<div><small>ECTS</small><br>' + esc(c.ects) + '</div></div>' +
+          '<div class="academics-form">' + ['materials', 'deadlines'].map(function (tab) {
+            return '<a class="btn btn--secondary" href="course.html?id=' + esc(c.id) + '&amp;tab=' + tab + '">' + esc(t('academics.course.' + tab)) + '</a>';
+          }).join('') + '</div></article>';
       }).join('') + '</div>');
     }).catch(function () { UC.ui.state($root, 'error'); });
   });
