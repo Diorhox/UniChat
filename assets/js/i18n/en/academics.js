@@ -14,6 +14,12 @@ UC.i18n.add('en', {
       start: 'Start', pause: 'Pause', reset: 'Reset', done: 'Pomodoros today', finished: 'Session finished' },
     calendar: { title: 'Exam calendar', subtitle: 'Exams and deadlines', previous: 'Previous month', next: 'Next month' },
     mine: { title: 'My courses', subtitle: 'Courses you follow this semester', empty: 'You are not following any course yet', browse: 'Browse catalog' },
-    terms: { title: 'Academic calendar', subtitle: 'Semesters and exam periods' }
+    terms: { title: 'Academic calendar', subtitle: 'Semesters and exam periods' },
+    people: { title: 'Professors and staff', subtitle: 'Find who teaches what', search: 'Search by name', professors: 'Professors', offices: 'Staff offices', book: 'Book office hours' },
+    booking: { title: 'Office hours', subtitle: 'Pick a time slot', confirm: 'Book', mine: 'Your bookings', taken: 'Booked', none: 'No slots available' },
+    resources: { title: 'Resource library', subtitle: 'Notes, past exams and slides', search: 'Search resources', upload: 'Upload', name: 'Title', add: 'Upload resource', empty: 'No resources found' },
+    forms: { title: 'Forms and documents', subtitle: 'Step-by-step guides', fee: 'Fee', ready: 'Ready in' },
+    feedback: { title: 'Course feedback', subtitle: 'Your name is not stored with your answers', submit: 'Submit feedback', thanks: 'Thank you for your feedback',
+      well: 'What worked well?', improve: 'What could be improved?', q1: 'Course content', q2: 'Quality of teaching', q3: 'Materials', q4: 'Workload', q5: 'Fairness of assessment' }
   }
 });
