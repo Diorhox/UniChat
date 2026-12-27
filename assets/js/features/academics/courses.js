@@ -1,7 +1,7 @@
 (function ($, UC) {
   'use strict';
   UC.ready(function () {
-        $(document).on('uc:lang', function () { window.location.reload(); });
+    $(document).on('uc:lang', function () { window.location.reload(); });
     var $root = $('#screen-root');
     var esc = UC.util.esc;
     var t = UC.i18n.t;
@@ -11,7 +11,7 @@
 
     function draw() {
       var q = UC.util.qs.get('q', '').toLowerCase();
-      var follow = UC.store.get(key, []);
+      var follow = UC.store.get(key, ['CS201', 'MAT101', 'CS204']);
       var list = all.filter(function (c) { return (c.code + ' ' + c.name).toLowerCase().indexOf(q) > -1; });
 
       $('#course-list').html(list.map(function (c) {
@@ -43,7 +43,7 @@
       var id = $(this).attr('data-id');
       UC.store.update(key, function (ids) {
         return ids.indexOf(id) > -1 ? ids.filter(function (x) { return x !== id; }) : ids.concat(id);
-      }, []);
+      }, ['CS201', 'MAT101', 'CS204']);
       draw();
       $('[data-action="follow"][data-id="' + id + '"]').trigger('focus');
     });
