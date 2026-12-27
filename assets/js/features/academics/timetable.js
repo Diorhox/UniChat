@@ -24,7 +24,7 @@
         var rows = [];
         courses.forEach(function (c) {
           c.schedule.forEach(function (s) {
-            if (s.day === day) { rows.push({ name: c.name, from: s.from, to: s.to, room: s.room }); }
+            if (s.day === day) { rows.push({ name: c.name, from: s.from, to: s.to, room: s.room, color: courses.indexOf(c) % 4 }); }
           });
         });
         rows.sort(function (a, b) { return a.from.localeCompare(b.from); });
@@ -32,7 +32,7 @@
           events.push({ title: r.name, start: dateFor(i, r.from), end: dateFor(i, r.to), location: r.room });
         });
         return '<section><h2>' + esc(t('academics.timetable.' + day.toLowerCase())) + '</h2>' + rows.map(function (r) {
-          return '<div class="card academics-slot"><strong>' + esc(r.name) + '</strong><p>' + esc(r.from + ' – ' + r.to + ' · ' + r.room) + '</p></div>';
+          return '<div class="card academics-slot academics-color-' + r.color + '"><strong>' + esc(r.name) + '</strong><p>' + esc(r.from + ' – ' + r.to + ' · ' + r.room) + '</p></div>';
         }).join('') + '</section>';
       }).join('');
 
