@@ -1,7 +1,7 @@
-/* UniChat · sq translations for module "academics". Owner: see docs/CONTRIBUTING.md.
-   Keys follow  module.screen.element  (e.g. academics.title). Nested objects are flattened by UC.i18n.add(). */
+/* UniChat · sq translations for module "academics". Owner: Dev 4 */
 UC.i18n.add('sq', {
   academics: {
-       today: { title: 'Dita ime', subtitle: 'Orët dhe afatet e tua', empty: 'S’ke asgjë të planifikuar, kalofsh mirë' }
+    today: { title: 'Dita ime', subtitle: 'Orët dhe afatet e tua', empty: 'S’ke asgjë të planifikuar, kalofsh mirë' },
+    courses: { title: 'Katalogu i lëndëve', subtitle: 'Shfleto të gjitha lëndët e këtij semestri', empty: 'Ende s’ka lëndë' }
   }
 });
