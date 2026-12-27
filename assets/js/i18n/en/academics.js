@@ -39,3 +39,7 @@ UC.i18n.add('en', { academics: {
   calendar: { month: 'Month', agenda: 'Agenda', reminder: 'Reminder', date: 'Date', add: 'Add reminder', remove: 'Delete reminder', none: 'Nothing this month' },
   resources: { save: 'Save', saved: 'Saved', onlySaved: 'Saved only' }
 } });
+UC.i18n.add('en', { academics: {
+  course: { overview: 'Overview', materials: 'Materials', deadlines: 'Deadlines', none: 'Nothing here yet' },
+  assignments: { progress: 'Progress by course' }
+} });
