@@ -43,3 +43,8 @@ UC.i18n.add('sq', { academics: {
   course: { overview: 'Përmbledhje', materials: 'Materialet', deadlines: 'Afatet', none: 'Ende s’ka asgjë' },
   assignments: { progress: 'Progresi sipas lëndëve' }
 } });
+UC.i18n.add('sq', { academics: {
+  booking: { incoming: 'Rezervimet te ti', newTitle: 'U rezervuan konsultimet', cancelTitle: 'Rezervimi u anulua', empty: 'Ende s’ka rezervime' },
+  feedback: { course: 'Lënda', responses: 'Përgjigje', need: 'Rezultatet shfaqen mbas 5 përgjigjeve', all: 'I ke vlerësuar të gjitha lëndët' },
+  resources: { download: 'Shkarko' }
+} });
