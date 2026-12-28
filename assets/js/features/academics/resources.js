@@ -23,6 +23,7 @@
         return '<article class="card"><div class="academics-person"><span class="academics-file academics-file--' + esc(type.toLowerCase()) + '" aria-hidden="true">' + esc(type) + '</span>' +
           '<div><h2>' + esc(r.title) + '</h2><small>' + esc(r.file) + '</small></div></div>' +
           '<p class="academics-course__top"><span class="academics-badge">' + esc(r.courseId) + '</span>' +
+          '<button type="button" class="btn btn--secondary" data-download="' + esc(r.id) + '">' + label('download') + '</button>' +
           bookmarkButton(r) + '</p></article>';
       }).join('') || '<p>' + esc(t('academics.resources.empty')) + '</p>');
     }
@@ -62,6 +63,18 @@
     $root.on('change', '#resource-sort', function () {
       UC.util.qs.set({ sort: this.value });
       draw();
+    });
+
+    // there is no server, so the download is a small placeholder text file
+    $root.on('click', '[data-download]', function () {
+      var id = $(this).attr('data-download');
+      var r = UC.store.get(key, []).concat(seed).filter(function (x) { return x.id === id; })[0];
+      var url = URL.createObjectURL(new Blob(['UniChat mock file: ' + r.title], { type: 'text/plain' }));
+      var link = document.createElement('a');
+      link.href = url;
+      link.download = r.file + '.txt';
+      link.click();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
     });
 
     $root.on('click', '[data-bookmark]', function () {
