@@ -43,3 +43,8 @@ UC.i18n.add('en', { academics: {
   course: { overview: 'Overview', materials: 'Materials', deadlines: 'Deadlines', none: 'Nothing here yet' },
   assignments: { progress: 'Progress by course' }
 } });
+UC.i18n.add('en', { academics: {
+  booking: { incoming: 'Booked with you', newTitle: 'Office hours booked', cancelTitle: 'Booking cancelled', empty: 'No bookings yet' },
+  feedback: { course: 'Course', responses: 'Responses', need: 'Results appear after 5 responses', all: 'You have rated all your courses' },
+  resources: { download: 'Download' }
+} });
