@@ -5,6 +5,11 @@
     var $root = $('#screen-root');
     var esc = UC.util.esc;
     var t = UC.i18n.t;
+    function dayName(day) {
+      var order = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+      return t('academics.calendar.weekdays').split(',')[order.indexOf(day)];
+    }
+
     var id = UC.util.qs.get('id', 'CS201');
     var tab = UC.util.qs.get('tab', 'overview');
 
@@ -35,7 +40,7 @@
           return card(t('academics.course.deadlines'), rows(due, function (a) { return a.title + ' · ' + a.dueAt.replace('T', ' '); }));
         }
         var times = c.schedule.map(function (s) {
-          return '<li>' + esc(s.day + ' ' + s.from + ' – ' + s.to + ' · ' + s.room) + '</li>';
+          return '<li>' + esc(dayName(s.day) + ' ' + s.from + ' – ' + s.to + ' · ' + s.room) + '</li>';
         }).join('');
         return '<div class="academics-grid">' +
           card(t('academics.course.professor'), '<p>' + esc(prof ? prof.name : '—') + '</p>' +
