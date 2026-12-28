@@ -25,7 +25,10 @@
 
   function load(name) {
     var rows = UC.store.get(P + name, null);
-    if (rows === null) { rows = UC.util.clone(UC.seed.get(name)); UC.store.set(P + name, rows); }
+    if (rows === null) {
+      rows = UC.util.clone(UC.seed.get(name));
+      if (rows.length) { UC.store.set(P + name, rows); } // never save "empty" just because a page didn't load the seed
+    }
     return rows;
   }
   function save(name, rows) { UC.store.set(P + name, rows); return rows; }

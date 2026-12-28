@@ -25,3 +25,8 @@
 .saved-row > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .poll-option { display: grid; gap: var(--space-1); }
 .poll-option progress { width: 100%; }
+
+/* phones: long tab rows scroll inside the column instead of widening the page */
+.feed__main { grid-template-columns: minmax(0, 1fr); }
+.feed__main > *, .feed__main input { min-width: 0; }
+.feed__main .segmented { max-width: 100%; overflow-x: auto; }

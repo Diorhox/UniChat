@@ -1,0 +1,7 @@
+/* no app shell here, so the chat fills the window */
+.chat { height: 100vh; height: 100dvh; }
+.chat-row, .chat-msg__tool { cursor: pointer; }
+.chat-back { display: none; }
+@media (max-width: 767px) { .chat-back { display: inline-flex; } }
+/* rows are buttons here, so drop the default grey */
+button.chat-row:not(.is-active) { background: transparent; }

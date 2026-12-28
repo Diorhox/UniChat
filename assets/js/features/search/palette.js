@@ -176,6 +176,7 @@
 
   UC.ready(function () {
     makePalette();
+    $(document).on('uc:lang', function () { $('#uc-search-palette').remove(); }); // rebuilt in the new language on next open
     $(document).on('uc:search:open', open)
       .on('click', '[data-action="search-close"]', close)
       .on('click', '#uc-search-palette', function (e) { if (e.target === this) { close(); } })

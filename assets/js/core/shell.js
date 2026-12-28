@@ -146,6 +146,12 @@
     $(document).on('uc:theme', function () {
       $('.topbar__theme').html(UC.icon(document.documentElement.dataset.theme === 'dark' ? 'sun' : 'moon'));
     });
+    // screens marked data-lang-reload don't redraw themselves: reload them, unless that would lose typed text
+    $(document).on('uc:lang', function () {
+      if (document.body.dataset.langReload === undefined) { return; }
+      var typed = $('#page-content').find('textarea, input[type="text"]').toArray().some(function (el) { return el.value !== el.defaultValue; });
+      if (!typed) { w.location.reload(); }
+    });
     // keep the top bar in step when the language is changed elsewhere (Settings, dev panel)
     $(document).on('uc:lang', function (e, l) {
       $('.langswitch button').each(function () { $(this).attr('aria-pressed', this.getAttribute('data-lang') === l); });

@@ -1,0 +1,131 @@
+/* ==========================================================================
+   UniChat design tokens  ·  OWNER: Dev 1
+   Single source of truth for colors, type, spacing, radii and layout sizes.
+   Never hardcode colors elsewhere: use these variables. Dark theme redefines them.
+   Note: --color-muted is for secondary/decorative text only (it is below AA on white).
+   ========================================================================== */
+:root {
+  color-scheme: light;
+
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* Brand + Official/Community lanes */
+  --color-primary: #2F5BEA;
+  --color-primary-hover: #2349C7;
+  --color-primary-soft: #E7EDFF;
+  --color-on-primary: #FFFFFF;
+  --color-official: #14234B;
+  --color-official-accent: #C8962B;
+  --color-official-soft: #FBF1D8;
+  --color-on-official: #FFFFFF;
+  --color-community: #0E9F8E;
+  --color-community-soft: #DCF4F0;
+
+  /* Status */
+  --color-danger: #D93F3F;
+  --color-danger-soft: #FDE6E6;
+  --color-warning: #E08A00;
+  --color-warning-soft: #FFF0D2;
+  --color-success: #1F9D55;
+  --color-success-soft: #DDF4E6;
+  --color-pink: #D6457A;
+  --color-pink-soft: #FBE4EE;
+
+  /* Roles */
+  --role-student: #2F5BEA;   --role-student-soft: #E7EDFF;
+  --role-professor: #7A3FD1; --role-professor-soft: #EDE3FA;
+  --role-staff: #C8962B;     --role-staff-soft: #FBF1D8;
+  --role-council: #0E9F8E;   --role-council-soft: #DCF4F0;
+  --role-admin: #D93F3F;     --role-admin-soft: #FDE6E6;
+
+  /* Neutrals */
+  --color-bg: #F4F6FB;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #EEF1F8;
+  --color-border: #E2E6F0;
+  --color-border-strong: #CBD2E3;
+  --color-text: #131A33;
+  --color-text-2: #566080;
+  --color-muted: #8E97B0;
+  --color-overlay: rgba(11, 16, 32, .5);
+  --color-focus: #2F5BEA;
+
+  /* Avatar palette (students) */
+  --avatar-0: #2F5BEA; --avatar-1: #0E9F8E; --avatar-2: #7A3FD1; --avatar-3: #E08A00;
+  --avatar-4: #D6457A; --avatar-5: #3B6FD4; --avatar-6: #6B7AA3;
+
+  /* Type scale */
+  --fs-xs: 11px; --fs-sm: 12px; --fs-base: 13px; --fs-md: 14px; --fs-lg: 16px;
+  --fs-xl: 18px; --fs-2xl: 22px; --fs-3xl: 24px; --fs-4xl: 30px; --fs-5xl: 40px;
+  --lh-tight: 1.25; --lh-normal: 1.5; --lh-loose: 1.65;
+
+  /* Spacing (4px base) */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px;
+  --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px;
+
+  /* Radii */
+  --radius-sm: 8px;    /* controls */
+  --radius-md: 12px;   /* cards */
+  --radius-lg: 16px;   /* modals */
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(19, 26, 51, .06);
+  --shadow-md: 0 8px 24px rgba(19, 26, 51, .10);
+  --shadow-lg: 0 20px 48px rgba(19, 26, 51, .18);
+
+  /* Layout */
+  --sidebar-w: 248px;
+  --topbar-h: 64px;
+  --bottomnav-h: 64px;
+  --content-pad: 24px;
+  --content-max: 1280px;
+
+  /* Layers */
+  --z-sticky: 20; --z-drawer: 40; --z-menu: 50; --z-modal: 60; --z-toast: 80; --z-dev: 90;
+
+  /* Motion */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --t-fast: 120ms; --t-base: 200ms;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-primary: #4B74F2;
+  --color-primary-hover: #6A8DF7;
+  --color-primary-soft: #1B2650;
+  --color-on-primary: #FFFFFF;
+  --color-official: #2B4390;
+  --color-official-accent: #E0B04A;
+  --color-official-soft: #3A2F12;
+  --color-on-official: #FFFFFF;
+  --color-community: #2CC4B1;
+  --color-community-soft: #123A36;
+
+  --color-danger: #F26B6B;   --color-danger-soft: #3C1B1F;
+  --color-warning: #F2A93B;  --color-warning-soft: #3B2A0E;
+  --color-success: #4CC67F;  --color-success-soft: #14301F;
+  --color-pink: #F07AA5;     --color-pink-soft: #3B1A28;
+
+  --role-student: #7C9BFF;   --role-student-soft: #1B2650;
+  --role-professor: #B58CF2; --role-professor-soft: #2A1B47;
+  --role-staff: #E0B04A;     --role-staff-soft: #3A2F12;
+  --role-council: #2CC4B1;   --role-council-soft: #123A36;
+  --role-admin: #F26B6B;     --role-admin-soft: #3C1B1F;
+
+  --color-bg: #0E1322;
+  --color-surface: #151B2E;
+  --color-surface-2: #1C2440;
+  --color-border: #27304D;
+  --color-border-strong: #394468;
+  --color-text: #E8ECF7;
+  --color-text-2: #AAB4D0;
+  --color-muted: #7C87A6;
+  --color-overlay: rgba(3, 6, 15, .66);
+  --color-focus: #7C9BFF;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .35);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, .40);
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, .55);
+}
