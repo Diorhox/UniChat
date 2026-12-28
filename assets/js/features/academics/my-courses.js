@@ -5,6 +5,11 @@
     var $root = $('#screen-root');
     var esc = UC.util.esc;
     var t = UC.i18n.t;
+    function dayName(day) {
+      var order = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+      return t('academics.calendar.weekdays').split(',')[order.indexOf(day)];
+    }
+
     var key = 'academics:follow:' + UC.auth.current().id;
 
     UC.ui.state($root, 'loading');
@@ -23,7 +28,7 @@
         return $root.append(link);
       }
       UC.ui.render($root, link + '<div class="academics-grid">' + mine.map(function (c) {
-        var days = c.schedule.map(function (s) { return s.day.slice(0, 3) + ' ' + s.from; }).join(' · ');
+        var days = c.schedule.map(function (s) { return dayName(s.day) + ' ' + s.from; }).join(' · ');
         return '<article class="card academics-color-' + (courses.indexOf(c) % 4) + '"><span class="academics-badge">' + esc(c.code) + '</span>' +
           '<h2><a href="course.html?id=' + esc(c.id) + '">' + esc(c.name) + '</a></h2>' +
           '<div class="academics-facts"><div><small>' + esc(t('academics.course.schedule')) + '</small><br>' + esc(days) + '</div>' +

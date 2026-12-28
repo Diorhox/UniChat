@@ -5,10 +5,14 @@
     var $root = $('#screen-root');
     var esc = UC.util.esc;
     var t = UC.i18n.t;
+    function dayName(day) {
+      var order = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+      return t('academics.calendar.weekdays').split(',')[order.indexOf(day)];
+    }
+
     var all = [];
     var profs = {};
     var key = 'academics:follow:' + UC.auth.current().id;
-
     var viewKey = 'academics:view';
 
     function draw() {
@@ -22,7 +26,7 @@
       $('#course-list').html(list.map(function (c) {
         var on = follow.indexOf(c.id) > -1;
         var prof = profs[c.professorId] || '';
-        var days = c.schedule.map(function (x) { return x.day.slice(0, 3); }).join(' · ');
+        var days = c.schedule.map(function (x) { return dayName(x.day); }).join(' · ');
         return '<article class="card academics-course"><p class="academics-course__top"><span class="academics-badge">' + esc(c.code) + '</span>' +
           '<button type="button" class="btn ' + (on ? 'btn--tonal' : 'btn--secondary') + '" data-action="follow" data-id="' + esc(c.id) + '" aria-pressed="' + on + '">' +
           esc(t(on ? 'academics.courses.following' : 'academics.courses.follow')) + '</button></p>' +

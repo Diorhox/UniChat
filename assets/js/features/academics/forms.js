@@ -7,7 +7,7 @@
     var t = UC.i18n.t;
 
     // only students have the Assignments page
-    UC.auth.define('academicsStudentTools', ['student']);
+    UC.auth.define('academicsStudentTools', ['student', 'council']);
     var canAdd = UC.auth.can('academicsStudentTools');
     var tasksKey = 'academics:tasks:' + UC.auth.current().id;
     var all = [];

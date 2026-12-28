@@ -5,6 +5,11 @@
     var $root = $('#screen-root');
     var esc = UC.util.esc;
     var t = UC.i18n.t;
+    function dayName(day) {
+      var order = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+      return t('academics.calendar.weekdays').split(',')[order.indexOf(day)];
+    }
+
     var tab = UC.util.qs.get('tab', 'professors');
     var professors = [];
     var offices = [];
@@ -15,7 +20,7 @@
       }
       // initials without the "Prof. Dr." prefix
       var initials = x.name.replace(/^(Prof\.|Dr\.|\s)+/g, '').split(' ').map(function (w) { return w.charAt(0); }).join('');
-      var hours = (x.officeHours || []).map(function (h) { return h.day.slice(0, 3) + ' ' + h.from; }).join(' · ');
+      var hours = (x.officeHours || []).map(function (h) { return dayName(h.day) + ' ' + h.from; }).join(' · ');
       return '<div class="card"><div class="academics-person"><span class="academics-avatar" aria-hidden="true">' + esc(initials) + '</span>' +
         '<div><h2>' + esc(x.name) + '</h2><small>' + esc(x.title + ' · ' + x.program) + '</small></div></div>' +
         '<p><span class="academics-badge">' + esc(hours) + '</span></p>' +
